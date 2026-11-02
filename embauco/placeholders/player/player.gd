@@ -6,6 +6,9 @@ const MOUSE_SENS: float = 0.01
 
 @onready var neck: Node3D = $Neck
 
+func _ready() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED #TODO Quizás mover esto de aquí
+
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		var mouse_motion: Vector2 = event.relative
