@@ -9,12 +9,17 @@ const MOUSE_SENS: float = 0.01
 @onready var sitting_neck_y:float = neck.position.y - 0.6 # Al estar sentado
 
 var _is_playing: bool = false # Bool para sentarse o no
+var nearby_chair:StaticBody3D = null
 
 func _input(event: InputEvent) -> void:
 	# Toggle para sentarse/ponerse de pie
 	if event is InputEventKey:
 		if event.keycode == KEY_H and event.pressed and not event.echo:
-			_is_playing=!_is_playing
+			if _is_playing:
+				_is_playing = false
+			elif nearby_chair != null:
+				global_position = nearby_chair.get_sit_position()
+				_is_playing = true
 			if _is_playing:
 				neck.position.y=sitting_neck_y
 			else:
@@ -23,7 +28,8 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		var mouse_motion: Vector2 = event.relative
 		rotate_y(-(mouse_motion.x * MOUSE_SENS))
-		rotation.y = clampf(rotation.y, deg_to_rad(-45.0), deg_to_rad(45.0))
+		if _is_playing:
+			rotation.y = clampf(rotation.y, deg_to_rad(-45.0), deg_to_rad(45.0))
 		neck.rotate_x(-(mouse_motion.y) * MOUSE_SENS)
 		neck.rotation.x = deg_to_rad(clamp(rad_to_deg(neck.rotation.x), -90, 50))
 
