@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://o2xwd4a126ke"]
 
 [ext_resource type="PackedScene" uid="uid://cbeeus1htlnr6" path="res://placeholders/player/player.tscn" id="1_wvfle"]
+[ext_resource type="Script" uid="uid://bnrcykdn2egee" path="res://source/basement.gd" id="1_wy1pe"]
+[ext_resource type="PackedScene" uid="uid://6kx80ksk3eud" path="res://source/user_interface/pause_menu.tscn" id="3_hc2hy"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xlnlo"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -14,6 +16,7 @@ background_mode = 2
 sky = SubResource("Sky_iym5g")
 
 [node name="Node3D" type="Node3D" unique_id=89953794]
+script = ExtResource("1_wy1pe")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=92136959]
 environment = SubResource("Environment_62ufc")
@@ -28,3 +31,8 @@ use_collision = true
 
 [node name="Player" parent="." unique_id=1631573747 instance=ExtResource("1_wvfle")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.232299, 0)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1517021331]
+
+[node name="PauseMenu" parent="CanvasLayer" unique_id=1937535549 instance=ExtResource("3_hc2hy")]
+visible = false
