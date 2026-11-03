@@ -5,15 +5,35 @@ const JUMP_VELOCITY = 4.5
 const MOUSE_SENS: float = 0.01
 
 @onready var neck: Node3D = $Neck
+@onready var standing_neck_y:float = neck.position.y # Posición del cuello al estara de pie
+@onready var sitting_neck_y:float = neck.position.y - 0.6 # Al estar sentado
+
+var _is_playing: bool = false # Bool para sentarse o no
 
 func _input(event: InputEvent) -> void:
+	# Toggle para sentarse/ponerse de pie
+	if event is InputEventKey:
+		if event.keycode == KEY_H and event.pressed and not event.echo:
+			_is_playing=!_is_playing
+			if _is_playing:
+				neck.position.y=sitting_neck_y
+			else:
+				neck.position.y=standing_neck_y
+	
 	if event is InputEventMouseMotion:
 		var mouse_motion: Vector2 = event.relative
 		rotate_y(-(mouse_motion.x * MOUSE_SENS))
+		rotation.y = clampf(rotation.y, deg_to_rad(-45.0), deg_to_rad(45.0))
 		neck.rotate_x(-(mouse_motion.y) * MOUSE_SENS)
 		neck.rotation.x = deg_to_rad(clamp(rad_to_deg(neck.rotation.x), -90, 50))
 
 func _physics_process(delta: float) -> void:
+	
+	if _is_playing:
+		velocity.x=0.0
+		velocity.z=0.0
+		move_and_slide()
+		return
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
