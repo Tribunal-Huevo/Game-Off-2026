@@ -22,8 +22,10 @@ func _input(event: InputEvent) -> void:
 				_is_playing = true
 			if _is_playing:
 				neck.position.y=sitting_neck_y
+				Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 			else:
 				neck.position.y=standing_neck_y
+				Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	
 	if event is InputEventMouseMotion:
 		var mouse_motion: Vector2 = event.relative
