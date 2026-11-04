@@ -1,32 +1,26 @@
-[gd_scene format=3 uid="uid://6kx80ksk3eud"]
+[gd_scene format=3 uid="uid://lblen380snyu"]
 
-[ext_resource type="Script" uid="uid://crj87k6w5ayij" path="res://source/user_interface/pause_menu.gd" id="1_yasr7"]
-[ext_resource type="Shader" uid="uid://coir4owci5ra5" path="res://assets/shaders/blur.gdshader" id="2_n0dx3"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_8tyc6"]
-shader = ExtResource("2_n0dx3")
-shader_parameter/lod = 1.5000000712500001
+[ext_resource type="Script" uid="uid://buvcxgme0uv2j" path="res://scenes/user_interface/start_menu.gd" id="1_rvmrp"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_fkk0x"]
 font_size = 100
 
-[node name="PauseMenu" type="Control" unique_id=1937535549]
-process_mode = 3
+[node name="StartMenu" type="Control" unique_id=1937535549]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_yasr7")
+script = ExtResource("1_rvmrp")
 
 [node name="Background" type="ColorRect" parent="." unique_id=1322645007]
-material = SubResource("ShaderMaterial_8tyc6")
 layout_mode = 0
 offset_left = -28.0
 offset_top = -21.0
 offset_right = 1177.0
 offset_bottom = 666.0
+color = Color(0.11445252, 0.17253199, 0.2820679, 1)
 
 [node name="Label" type="Label" parent="." unique_id=191488066]
 layout_mode = 0
@@ -34,20 +28,20 @@ offset_left = 370.0
 offset_top = 70.0
 offset_right = 802.0
 offset_bottom = 207.0
-text = "PAUSE"
+text = "Un Juego"
 label_settings = SubResource("LabelSettings_fkk0x")
 horizontal_alignment = 1
 uppercase = true
 
 [node name="Buttons" type="Node2D" parent="." unique_id=1290456299]
 
-[node name="ResumeButton" type="Button" parent="Buttons" unique_id=1948754801]
+[node name="PlayButton" type="Button" parent="Buttons" unique_id=1948754801]
 offset_left = 459.0
 offset_top = 271.0
 offset_right = 706.0
 offset_bottom = 334.0
 theme_override_font_sizes/font_size = 40
-text = "RESUME"
+text = "PLAY"
 
 [node name="SettingsButton" type="Button" parent="Buttons" unique_id=1893171361]
 offset_left = 459.0
@@ -65,6 +59,6 @@ offset_bottom = 477.0
 theme_override_font_sizes/font_size = 40
 text = "EXIT"
 
-[connection signal="pressed" from="Buttons/ResumeButton" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="Buttons/PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="Buttons/SettingsButton" to="." method="_on_settings_button_pressed"]
 [connection signal="pressed" from="Buttons/ExitButton" to="." method="_on_exit_button_pressed"]

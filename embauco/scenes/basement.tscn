@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://o2xwd4a126ke"]
 
-[ext_resource type="PackedScene" uid="uid://cbeeus1htlnr6" path="res://placeholders/player/player.tscn" id="1_wvfle"]
-[ext_resource type="Script" uid="uid://bnrcykdn2egee" path="res://source/basement.gd" id="1_wy1pe"]
-[ext_resource type="PackedScene" uid="uid://6kx80ksk3eud" path="res://source/user_interface/pause_menu.tscn" id="3_hc2hy"]
+[ext_resource type="PackedScene" uid="uid://cbeeus1htlnr6" path="res://scenes/player/player.tscn" id="1_wvfle"]
+[ext_resource type="Script" uid="uid://bnrcykdn2egee" path="res://scenes/basement.gd" id="1_wy1pe"]
+[ext_resource type="PackedScene" uid="uid://btxyq0s2bg2s0" path="res://placeholders/Chair/Chair.tscn" id="2_jc5sp"]
+[ext_resource type="PackedScene" uid="uid://6kx80ksk3eud" path="res://scenes/user_interface/pause_menu.tscn" id="3_hc2hy"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xlnlo"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -28,6 +29,9 @@ shadow_enabled = true
 [node name="PlaceholderBox3D" type="CSGBox3D" parent="." unique_id=1363585177]
 transform = Transform3D(20, 0, 0, 0, 1, 0, 0, 0, 20, 0, -0.5, 0)
 use_collision = true
+
+[node name="Chair" parent="." unique_id=653590647 instance=ExtResource("2_jc5sp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2456498, 0, 0)
 
 [node name="Player" parent="." unique_id=1631573747 instance=ExtResource("1_wvfle")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.232299, 0)
