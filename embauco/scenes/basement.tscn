@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bnrcykdn2egee" path="res://scenes/basement.gd" id="1_wy1pe"]
 [ext_resource type="PackedScene" uid="uid://btxyq0s2bg2s0" path="res://placeholders/Chair/Chair.tscn" id="2_jc5sp"]
 [ext_resource type="PackedScene" uid="uid://6kx80ksk3eud" path="res://scenes/user_interface/pause_menu.tscn" id="3_hc2hy"]
+[ext_resource type="PackedScene" uid="uid://f8hkelkm43uo" path="res://scenes/cards/card_generator.tscn" id="5_wiqa1"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xlnlo"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -40,3 +41,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.232299, 0)
 
 [node name="PauseMenu" parent="CanvasLayer" unique_id=1937535549 instance=ExtResource("3_hc2hy")]
 visible = false
+
+[node name="CardGenerator" parent="." unique_id=1220852554 instance=ExtResource("5_wiqa1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5334983, -4.471054)

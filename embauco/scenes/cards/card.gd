@@ -1,10 +1,19 @@
+class_name Card
 extends Node3D
 
-class_name Card
 
-@export var data: CardData:
+enum Palos {
+	oros,
+	copas,
+	espadas,
+	bastos,
+}
+
+@onready var _front: MeshInstance3D = $Front
+
+var palo: Palos
+var value: int
+var sprite: Material:
 	set(value):
-		var card_template := $Front/SubViewport/CardTemplate
-		data = value
-		
-		card_template.get_node("Sprite").texture = data.art
+		_front.material_override = value
+		print("Material cambiado")

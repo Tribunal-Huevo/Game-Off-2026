@@ -1,13 +1,8 @@
 [gd_scene format=3 uid="uid://b5yef0a0ojum1"]
 
 [ext_resource type="Script" uid="uid://ctm838b0xlda8" path="res://scenes/cards/card.gd" id="1_73nwn"]
-[ext_resource type="Script" uid="uid://ce7t0102v6shs" path="res://scenes/cards/card_data.gd" id="2_1q37b"]
 [ext_resource type="Texture2D" uid="uid://0cilja2v6vdb" path="res://placeholders/mazo/Baraja_ESP.png" id="3_mo7yc"]
 [ext_resource type="Texture2D" uid="uid://do285fkr7j1xa" path="res://icon.svg" id="4_4tkg3"]
-
-[sub_resource type="Resource" id="Resource_3nst3"]
-script = ExtResource("2_1q37b")
-metadata/_custom_type_script = "uid://ce7t0102v6shs"
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o76l1"]
 transparency = 1
@@ -17,7 +12,7 @@ uv1_scale = Vector3(0.083, 0.2, 1)
 [sub_resource type="QuadMesh" id="QuadMesh_fo0v4"]
 resource_local_to_scene = true
 material = SubResource("StandardMaterial3D_o76l1")
-size = Vector2(1, 1.4)
+size = Vector2(0.062, 0.095)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fo0v4"]
 transparency = 1
@@ -25,11 +20,10 @@ albedo_texture = ExtResource("4_4tkg3")
 
 [sub_resource type="QuadMesh" id="QuadMesh_i4s4l"]
 material = SubResource("StandardMaterial3D_fo0v4")
-size = Vector2(1, 1.4)
+size = Vector2(0.062, 0.095)
 
 [node name="Card" type="Node3D" unique_id=1719931975]
 script = ExtResource("1_73nwn")
-data = SubResource("Resource_3nst3")
 
 [node name="Front" type="MeshInstance3D" parent="." unique_id=518625521]
 mesh = SubResource("QuadMesh_fo0v4")
