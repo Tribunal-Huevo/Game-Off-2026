@@ -7,16 +7,22 @@ func _ready() -> void:
 	var card: Card
 	
 	for i in range(40):
-		card = CARD_SCENE.instantiate()
-		add_child(card)
-		
+		card = _new_card()
 		var j: int = int(i / 10.0)
 		
-		card.palo = Card.Palos.oros
-		card.value = 5
-		#card.sprite = _create_material()
 		card.position = Vector3(i % 10, j, 0)
 		card.visible = true
+
+
+func _new_card() -> Card:
+	var card = CARD_SCENE.instantiate()
+	add_child(card)
+	
+	card.palo = Card.Palos.oros
+	card.value = 5
+	#card.sprite = _create_material()
+	
+	return card
 
 
 func _create_material() -> StandardMaterial3D:
