@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://f8hkelkm43uo"]
+
+[ext_resource type="Script" uid="uid://bc8ppahplnkf5" path="res://scenes/cards/card_generator.gd" id="1_asbiw"]
+
+[node name="CardGenerator" type="Node3D" unique_id=1220852554]
+script = ExtResource("1_asbiw")
