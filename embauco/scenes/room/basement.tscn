@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://o2xwd4a126ke"]
 
-[ext_resource type="PackedScene" uid="uid://cbeeus1htlnr6" path="res://scenes/player/player.tscn" id="1_wvfle"]
-[ext_resource type="Script" uid="uid://bnrcykdn2egee" path="res://scenes/basement.gd" id="1_wy1pe"]
-[ext_resource type="PackedScene" uid="uid://btxyq0s2bg2s0" path="res://placeholders/Chair/Chair.tscn" id="2_jc5sp"]
-[ext_resource type="PackedScene" uid="uid://6kx80ksk3eud" path="res://scenes/user_interface/pause_menu.tscn" id="3_hc2hy"]
-[ext_resource type="PackedScene" uid="uid://f8hkelkm43uo" path="res://scenes/cards/card_generator.tscn" id="5_wiqa1"]
+[ext_resource type="Script" uid="uid://bnrcykdn2egee" path="res://scenes/room/basement.gd" id="1_ncac1"]
+[ext_resource type="PackedScene" uid="uid://btxyq0s2bg2s0" path="res://scenes/room/chair/chair.tscn" id="2_roefk"]
+[ext_resource type="PackedScene" uid="uid://cbeeus1htlnr6" path="res://scenes/player/player.tscn" id="3_xj15e"]
+[ext_resource type="PackedScene" uid="uid://6kx80ksk3eud" path="res://scenes/user_interface/pause_menu.tscn" id="4_1qy25"]
+[ext_resource type="PackedScene" uid="uid://f8hkelkm43uo" path="res://scenes/cards/card_generator.tscn" id="5_1vij6"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xlnlo"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -18,7 +18,7 @@ background_mode = 2
 sky = SubResource("Sky_iym5g")
 
 [node name="Node3D" type="Node3D" unique_id=89953794]
-script = ExtResource("1_wy1pe")
+script = ExtResource("1_ncac1")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=92136959]
 environment = SubResource("Environment_62ufc")
@@ -31,16 +31,16 @@ shadow_enabled = true
 transform = Transform3D(20, 0, 0, 0, 1, 0, 0, 0, 20, 0, -0.5, 0)
 use_collision = true
 
-[node name="Chair" parent="." unique_id=653590647 instance=ExtResource("2_jc5sp")]
+[node name="Chair" parent="." unique_id=653590647 instance=ExtResource("2_roefk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2456498, 0, 0)
 
-[node name="Player" parent="." unique_id=1631573747 instance=ExtResource("1_wvfle")]
+[node name="Player" parent="." unique_id=1631573747 instance=ExtResource("3_xj15e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.232299, 0)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1517021331]
 
-[node name="PauseMenu" parent="CanvasLayer" unique_id=1937535549 instance=ExtResource("3_hc2hy")]
+[node name="PauseMenu" parent="CanvasLayer" unique_id=1937535549 instance=ExtResource("4_1qy25")]
 visible = false
 
-[node name="CardGenerator" parent="." unique_id=1220852554 instance=ExtResource("5_wiqa1")]
+[node name="CardGenerator" parent="." unique_id=1220852554 instance=ExtResource("5_1vij6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5334983, -4.471054)

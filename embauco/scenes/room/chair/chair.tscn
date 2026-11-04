@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://btxyq0s2bg2s0"]
 
-[ext_resource type="Script" uid="uid://dhu8pvhetef81" path="res://placeholders/Chair/chair.gd" id="1_21v5p"]
+[ext_resource type="Script" uid="uid://dhu8pvhetef81" path="res://scenes/room/chair/chair.gd" id="1_21v5p"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_21v5p"]
 albedo_color = Color(1, 0.078431375, 1, 1)
