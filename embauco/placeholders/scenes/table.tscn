@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bk7d7u8eshbcc"]
+
+[ext_resource type="PackedScene" uid="uid://cbeeus1htlnr6" path="res://placeholders/player/player.tscn" id="1_e20vk"]
+[ext_resource type="PackedScene" uid="uid://frmhkdvuqk6f" path="res://placeholders/hand/hand.tscn" id="2_cufrf"]
+
+[node name="Table" type="Node3D" unique_id=1266836209]
+
+[node name="Player" parent="." unique_id=1631573747 instance=ExtResource("1_e20vk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1364458, 0, -0.31928027)
+
+[node name="Hand" parent="." unique_id=862140363 instance=ExtResource("2_cufrf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6394026, 0, -0.17185122)
