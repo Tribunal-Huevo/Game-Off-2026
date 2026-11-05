@@ -26,6 +26,10 @@ func _process(delta: float) -> void:
 func new_Card() -> void:
 	var new_card = CARD_SCENE.instantiate()
 	add_child(new_card)
+	#var mazo = get_parent()
+	#if mazo._cards.size() > 0:
+		#add_child(mazo._cards[mazo._cards.size()-1])
+	
 	
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event.is_action_pressed("New_card"):
