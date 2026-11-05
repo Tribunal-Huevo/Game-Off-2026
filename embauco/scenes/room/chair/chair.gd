@@ -1,8 +1,9 @@
 extends StaticBody3D
 
 @export var interaction_area: Area3D
-@export var _sit_position:Marker3D
+@export var _sit_position: Marker3D
 
+# FIXME Lo que sea que Esco se ha cargado al meter el modelo nuevo
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	interaction_area.body_entered.connect(_on_body_entered)
