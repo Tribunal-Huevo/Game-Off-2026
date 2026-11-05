@@ -1,7 +1,7 @@
 extends Node3D
 
 const CARD_SCENE: PackedScene = preload("uid://b5yef0a0ojum1")
-const HAND_WIDTH: float = 4.0
+const HAND_WIDTH: float = 0.5
 @export var curve : Curve
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -18,7 +18,7 @@ func _process(delta: float) -> void:
 			hand_ratio = float(card.get_index())/float(get_child_count()-1)
 			
 		var destination = global_transform
-		destination.origin.x += curve.interpolate(hand_ratio)*HAND_WIDTH
+		destination.origin.x += curve.sample(hand_ratio) * HAND_WIDTH
 		
 		card.global_transform = destination
 		

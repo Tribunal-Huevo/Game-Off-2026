@@ -4,8 +4,8 @@
 
 [sub_resource type="Curve" id="Curve_wkxp8"]
 _limits = [-1.0, 1.0, 0.0, 1.0]
-_data = [Vector2(0, -1), 0.0, 0.0, 0, 0, Vector2(0.49753693, 0), 0.0, 0.0, 0, 0, Vector2(0.99999, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), -0.036824692, 0.0, 0, 0]
-point_count = 4
+_data = [Vector2(0, -1), 0.0, 1.9052209, 0, 0, Vector2(0.24620573, -0.4779117), 1.8801508, 1.8801508, 0, 0, Vector2(0.50252956, -0.004016161), 1.7320197, 1.7320197, 0, 0, Vector2(0.752108, 0.5100401), 1.8319428, 1.8319428, 0, 0, Vector2(1, 1), 0.8405405, 0.0, 0, 0]
+point_count = 5
 
 [node name="Hand" type="Node3D" unique_id=862140363]
 script = ExtResource("1_04tqp")
