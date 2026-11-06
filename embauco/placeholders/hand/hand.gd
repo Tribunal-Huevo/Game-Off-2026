@@ -24,11 +24,12 @@ func _process(delta: float) -> void:
 		
 
 func new_Card() -> void:
-	var new_card = CARD_SCENE.instantiate()
-	add_child(new_card)
-	#var mazo = get_parent()
-	#if mazo._cards.size() > 0:
-		#add_child(mazo._cards[mazo._cards.size()-1])
+	#var new_card = CARD_SCENE.instantiate()
+	#add_child(new_card)
+	var mazo = get_parent()
+	print("Tamaño mazo: " , mazo._cards.size())
+	if mazo._cards.size() > 0:
+		add_child(mazo.get_nex_card())
 	
 	
 func _unhandled_key_input(event: InputEvent) -> void:

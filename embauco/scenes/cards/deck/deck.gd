@@ -30,3 +30,7 @@ func _generate_deck() -> void:
 			id += 1
 			_cards.append(CardData.new_data(id, p, v))
 	print(_cards)
+	
+func get_nex_card() -> Card:
+	var c = Card.new_card(_cards.pop_back())
+	return c
