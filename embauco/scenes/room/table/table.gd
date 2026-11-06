@@ -1,0 +1,66 @@
+extends Node3D
+
+
+const ORDEN_CARTAS: Array[int] = [1, 2, 3, 4, 5, 6, 7, 10, 11, 12]
+const SEPARACION_CARTAS: float = 0.08
+
+# Cartas que hay actualmente en cada palo de la mesa.
+var pilas: Dictionary = {
+	Card.Palos.oros: [],
+	Card.Palos.copas: [],
+	Card.Palos.espadas: [],
+	Card.Palos.bastos: [],
+}
+
+
+# Posición donde empieza cada pila.
+@onready var marcadores: Dictionary = {
+	Card.Palos.oros: $Palos/Oros,
+	Card.Palos.copas: $Palos/Copas,
+	Card.Palos.espadas: $Palos/Espadas,
+	Card.Palos.bastos: $Palos/Bastos,
+}
+
+
+func place_card(carta: Card) -> void:
+	# Por tema de debugging esto se mantiene comentado
+	#if(!_rules_check(carta)): 
+	#	return
+	
+	var palo = carta.palo
+	var marcador: Marker3D = marcadores[palo]
+	# Guardamos la carta en la pila de su palo.
+	pilas[palo].append(carta)
+
+	# La carta pasa a ser hija de la mesa.
+	if carta.get_parent() != null:
+		carta.reparent(marcador)
+	else: # Si una carta no viene de una mano (si más adelante se nos ocurre alguna trampa o algo por parte del demonio pues eso)
+		marcador.add_child(carta)
+
+	# El marcador corresponde a la posición del 5.
+	var indice = ORDEN_CARTAS.find(carta.value)
+	var indice_cinco = ORDEN_CARTAS.find(5)
+
+
+	var desplazamiento = (indice - indice_cinco) * SEPARACION_CARTAS
+	carta.position = Vector3(0, 0, desplazamiento)
+	
+	
+func _rules_check(carta:Card) -> bool:
+	var indice = ORDEN_CARTAS.find(carta.value)
+	var pila: Array = pilas[carta.palo]
+
+	# Si el palo aún no está abierto, solo se puede jugar el 5.
+	if pila.is_empty():
+		return carta.value == 5
+
+	# Debe estar presente la carta anterior o la siguiente en el orden.
+	for carta_en_mesa: Card in pila:
+		var indice_en_mesa = ORDEN_CARTAS.find(carta_en_mesa.value)
+
+		if abs(indice - indice_en_mesa) == 1:
+			return true
+
+	return false
+	

@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://6kx80ksk3eud" path="res://scenes/user_interface/pause_menu.tscn" id="4_1qy25"]
 [ext_resource type="PackedScene" uid="uid://dajwth8fw35n2" path="res://scenes/cards/deck/deck.tscn" id="6_roefk"]
 [ext_resource type="PackedScene" uid="uid://b5yef0a0ojum1" path="res://scenes/cards/card.tscn" id="6_xj15e"]
-[ext_resource type="PackedScene" uid="uid://w104dxe82rgc" path="res://placeholders/furniture/antique_table.glb" id="7_xj15e"]
+[ext_resource type="PackedScene" uid="uid://bk7d7u8eshbcc" path="res://scenes/room/table/table.tscn" id="8_1qy25"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xlnlo"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -58,8 +58,8 @@ visible = false
 [node name="Card" parent="." unique_id=1719931975 instance=ExtResource("6_xj15e")]
 transform = Transform3D(-15.565653, 0, 3.1440213, 0, 15.88, 0, -3.1440213, 0, -15.565653, -5.086941, 1.5425136, 2.0921297)
 
-[node name="Sketchfab_Scene" parent="." unique_id=1264453596 instance=ExtResource("7_xj15e")]
-transform = Transform3D(0.315, 0, 0, 0, 0.315, 0, 0, 0, 0.315, 0, 0.827, 0)
-
 [node name="Chair" parent="." unique_id=653590647 instance=ExtResource("2_roefk")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 1.08, 0.406, 0)
+
+[node name="Table" parent="." unique_id=1266836209 instance=ExtResource("8_1qy25")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04843664, 0, 0)
