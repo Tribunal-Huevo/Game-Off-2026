@@ -9,6 +9,8 @@ enum Turn {
 	PLAYER,
 	MAMMON
 }
+
+
 # Prueba que está comentada pero todo guay al parecer
 func test_mammon() -> void:
 	# Prueba temporal: Mammón juega las 40 cartas en orden válido.
@@ -51,7 +53,7 @@ var current_turn: Turn
 
 func _ready() -> void:
 	main()
-	#call_deferred("test_mammon")
+	call_deferred("test_mammon")
 
 
 func main() -> void:

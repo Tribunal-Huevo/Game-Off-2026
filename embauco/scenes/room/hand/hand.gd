@@ -7,26 +7,29 @@ const HOVERY = 0.02
 @export var curve : Curve
 @export var player = true
 var deck
+
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	await get_tree().process_frame
 	deck = get_tree().get_first_node_in_group("Deck")
 	deck.draw_card.connect(_draw_card)
-	pass
 
 
 # llama a la función que controla al abanico cada frame
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	_organize_hand()	
 	pass
 
+
 #funcion que se llama cuando se clicka el mazo para que solo el jugador robe
-func _draw_card(deck: Node) -> void:
+func _draw_card(_deck: Node) -> void:
 	if(player):
 		new_Card(deck)
 
+
 #Saca la última carta del mazo y la añade como hija de la mano
-func new_Card(deck: Node) -> void:
+func new_Card(_deck: Node) -> void:
 	var mazo = deck
 	print("Tamaño mazo: " , mazo.get_deck_size())
 	if mazo.get_deck_size() > 0:
@@ -37,12 +40,14 @@ func new_Card(deck: Node) -> void:
 			card.get_node("Area3D").mouse_exited.connect(_on_card_mouse_exited.bind(card))
 		print("Se esta mete un hijo ")
 	#_organize_hand()
-	
+
+
 #Hace que las manos que no esten marcadas como de jugador roben una carta	
 func _unhandled_key_input(event: InputEvent) -> void:
 	if(!player):
-		if event.is_action_pressed("New_card"):
+		if event.is_action_pressed("new_card"):
 			new_Card(deck)
+
 
 #Cuando el raton esta encima de una carta la marca como selected
 func _on_card_mouse_entered(card: Node) -> void:
@@ -50,12 +55,14 @@ func _on_card_mouse_entered(card: Node) -> void:
 	card.select_Card()
 	#card.position.y = position.y + HOVERY;
 
+
 #Cuando el raton deja de estar encima de una carta la desmarca
 func _on_card_mouse_exited(card: Node) -> void:
 	print("Se sale del hover")
 	card.unselect_Card()
 	#card.position.y = position.y - HOVERY;
-	
+
+
 #organiza la mano y gestiona el hover (es lo del último if)
 func _organize_hand() -> void:
 	for card in get_children():

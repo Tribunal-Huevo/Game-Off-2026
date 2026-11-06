@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://frmhkdvuqk6f"]
 
-[ext_resource type="Script" uid="uid://41yt10gt7pxl" path="res://placeholders/hand/hand.gd" id="1_04tqp"]
+[ext_resource type="Script" uid="uid://41yt10gt7pxl" path="res://scenes/room/hand/hand.gd" id="1_04tqp"]
 
 [sub_resource type="Curve" id="Curve_wkxp8"]
 _limits = [-1.0, 1.0, 0.0, 1.0]
