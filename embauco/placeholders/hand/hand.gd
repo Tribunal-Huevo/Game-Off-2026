@@ -1,12 +1,14 @@
 extends Node3D
 
 const CARD_SCENE: PackedScene = preload("uid://b5yef0a0ojum1")
-const HAND_WIDTH: float = 0.5
+const HAND_WIDTH: float = 0.25
 @export var curve : Curve
+@export var player = true
+var deck
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	await get_tree().process_frame
-	var deck = get_tree().get_first_node_in_group("Deck")
+	deck = get_tree().get_first_node_in_group("Deck")
 	deck.draw_card.connect(_draw_card)
 	pass # Replace with function body.
 
@@ -28,7 +30,8 @@ func _process(delta: float) -> void:
 		
 
 func _draw_card(deck: Node) -> void:
-	new_Card(deck)
+	if(player):
+		new_Card(deck)
 
 func new_Card(deck: Node) -> void:
 	#var new_card = CARD_SCENE.instantiate()
@@ -40,6 +43,7 @@ func new_Card(deck: Node) -> void:
 		print("Se esta mete un hijo ")
 	
 	
-#func _unhandled_key_input(event: InputEvent) -> void:
-	#if event.is_action_pressed("New_card"):
-		#new_Card()
+func _unhandled_key_input(event: InputEvent) -> void:
+	if(!player):
+		if event.is_action_pressed("New_card"):
+			new_Card(deck)
