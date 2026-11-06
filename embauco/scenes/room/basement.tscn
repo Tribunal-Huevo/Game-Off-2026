@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bnrcykdn2egee" path="res://scenes/room/basement.gd" id="1_ncac1"]
 [ext_resource type="PackedScene" uid="uid://btxyq0s2bg2s0" path="res://scenes/room/chair/chair.tscn" id="2_roefk"]
+[ext_resource type="PackedScene" uid="uid://kt36nt1mnb86" path="res://scenes/game_manager/game_manager.tscn" id="2_wlhqs"]
 [ext_resource type="PackedScene" uid="uid://do0wrepmsmmsk" path="res://scenes/mammon/mammon.tscn" id="3_1qy25"]
 [ext_resource type="PackedScene" uid="uid://cbeeus1htlnr6" path="res://scenes/player/player.tscn" id="3_xj15e"]
 [ext_resource type="PackedScene" uid="uid://6kx80ksk3eud" path="res://scenes/user_interface/pause_menu.tscn" id="4_1qy25"]
@@ -26,6 +27,12 @@ albedo_color = Color(0.27839726, 0.073209606, 0.09352485, 1)
 
 [node name="Node3D" type="Node3D" unique_id=89953794]
 script = ExtResource("1_ncac1")
+
+[node name="GameManager" parent="." unique_id=345521405 node_paths=PackedStringArray("player", "mammon", "table", "deck") instance=ExtResource("2_wlhqs")]
+player = NodePath("../Player")
+mammon = NodePath("../Mammon")
+table = NodePath("../Table")
+deck = NodePath("../Deck")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=92136959]
 environment = SubResource("Environment_62ufc")
