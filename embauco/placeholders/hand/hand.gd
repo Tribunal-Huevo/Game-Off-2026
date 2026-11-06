@@ -2,6 +2,8 @@ extends Node3D
 
 const CARD_SCENE: PackedScene = preload("uid://b5yef0a0ojum1")
 const HAND_WIDTH: float = 0.25
+const HOVERY = 0.02
+
 @export var curve : Curve
 @export var player = true
 var deck
@@ -10,12 +12,52 @@ func _ready() -> void:
 	await get_tree().process_frame
 	deck = get_tree().get_first_node_in_group("Deck")
 	deck.draw_card.connect(_draw_card)
-	pass # Replace with function body.
+	pass
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+# llama a la función que controla al abanico cada frame
 func _process(delta: float) -> void:
-	#print("------------------------------------------------------------------------------------", get_child_count())
+	_organize_hand()	
+	pass
+
+#funcion que se llama cuando se clicka el mazo para que solo el jugador robe
+func _draw_card(deck: Node) -> void:
+	if(player):
+		new_Card(deck)
+
+#Saca la última carta del mazo y la añade como hija de la mano
+func new_Card(deck: Node) -> void:
+	var mazo = deck
+	print("Tamaño mazo: " , mazo.get_deck_size())
+	if mazo.get_deck_size() > 0:
+		var card = deck.get_nex_card()
+		add_child(card)
+		if(player):
+			card.get_node("Area3D").mouse_entered.connect(_on_card_mouse_entered.bind(card))
+			card.get_node("Area3D").mouse_exited.connect(_on_card_mouse_exited.bind(card))
+		print("Se esta mete un hijo ")
+	#_organize_hand()
+	
+#Hace que las manos que no esten marcadas como de jugador roben una carta	
+func _unhandled_key_input(event: InputEvent) -> void:
+	if(!player):
+		if event.is_action_pressed("New_card"):
+			new_Card(deck)
+
+#Cuando el raton esta encima de una carta la marca como selected
+func _on_card_mouse_entered(card: Node) -> void:
+	print("si funca el hover")
+	card.select_Card()
+	#card.position.y = position.y + HOVERY;
+
+#Cuando el raton deja de estar encima de una carta la desmarca
+func _on_card_mouse_exited(card: Node) -> void:
+	print("Se sale del hover")
+	card.unselect_Card()
+	#card.position.y = position.y - HOVERY;
+	
+#organiza la mano y gestiona el hover (es lo del último if)
+func _organize_hand() -> void:
 	for card in get_children():
 		var hand_ratio = 0.5
 		
@@ -26,24 +68,5 @@ func _process(delta: float) -> void:
 		destination.origin.z += curve.sample(hand_ratio) * HAND_WIDTH
 		
 		card.global_transform = destination
-		#print("Hay una carta en x", destination.x, " y ", destination.y, " z ", destination.z)
-		
-
-func _draw_card(deck: Node) -> void:
-	if(player):
-		new_Card(deck)
-
-func new_Card(deck: Node) -> void:
-	#var new_card = CARD_SCENE.instantiate()
-	#add_child(new_card)
-	var mazo = deck
-	print("Tamaño mazo: " , mazo.get_deck_size())
-	if mazo.get_deck_size() > 0:
-		add_child(mazo.get_nex_card())
-		print("Se esta mete un hijo ")
-	
-	
-func _unhandled_key_input(event: InputEvent) -> void:
-	if(!player):
-		if event.is_action_pressed("New_card"):
-			new_Card(deck)
+		if (card.is_card_selected()):
+			card.global_transform.origin.y = card.global_transform.origin.y + HOVERY

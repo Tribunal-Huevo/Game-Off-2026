@@ -21,6 +21,9 @@ albedo_texture = ExtResource("4_4tkg3")
 material = SubResource("StandardMaterial3D_fo0v4")
 size = Vector2(0.062, 0.095)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_cyb3g"]
+size = Vector3(0.010513306, 0.027168274, 0.005859375)
+
 [node name="Card" type="Node3D" unique_id=1719931975]
 script = ExtResource("1_73nwn")
 
@@ -30,3 +33,10 @@ mesh = SubResource("QuadMesh_fo0v4")
 [node name="Back" type="MeshInstance3D" parent="." unique_id=1789117535]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 mesh = SubResource("QuadMesh_i4s4l")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=108382322]
+transform = Transform3D(5.641777, 0, 0, 0, 9.886352, 0, 0, 0, 0.6929959, 0, 0, -0.0003018938)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=2145701103]
+transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 1, 8.0357684e-05, -0.008457144, 0.001341478)
+shape = SubResource("BoxShape3D_cyb3g")
