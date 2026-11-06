@@ -37,3 +37,6 @@ func _generate_deck() -> void:
 func get_nex_card() -> Card:
 	var c = Card.new_card(_cards.pop_back())
 	return c
+
+func get_deck_size() -> int:
+	return _cards.size()

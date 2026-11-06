@@ -37,8 +37,8 @@ func new_Card(deck: Node) -> void:
 	#var new_card = CARD_SCENE.instantiate()
 	#add_child(new_card)
 	var mazo = deck
-	print("Tamaño mazo: " , mazo._cards.size())
-	if mazo._cards.size() > 0:
+	print("Tamaño mazo: " , mazo.get_deck_size())
+	if mazo.get_deck_size() > 0:
 		add_child(mazo.get_nex_card())
 		print("Se esta mete un hijo ")
 	
