@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://do0wrepmsmmsk"]
+
+[ext_resource type="PackedScene" uid="uid://frmhkdvuqk6f" path="res://placeholders/hand/hand.tscn" id="1_cqvw3"]
+
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_5dcdb"]
+albedo_color = Color(0.012617188, 0.012617188, 0.012617188, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_6cqr3"]
+material = SubResource("ORMMaterial3D_5dcdb")
+
+[node name="Mammon" type="Node3D" unique_id=1133050660]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=592366203]
+mesh = SubResource("CapsuleMesh_6cqr3")
+
+[node name="Hand" parent="." unique_id=862140363 instance=ExtResource("1_cqvw3")]

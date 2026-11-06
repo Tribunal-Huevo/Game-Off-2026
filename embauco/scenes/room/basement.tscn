@@ -2,10 +2,12 @@
 
 [ext_resource type="Script" uid="uid://bnrcykdn2egee" path="res://scenes/room/basement.gd" id="1_ncac1"]
 [ext_resource type="PackedScene" uid="uid://btxyq0s2bg2s0" path="res://scenes/room/chair/chair.tscn" id="2_roefk"]
+[ext_resource type="PackedScene" uid="uid://do0wrepmsmmsk" path="res://scenes/mammon/mammon.tscn" id="3_1qy25"]
 [ext_resource type="PackedScene" uid="uid://cbeeus1htlnr6" path="res://scenes/player/player.tscn" id="3_xj15e"]
 [ext_resource type="PackedScene" uid="uid://6kx80ksk3eud" path="res://scenes/user_interface/pause_menu.tscn" id="4_1qy25"]
 [ext_resource type="PackedScene" uid="uid://dajwth8fw35n2" path="res://scenes/cards/deck/deck.tscn" id="6_roefk"]
-[ext_resource type="PackedScene" uid="uid://frmhkdvuqk6f" path="res://placeholders/hand/hand.tscn" id="6_xj15e"]
+[ext_resource type="PackedScene" uid="uid://b5yef0a0ojum1" path="res://scenes/cards/card.tscn" id="6_xj15e"]
+[ext_resource type="PackedScene" uid="uid://w104dxe82rgc" path="res://placeholders/furniture/antique_table.glb" id="7_xj15e"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xlnlo"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -18,6 +20,9 @@ sky_material = SubResource("ProceduralSkyMaterial_xlnlo")
 background_mode = 2
 sky = SubResource("Sky_iym5g")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_roefk"]
+albedo_color = Color(0.27839726, 0.073209606, 0.09352485, 1)
+
 [node name="Node3D" type="Node3D" unique_id=89953794]
 script = ExtResource("1_ncac1")
 
@@ -28,18 +33,19 @@ environment = SubResource("Environment_62ufc")
 transform = Transform3D(-0.9602937, 0.21742833, -0.17481688, 0, 0.62660384, 0.77933794, 0.27899107, 0.7483933, -0.60172373, 0, 0, 0)
 shadow_enabled = true
 
-[node name="PlaceholderBox3D" type="CSGBox3D" parent="." unique_id=1363585177]
+[node name="PlaceholderFloor3D" type="CSGBox3D" parent="." unique_id=1363585177]
 transform = Transform3D(20, 0, 0, 0, 1, 0, 0, 0, 20, 0, -0.5, 0)
 use_collision = true
-
-[node name="Chair" parent="." unique_id=653590647 instance=ExtResource("2_roefk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2456498, 0, 0)
+material = SubResource("StandardMaterial3D_roefk")
 
 [node name="Player" parent="." unique_id=1631573747 instance=ExtResource("3_xj15e")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.232299, 0)
+transform = Transform3D(-0.9998273, 0, -0.01858238, 0, 1, 0, 0.01858238, 0, -0.9998273, 0, 0.9538424, -4.2227554)
+
+[node name="Mammon" parent="." unique_id=1133050660 instance=ExtResource("3_1qy25")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4945481, 0.605513, 0.02339375)
 
 [node name="Deck" parent="." unique_id=2121647248 instance=ExtResource("6_roefk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4477324, 0.80001694, -0.6823199)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2927983, 0.9602051, -0.2781916)
 
 [node name="Hand" parent="Deck" unique_id=862140363 instance=ExtResource("6_xj15e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.88796186, 0.2553125, 0.5374725)
@@ -48,3 +54,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.88796186, 0.2553125, 0.5374
 
 [node name="PauseMenu" parent="CanvasLayer" unique_id=1937535549 instance=ExtResource("4_1qy25")]
 visible = false
+
+[node name="Card" parent="." unique_id=1719931975 instance=ExtResource("6_xj15e")]
+transform = Transform3D(-15.565653, 0, 3.1440213, 0, 15.88, 0, -3.1440213, 0, -15.565653, -5.086941, 1.5425136, 2.0921297)
+
+[node name="Sketchfab_Scene" parent="." unique_id=1264453596 instance=ExtResource("7_xj15e")]
+transform = Transform3D(0.315, 0, 0, 0, 0.315, 0, 0, 0, 0.315, 0, 0.827, 0)
+
+[node name="Chair" parent="." unique_id=653590647 instance=ExtResource("2_roefk")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 1.08, 0.406, 0)

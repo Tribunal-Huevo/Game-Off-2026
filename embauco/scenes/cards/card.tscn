@@ -1,13 +1,12 @@
 [gd_scene format=3 uid="uid://b5yef0a0ojum1"]
 
 [ext_resource type="Script" uid="uid://ctm838b0xlda8" path="res://scenes/cards/card.gd" id="1_73nwn"]
-[ext_resource type="Texture2D" uid="uid://0cilja2v6vdb" path="res://placeholders/mazo/Baraja_ESP.png" id="3_mo7yc"]
+[ext_resource type="Texture2D" uid="uid://bj47x7eaearq3" path="res://placeholders/mazo/Carta10MazaConFondo.png" id="2_jl6rh"]
 [ext_resource type="Texture2D" uid="uid://do285fkr7j1xa" path="res://icon.svg" id="4_4tkg3"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o76l1"]
 transparency = 1
-albedo_texture = ExtResource("3_mo7yc")
-uv1_scale = Vector3(0.083, 0.2, 1)
+albedo_texture = ExtResource("2_jl6rh")
 
 [sub_resource type="QuadMesh" id="QuadMesh_fo0v4"]
 resource_local_to_scene = true
