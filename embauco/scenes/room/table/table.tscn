@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bk7d7u8eshbcc"]
+
+[ext_resource type="Script" uid="uid://bcl20ywtm2v18" path="res://scenes/room/table/table.gd" id="1_gexnd"]
+[ext_resource type="PackedScene" uid="uid://w104dxe82rgc" path="res://placeholders/furniture/antique_table.glb" id="3_hqe7x"]
+
+[node name="Table" type="Node3D" unique_id=1266836209]
+script = ExtResource("1_gexnd")
+
+[node name="Sketchfab_Scene" parent="." unique_id=1696418663 instance=ExtResource("3_hqe7x")]
+transform = Transform3D(0.315, 0, 0, 0, 0.315, 0, 0, 0, 0.315, 0, 0.827, 0)
+
+[node name="Palos" type="Node3D" parent="." unique_id=1800914589]
+
+[node name="Oros" type="Marker3D" parent="Palos" unique_id=456935897]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.98, 0)
+
+[node name="Copas" type="Marker3D" parent="Palos" unique_id=1264514403]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.98, 0)
+
+[node name="Espadas" type="Marker3D" parent="Palos" unique_id=719329846]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.98, 0)
+
+[node name="Bastos" type="Marker3D" parent="Palos" unique_id=1299465144]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.98, 0)
