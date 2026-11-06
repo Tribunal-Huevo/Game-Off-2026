@@ -6,25 +6,44 @@ const MOUSE_SENS: float = 0.01
 
 @onready var neck: Node3D = $Neck
 
-# The chair controls the seated state; the player only gates movement and look.
+# The chair manages the seated state and horizontal look while seated.
 var current_chair: StaticBody3D = null
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
-		if current_chair == null:
-			rotate_y(-(event.relative.x * MOUSE_SENS))
-		neck.rotate_x(-event.relative.y * MOUSE_SENS)
-		neck.rotation.x = deg_to_rad(clamp(rad_to_deg(neck.rotation.x), -90, 50))
+		if current_chair != null:
+			_sitting_camera(event)
+		else:
+			_walking_camera(event)
 
 func _physics_process(delta: float) -> void:
 	if current_chair != null:
-		velocity = Vector3.ZERO
-		return
+		_playing_cards()
+	else:
+		_walking(delta)
 
+func _playing_cards() -> void:
+	velocity = Vector3.ZERO
+
+func _sitting_camera(event: InputEventMouseMotion) -> void:
+	_look_vertical(event)
+
+func _walking_camera(event: InputEventMouseMotion) -> void:
+	rotate_y(-event.relative.x * MOUSE_SENS)
+	_look_vertical(event)
+
+func _look_vertical(event: InputEventMouseMotion) -> void:
+	neck.rotate_x(-event.relative.y * MOUSE_SENS)
+	neck.rotation.x = deg_to_rad(clamp(rad_to_deg(neck.rotation.x), -90, 50))
+
+func _walking(delta: float) -> void:
+	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
-	var input_dir := Input.get_vector("left", "right", "forward", "backwards")
+	# Get the input direction and handle the movement/deceleration.
+	# As good practice, you should replace UI actions with custom gameplay actions.
+	var input_dir := Input.get_vector("MoveLeft", "MoveRight", "MoveForward", "MoveBackwards")
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	if direction:
 		velocity.x = direction.x * SPEED
