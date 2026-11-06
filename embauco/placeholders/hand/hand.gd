@@ -5,12 +5,15 @@ const HAND_WIDTH: float = 0.5
 @export var curve : Curve
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	await get_tree().process_frame
+	var deck = get_tree().get_first_node_in_group("Deck")
+	deck.draw_card.connect(_draw_card)
 	pass # Replace with function body.
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	
+	#print("------------------------------------------------------------------------------------", get_child_count())
 	for card in get_children():
 		var hand_ratio = 0.5
 		
@@ -18,20 +21,25 @@ func _process(delta: float) -> void:
 			hand_ratio = float(card.get_index())/float(get_child_count()-1)
 			
 		var destination = global_transform
-		destination.origin.x += curve.sample(hand_ratio) * HAND_WIDTH
+		destination.origin.z += curve.sample(hand_ratio) * HAND_WIDTH
 		
 		card.global_transform = destination
+		#print("Hay una carta en x", destination.x, " y ", destination.y, " z ", destination.z)
 		
 
-func new_Card() -> void:
+func _draw_card(deck: Node) -> void:
+	new_Card(deck)
+
+func new_Card(deck: Node) -> void:
 	#var new_card = CARD_SCENE.instantiate()
 	#add_child(new_card)
-	var mazo = get_parent()
+	var mazo = deck
 	print("Tamaño mazo: " , mazo._cards.size())
 	if mazo._cards.size() > 0:
 		add_child(mazo.get_nex_card())
+		print("Se esta mete un hijo ")
 	
 	
-func _unhandled_key_input(event: InputEvent) -> void:
-	if event.is_action_pressed("New_card"):
-		new_Card()
+#func _unhandled_key_input(event: InputEvent) -> void:
+	#if event.is_action_pressed("New_card"):
+		#new_Card()

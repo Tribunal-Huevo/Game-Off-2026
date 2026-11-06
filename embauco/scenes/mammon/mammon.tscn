@@ -14,3 +14,4 @@ material = SubResource("ORMMaterial3D_5dcdb")
 mesh = SubResource("CapsuleMesh_6cqr3")
 
 [node name="Hand" parent="." unique_id=862140363 instance=ExtResource("1_cqvw3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.76516736, 0.49787736, 0)

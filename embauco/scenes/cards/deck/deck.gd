@@ -5,16 +5,19 @@ const _VALUES: Array[int] = [1, 2, 3, 4, 5, 6, 7, 10, 11, 12]
 @onready var card_spawn: Marker3D = $CardSpawn
 var _cards: Array[CardData] = []
 
+signal draw_card(deck: Node)
 
 func _ready() -> void:
+	add_to_group("Deck")
 	_generate_deck()
 
 
 func _on_area_3d_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
 	if event.is_action_pressed("interact"):
-		var new_card = Card.new_card(_cards.pop_back())
-		add_child(new_card)
-		new_card.position = card_spawn.position
+		#var new_card = Card.new_card(_cards.pop_back())
+		#add_child(new_card)
+		#new_card.position = card_spawn.position
+		draw_card.emit(self)
 	pass
 
 
