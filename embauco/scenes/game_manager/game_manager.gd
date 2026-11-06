@@ -53,7 +53,7 @@ var current_turn: Turn
 
 func _ready() -> void:
 	main()
-	call_deferred("test_mammon")
+	#call_deferred("test_mammon")
 
 
 func main() -> void:

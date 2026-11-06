@@ -53,6 +53,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 func _on_card_mouse_entered(card: Node) -> void:
 	print("si funca el hover")
 	card.select_Card()
+	#TODO Arreglar la escena de las cartas para que al pasar el ratón encima se mueva solo el modelo, no la escena entera
 	#card.position.y = position.y + HOVERY;
 
 
