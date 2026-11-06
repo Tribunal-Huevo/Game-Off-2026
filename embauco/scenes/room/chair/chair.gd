@@ -6,6 +6,8 @@ extends StaticBody3D
 var nearby_players: Array[Player] = []
 var occupant: Player = null
 var standing_neck_y: float
+var standing_position: Vector3
+var standing_neck_pitch: float
 
 func _ready() -> void:
 	interaction_area.body_entered.connect(_on_body_entered)
@@ -26,19 +28,27 @@ func _unhandled_input(event: InputEvent) -> void:
 func _input(event: InputEvent) -> void:
 	if is_instance_valid(occupant) and event is InputEventMouseMotion:
 		occupant.rotate_y(-event.relative.x * occupant.MOUSE_SENS)
-		occupant.rotation.y = clampf(occupant.rotation.y, deg_to_rad(-45.0), deg_to_rad(45.0))
+		var relative_yaw := wrapf(occupant.global_rotation.y - global_rotation.y, -PI, PI)
+		occupant.global_rotation.y = global_rotation.y + clampf(relative_yaw, deg_to_rad(-45.0), deg_to_rad(45.0))
 
 func _sit_down(player: Player) -> void:
 	occupant = player
 	standing_neck_y = player.neck.position.y
+	standing_neck_pitch = player.neck.rotation.x
+	standing_position = player.global_position
 	player.current_chair = self
-	player.global_position = _sit_position.global_position
+	# Keep the capsule and camera above the stool, not inside its mesh.
+	player.global_position = _sit_position.global_position + Vector3.UP * 0.7
 	player.velocity = Vector3.ZERO
+	player.global_rotation.y = global_rotation.y
+	player.neck.rotation.x = deg_to_rad(-12.0)
 	player.neck.position.y = standing_neck_y - 0.6
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func _stand_up() -> void:
 	occupant.neck.position.y = standing_neck_y
+	occupant.neck.rotation.x = standing_neck_pitch
+	occupant.global_position = standing_position
 	occupant.current_chair = null
 	occupant = null
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED

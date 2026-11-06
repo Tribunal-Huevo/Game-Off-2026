@@ -59,4 +59,4 @@ transform = Transform3D(-15.565653, 0, 3.1440213, 0, 15.88, 0, -3.1440213, 0, -1
 transform = Transform3D(0.315, 0, 0, 0, 0.315, 0, 0, 0, 0.315, 0, 0.827, 0)
 
 [node name="Chair" parent="." unique_id=653590647 instance=ExtResource("2_roefk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8739652, 0.5035311, 0)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 1.08, 0.406, 0)
