@@ -1,25 +1,18 @@
 [gd_scene format=3 uid="uid://btxyq0s2bg2s0"]
 
-[ext_resource type="Script" uid="uid://dhu8pvhetef81" path="res://scenes/room/chair/chair.gd" id="1_kigu0"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_21v5p"]
-albedo_color = Color(1, 0.078431375, 1, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_uvbrd"]
-material = SubResource("StandardMaterial3D_21v5p")
+[ext_resource type="Script" uid="uid://dhu8pvhetef81" path="res://scenes/room/chair/chair.gd" id="1_21v5p"]
+[ext_resource type="PackedScene" uid="uid://sg8n42fgy4jh" path="res://placeholders/furniture/bar_stool.glb" id="2_kmxpw"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_21v5p"]
+size = Vector3(0.45, 0.8, 0.46)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_d3ix3"]
 radius = 1.5
 
 [node name="Chair" type="StaticBody3D" unique_id=653590647 node_paths=PackedStringArray("interaction_area", "_sit_position")]
-script = ExtResource("1_kigu0")
+script = ExtResource("1_21v5p")
 interaction_area = NodePath("InteractionArea")
 _sit_position = NodePath("SitPosition")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1287850818]
-mesh = SubResource("BoxMesh_uvbrd")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1858475615]
 shape = SubResource("BoxShape3D_21v5p")
@@ -30,4 +23,7 @@ shape = SubResource("BoxShape3D_21v5p")
 shape = SubResource("SphereShape3D_d3ix3")
 
 [node name="SitPosition" type="Marker3D" parent="." unique_id=957771014]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.67148125, 0)
+
+[node name="ChairModel" parent="." unique_id=1162676854 instance=ExtResource("2_kmxpw")]
+transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 0, -0.39398196, -0.043780625)
