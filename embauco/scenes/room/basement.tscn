@@ -59,7 +59,7 @@ visible = false
 transform = Transform3D(-15.565653, 0, 3.1440213, 0, 15.88, 0, -3.1440213, 0, -15.565653, -5.086941, 1.5425136, 2.0921297)
 
 [node name="Chair" parent="." unique_id=653590647 instance=ExtResource("2_roefk")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 1.08, 0.406, 0)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.8189101, 0.406, 0)
 
 [node name="Table" parent="." unique_id=1266836209 instance=ExtResource("8_1qy25")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04843664, 0, 0)

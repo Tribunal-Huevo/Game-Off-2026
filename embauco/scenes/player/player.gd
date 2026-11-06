@@ -26,8 +26,31 @@ func _playing_cards() -> void:
 	velocity = Vector3.ZERO
 
 func _sitting_camera(event: InputEventMouseMotion) -> void:
-	_look_vertical(event)
+	var sensibilidad_sentado := MOUSE_SENS * 0.3
 
+	# Giro horizontal respecto a la orientación de la silla.
+	rotate_y(-event.relative.x * sensibilidad_sentado)
+
+	var giro_relativo := wrapf(
+		global_rotation.y - current_chair.global_rotation.y,
+		-PI,
+		PI
+	)
+
+	global_rotation.y = current_chair.global_rotation.y + clampf(
+		giro_relativo,
+		deg_to_rad(-15.0),
+		deg_to_rad(15.0)
+	)
+
+	# Inclinación vertical.
+	neck.rotate_x(-event.relative.y * sensibilidad_sentado)
+	neck.rotation.x = clampf(
+		neck.rotation.x,
+		deg_to_rad(-30.0),
+		deg_to_rad(5.0)
+	)
+	
 func _walking_camera(event: InputEventMouseMotion) -> void:
 	rotate_y(-event.relative.x * MOUSE_SENS)
 	_look_vertical(event)
