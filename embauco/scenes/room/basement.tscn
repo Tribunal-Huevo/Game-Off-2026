@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" uid="uid://bnrcykdn2egee" path="res://scenes/room/basement.gd" id="1_ncac1"]
 [ext_resource type="PackedScene" uid="uid://btxyq0s2bg2s0" path="res://scenes/room/chair/chair.tscn" id="2_roefk"]
+[ext_resource type="PackedScene" uid="uid://do0wrepmsmmsk" path="res://scenes/mammon/mammon.tscn" id="3_1qy25"]
 [ext_resource type="PackedScene" uid="uid://cbeeus1htlnr6" path="res://scenes/player/player.tscn" id="3_xj15e"]
 [ext_resource type="PackedScene" uid="uid://6kx80ksk3eud" path="res://scenes/user_interface/pause_menu.tscn" id="4_1qy25"]
 [ext_resource type="PackedScene" uid="uid://dajwth8fw35n2" path="res://scenes/cards/deck/deck.tscn" id="6_roefk"]
-[ext_resource type="PackedScene" uid="uid://frmhkdvuqk6f" path="res://placeholders/hand/hand.tscn" id="6_xj15e"]
 [ext_resource type="PackedScene" uid="uid://b5yef0a0ojum1" path="res://scenes/cards/card.tscn" id="6_xj15e"]
 [ext_resource type="PackedScene" uid="uid://w104dxe82rgc" path="res://placeholders/furniture/antique_table.glb" id="7_xj15e"]
 
@@ -40,6 +40,9 @@ material = SubResource("StandardMaterial3D_roefk")
 
 [node name="Player" parent="." unique_id=1631573747 instance=ExtResource("3_xj15e")]
 transform = Transform3D(-0.9998273, 0, -0.01858238, 0, 1, 0, 0.01858238, 0, -0.9998273, 0, 0.9538424, -4.2227554)
+
+[node name="Mammon" parent="." unique_id=1133050660 instance=ExtResource("3_1qy25")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4945481, 0.605513, 0.02339375)
 
 [node name="Deck" parent="." unique_id=2121647248 instance=ExtResource("6_roefk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2927983, 0.9602051, -0.2781916)
