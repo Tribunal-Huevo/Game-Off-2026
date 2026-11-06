@@ -10,7 +10,6 @@ enum Palos {
 }
 const CARD = preload("uid://b5yef0a0ojum1")
 
-
 @onready var _front: MeshInstance3D = $Front
 
 var palo: Palos
@@ -21,6 +20,7 @@ var sprite: Material:
 		_front.material_override = value
 		print("Material cambiado")
 
+
 static func new_card(data: CardData) -> Card:
 	var c = CARD.instantiate()
 	c.palo = data.palo
@@ -28,14 +28,18 @@ static func new_card(data: CardData) -> Card:
 #   c.sprite = _get_sprite_material(data.id)
 	return c
 
+
 func select_Card() -> void:
 	selected = true
 
+
 func unselect_Card() -> void:
 	selected = false
-	
+
+
 func is_card_selected() -> bool:
 	return selected
+
 
 #func _get_sprite_material(id: int):
 	# TODO Add logic to get the card images and uncomment c.sprite line

@@ -49,8 +49,8 @@ func place_card(carta: Card) -> void:
 	# Dejamos la carta tumbada sobre la mesa, con el anverso hacia arriba.
 	carta.rotation_degrees = Vector3(-90, 90, 0)
 	carta.scale = Vector3.ONE * 2.0
-	
-	
+
+
 func rules_check(carta:Card) -> bool:
 	var indice = ORDEN_CARTAS.find(carta.value)
 	var pila: Array = pilas[carta.palo]
@@ -67,4 +67,3 @@ func rules_check(carta:Card) -> bool:
 			return true
 
 	return false
-	

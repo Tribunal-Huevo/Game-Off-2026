@@ -9,6 +9,7 @@ const MOUSE_SENS: float = 0.01
 # The chair manages the seated state and horizontal look while seated.
 var current_chair: StaticBody3D = null
 
+
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		if current_chair != null:
@@ -16,14 +17,17 @@ func _input(event: InputEvent) -> void:
 		else:
 			_walking_camera(event)
 
+
 func _physics_process(delta: float) -> void:
 	if current_chair != null:
 		_playing_cards()
 	else:
 		_walking(delta)
 
+
 func _playing_cards() -> void:
 	velocity = Vector3.ZERO
+
 
 func _sitting_camera(event: InputEventMouseMotion) -> void:
 	var sensibilidad_sentado := MOUSE_SENS * 0.3
@@ -50,14 +54,17 @@ func _sitting_camera(event: InputEventMouseMotion) -> void:
 		deg_to_rad(-30.0),
 		deg_to_rad(5.0)
 	)
-	
+
+
 func _walking_camera(event: InputEventMouseMotion) -> void:
 	rotate_y(-event.relative.x * MOUSE_SENS)
 	_look_vertical(event)
 
+
 func _look_vertical(event: InputEventMouseMotion) -> void:
 	neck.rotate_x(-event.relative.y * MOUSE_SENS)
 	neck.rotation.x = deg_to_rad(clamp(rad_to_deg(neck.rotation.x), -90, 50))
+
 
 func _walking(delta: float) -> void:
 	# Add the gravity.

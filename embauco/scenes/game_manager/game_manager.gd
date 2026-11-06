@@ -17,12 +17,13 @@ func test_mammon() -> void:
 	var marcadores = ["Oros", "Copas", "Espadas", "Bastos"]
 	var orden_prueba = [5, 4, 6, 3, 7, 2, 10, 1, 11, 12]
 	var cartas_jugadas := 0
+	var datos: CardData = null
 
 	for valor in orden_prueba:
 		for palo_index in range(palos.size()):
 			var indice_carta := -1
 			for i in range(cartas_mazo.size()):
-				var datos: CardData = cartas_mazo[i]
+				datos = cartas_mazo[i]
 				if datos.palo == palos[palo_index] and datos.value == valor:
 					indice_carta = i
 					break
@@ -31,7 +32,7 @@ func test_mammon() -> void:
 				print("PRUEBA FALLIDA: no se ha encontrado el ", valor, " de ", marcadores[palo_index])
 				return
 
-			var datos: CardData = cartas_mazo[indice_carta]
+			datos = cartas_mazo[indice_carta]
 			cartas_mazo.remove_at(indice_carta)
 			var carta: Card = Card.new_card(datos)
 			mammon.get_node("Hand").add_child(carta)
