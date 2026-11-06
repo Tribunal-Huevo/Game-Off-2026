@@ -46,6 +46,9 @@ func place_card(carta: Card) -> void:
 
 	var desplazamiento = (indice - indice_cinco) * SEPARACION_CARTAS
 	carta.position = Vector3(0, 0, desplazamiento)
+	# Dejamos la carta tumbada sobre la mesa, con el anverso hacia arriba.
+	carta.rotation_degrees = Vector3(-90, 90, 0)
+	carta.scale = Vector3.ONE * 2.0
 	
 	
 func rules_check(carta:Card) -> bool:
