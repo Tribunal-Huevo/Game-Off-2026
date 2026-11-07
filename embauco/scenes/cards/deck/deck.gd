@@ -32,11 +32,12 @@ func _generate_deck() -> void:
 		for v in _VALUES:
 			id += 1
 			_cards.append(CardData.new_data(id, p, v))
-	print(_cards)
-	
+
+
 func get_nex_card() -> Card:
 	var c = Card.new_card(_cards.pop_back())
 	return c
+
 
 func get_deck_size() -> int:
 	return _cards.size()
