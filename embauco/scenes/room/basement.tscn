@@ -28,11 +28,12 @@ albedo_color = Color(0.27839726, 0.073209606, 0.09352485, 1)
 [node name="Node3D" type="Node3D" unique_id=89953794]
 script = ExtResource("1_ncac1")
 
-[node name="GameManager" parent="." unique_id=345521405 node_paths=PackedStringArray("player", "mammon", "table", "deck") instance=ExtResource("2_wlhqs")]
+[node name="GameManager" parent="." unique_id=345521405 node_paths=PackedStringArray("player", "mammon", "table", "deck", "playerHand") instance=ExtResource("2_wlhqs")]
 player = NodePath("../Player")
 mammon = NodePath("../Mammon")
 table = NodePath("../Table")
 deck = NodePath("../Deck")
+playerHand = NodePath("../Hand")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=92136959]
 environment = SubResource("Environment_62ufc")
