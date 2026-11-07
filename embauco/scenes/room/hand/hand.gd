@@ -44,12 +44,13 @@ func new_Card(_deck: Node) -> void:
 	var mazo = _deck
 	
 	if mazo.get_deck_size() > 0:
-		var card = _deck.get_nex_card()
-		add_child(card)
-		
+		var card = _deck.get_nex_card(self)
+
 		if(player):
 			card.get_node("Area3D").mouse_entered.connect(_on_card_mouse_entered.bind(card))
 			card.get_node("Area3D").mouse_exited.connect(_on_card_mouse_exited.bind(card))
+
+	#_organize_hand()
 
 
 #Hace que las manos que no esten marcadas como de jugador roben una carta	
@@ -70,13 +71,11 @@ func _on_card_mouse_entered(card: Node) -> void:
 		set_hover(card)
 
 
-
 #Cuando el raton deja de estar encima de una carta la desmarca
 func _on_card_mouse_exited(card: Node) -> void:
 	if is_ancestor_of(card):
 		card.unselect_Card()
 		unset_hover(card)
-
 
 
 #organiza la mano y gestiona el hover (es lo del último if)

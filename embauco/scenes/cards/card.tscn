@@ -1,16 +1,18 @@
 [gd_scene format=3 uid="uid://b5yef0a0ojum1"]
 
 [ext_resource type="Script" uid="uid://ctm838b0xlda8" path="res://scenes/cards/card.gd" id="1_73nwn"]
-[ext_resource type="Texture2D" uid="uid://bj47x7eaearq3" path="res://placeholders/mazo/Carta10MazaConFondo.png" id="2_jl6rh"]
+[ext_resource type="Shader" uid="uid://cltaoqw610su0" path="res://assets/shaders/cards_shader.gdshader" id="2_jl6rh"]
 [ext_resource type="Texture2D" uid="uid://do285fkr7j1xa" path="res://icon.svg" id="4_4tkg3"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o76l1"]
-transparency = 1
-albedo_texture = ExtResource("2_jl6rh")
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_asbiw"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_jl6rh")
+shader_parameter/texture_index = 0
 
 [sub_resource type="QuadMesh" id="QuadMesh_fo0v4"]
 resource_local_to_scene = true
-material = SubResource("StandardMaterial3D_o76l1")
+material = SubResource("ShaderMaterial_asbiw")
 size = Vector2(0.062, 0.095)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fo0v4"]
