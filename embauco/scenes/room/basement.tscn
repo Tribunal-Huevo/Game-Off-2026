@@ -67,8 +67,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4945481, 0.605513, 0.02339
 transform = Transform3D(-0.0055037895, 0, 0.99998486, 0, 1, 0, -0.99998486, 0, -0.0055037895, 0.24226356, 0.99639976, 0.04796551)
 table = NodePath("../Environment/Table")
 
-[node name="Deck" parent="." unique_id=2121647248 instance=ExtResource("6_roefk")]
+[node name="Deck" parent="." unique_id=2121647248 node_paths=PackedStringArray("card_generator") instance=ExtResource("6_roefk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.026726305, 0.93013775, -0.532892)
+card_generator = NodePath("../CardGenerator")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1517021331]
 

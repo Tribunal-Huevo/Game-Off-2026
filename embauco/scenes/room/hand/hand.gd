@@ -39,14 +39,14 @@ func _draw_card(_deck: Node) -> void:
 #Saca la última carta del mazo y la añade como hija de la mano
 func new_Card(_deck: Node) -> void:
 	var mazo = deck
-	print("Tamaño mazo: " , mazo.get_deck_size())
+	#print("Tamaño mazo: " , mazo.get_deck_size())
 	if mazo.get_deck_size() > 0:
-		var card = deck.get_nex_card()
-		add_child(card)
+		var card = deck.get_nex_card(self)
+		#add_child(card)
 		if(player):
 			card.get_node("Area3D").mouse_entered.connect(_on_card_mouse_entered.bind(card))
 			card.get_node("Area3D").mouse_exited.connect(_on_card_mouse_exited.bind(card))
-		print("Se esta mete un hijo ")
+		#print("Se esta mete un hijo ")
 	#_organize_hand()
 
 
@@ -59,7 +59,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 #Cuando el raton esta encima de una carta la marca como selected
 func _on_card_mouse_entered(card: Node) -> void:
-	print("si funca el hover")
+	#print("si funca el hover")
 	card.select_Card()
 	#TODO Arreglar la escena de las cartas para que al pasar el ratón encima se mueva solo el modelo, no la escena entera
 	#card.position.y = position.y + HOVERY;
@@ -67,7 +67,7 @@ func _on_card_mouse_entered(card: Node) -> void:
 
 #Cuando el raton deja de estar encima de una carta la desmarca
 func _on_card_mouse_exited(card: Node) -> void:
-	print("Se sale del hover")
+	#print("Se sale del hover")
 	card.unselect_Card()
 	#card.position.y = position.y - HOVERY;
 
