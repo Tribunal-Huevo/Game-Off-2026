@@ -6,6 +6,7 @@ const HOVERY = 0.02
 
 @export var curve : Curve
 @export var player = true
+@export var table: Node3D
 var deck
 
 
@@ -19,6 +20,13 @@ func _ready() -> void:
 # llama a la función que controla al abanico cada frame
 func _process(_delta: float) -> void:
 	_organize_hand()	
+	if Input.is_action_just_released("interact"):
+		for card in get_children():
+			if (card.is_card_selected()):
+				#card.queue_free()
+				remove_child(card)
+				table.place_card(card)
+				
 	pass
 
 
