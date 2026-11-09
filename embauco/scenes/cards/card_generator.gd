@@ -39,7 +39,6 @@ func _create_textures():
 	if dir == null:
 		push_error("Carpeta no encontrada")
 
-	dir.list_dir_begin()
 	var file_names := Array(dir.get_files())
 	file_names.sort_custom(func(a, b):
 		var id_a = int(a.get_slice("-", 0))
@@ -55,8 +54,6 @@ func _create_textures():
 			if texture:
 				images.append(texture.get_image())
 		#file_name = dir.get_next()
-		
-	dir.list_dir_end()
 
 	if images.is_empty():
 		push_error("No se encontraron imágenes")

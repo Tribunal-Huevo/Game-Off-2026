@@ -25,7 +25,7 @@ func _generate_deck() -> void:
 	if _cards: # Array not empty for some reason
 		push_error("Posible segunda llamada a _ready / array relleno antes de tiempo")
 		return
-
+	
 	var id := 0
 	for p in Card.Palos.values():
 		for v in _VALUES:
@@ -35,5 +35,7 @@ func _generate_deck() -> void:
 
 
 func _draw_card(parent: Node3D) -> Card:
-	var next_card: CardData = _cards.pop_back()
-	return _card_generator.create_card(next_card, parent)
+	if _cards.size() != 0:
+		var next_card: CardData = _cards.pop_back()
+		return _card_generator.create_card(next_card, parent)
+	return null
