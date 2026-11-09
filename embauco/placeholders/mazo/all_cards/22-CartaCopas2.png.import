@@ -2,7 +2,7 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bix04hfav1hao"
+uid="uid://cljgl8aam2vh6"
 path="res://.godot/imported/22-CartaCopas2.png-59b80db2d055a7dea0287f3a619cffdf.ctex"
 metadata={
 "vram_texture": false
@@ -25,7 +25,7 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=false
 mipmaps/limit=-1
-roughness/mode=1
+roughness/mode=0
 roughness/src_normal=""
 process/channel_remap/red=0
 process/channel_remap/green=1
