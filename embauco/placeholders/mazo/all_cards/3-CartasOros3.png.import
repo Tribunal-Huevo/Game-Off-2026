@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dlsfliv3p38c7"
-path="res://.godot/imported/10-CartaOros12.png-c30b834d42b503ed64439e38d663ab7a.ctex"
+uid="uid://8253fggyy57h"
+path="res://.godot/imported/3-CartasOros3.png-9990d91c60c74a993c7798c422ef6651.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://placeholders/mazo/all_cards/10-CartaOros12.png"
-dest_files=["res://.godot/imported/10-CartaOros12.png-c30b834d42b503ed64439e38d663ab7a.ctex"]
+source_file="res://placeholders/mazo/all_cards/3-CartasOros3.png"
+dest_files=["res://.godot/imported/3-CartasOros3.png-9990d91c60c74a993c7798c422ef6651.ctex"]
 
 [params]
 
