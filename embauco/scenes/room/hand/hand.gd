@@ -22,7 +22,7 @@ func _input(event: InputEvent) -> void:
 
 #Saca la última carta del mazo y la añade como hija de la mano
 func _new_card(card: Card) -> void:
-	if(player):
+	if(player and card != null):
 		var c_area := card.get_node("Area3D") as Area3D
 		c_area.mouse_entered.connect(_on_card_mouse_entered.bind(card))
 		c_area.mouse_exited.connect(_on_card_mouse_exited.bind(card))
@@ -50,7 +50,7 @@ func _organize_hand() -> void:
 		card.global_transform = destination
 
 
-func _set_hover(card: Node) ->void:
+func _set_hover(card: Node) -> void:
 	var front = card.get_node("Front")
 	front.position.y += HOVERY
 	front.position.z += HOVERZ
