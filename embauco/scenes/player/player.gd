@@ -5,9 +5,14 @@ const SPEED = 5.0
 const MOUSE_SENS: float = 0.01
 
 @onready var neck: Node3D = $Neck
+@export var hand: Node3D
 
 # The chair manages the seated state and horizontal look while seated.
 var current_chair: StaticBody3D = null
+
+
+func _ready() -> void:
+	hand.add_to_group("player_hand")
 
 
 func _input(event: InputEvent) -> void:
@@ -70,11 +75,10 @@ func _walking(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
+	
 	var input_dir := Input.get_vector("left", "right", "forward", "backwards")
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	
 	if direction:
 		velocity.x = direction.x * SPEED
 		velocity.z = direction.z * SPEED

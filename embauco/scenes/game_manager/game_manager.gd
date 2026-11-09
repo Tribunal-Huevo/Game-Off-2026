@@ -4,6 +4,7 @@ extends Node
 @export var mammon: Node3D
 @export var table: Node3D
 @export var deck: Node3D
+@export var playerHand: Node3D
 
 enum Turn {
 	PLAYER,
@@ -52,12 +53,20 @@ var current_turn: Turn
 
 
 func _ready() -> void:
-	main()
+	await get_tree().process_frame
+	#main()
+
 	#call_deferred("test_mammon")
 
 
 func main() -> void:
 	# Más adelante: preparar y repartir las cartas.
+	var mamoHand = mammon.get_node("Hand")
+	for i in range(10):
+		
+		mamoHand.deal_Hand1(deck)
+		playerHand.deal_Hand1(deck)
+		
 	player_turn()
 
 
