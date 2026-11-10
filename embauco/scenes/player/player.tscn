@@ -13,6 +13,7 @@ shader = ExtResource("2_dovo2")
 shader_parameter/pixel_size = 0.0
 shader_parameter/color_level = 30.0
 shader_parameter/gamma = Vector2(0.125, 10)
+shader_parameter/line_thickness = 0.0
 
 [sub_resource type="QuadMesh" id="QuadMesh_1mbid"]
 material = SubResource("ShaderMaterial_dovo2")
