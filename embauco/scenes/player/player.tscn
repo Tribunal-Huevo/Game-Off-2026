@@ -7,15 +7,15 @@
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_i4s4l"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_5hiyk"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dovo2"]
 render_priority = 0
 shader = ExtResource("2_dovo2")
-shader_parameter/pixel_size = 1.0
-shader_parameter/color_level = 20.0
+shader_parameter/pixel_size = 0.0
+shader_parameter/color_level = 30.0
 shader_parameter/gamma = Vector2(0.125, 10)
 
 [sub_resource type="QuadMesh" id="QuadMesh_1mbid"]
-material = SubResource("ShaderMaterial_5hiyk")
+material = SubResource("ShaderMaterial_dovo2")
 flip_faces = true
 size = Vector2(2, 2)
 
