@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://w104dxe82rgc" path="res://placeholders/furniture/antique_table.glb" id="3_hqe7x"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_cyb3g"]
-size = Vector3(1, 0.883728, 1.1569824)
+size = Vector3(1, 0.8554754, 1.1569824)
 
 [node name="Table" type="Node3D" unique_id=1266836209]
 script = ExtResource("1_gexnd")
@@ -29,5 +29,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.883, 0)
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=899668498]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=576980011]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43984985, 0.0037841797)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42572355, 0.0037841797)
 shape = SubResource("BoxShape3D_cyb3g")
