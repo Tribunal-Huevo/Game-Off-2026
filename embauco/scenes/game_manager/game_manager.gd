@@ -54,7 +54,7 @@ var current_turn: Turn
 
 func _ready() -> void:
 	await get_tree().process_frame
-	main()
+	#main()
 
 	#call_deferred("test_mammon")
 

@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://cbeeus1htlnr6" path="res://scenes/player/player.tscn" id="3_xj15e"]
 [ext_resource type="PackedScene" uid="uid://6kx80ksk3eud" path="res://scenes/user_interface/pause_menu.tscn" id="4_1qy25"]
 [ext_resource type="PackedScene" uid="uid://frmhkdvuqk6f" path="res://scenes/room/hand/hand.tscn" id="4_1vij6"]
+[ext_resource type="PackedScene" uid="uid://xyjqb03innm5" path="res://scenes/cards/card_generator.tscn" id="5_tycko"]
 [ext_resource type="PackedScene" uid="uid://dajwth8fw35n2" path="res://scenes/cards/deck/deck.tscn" id="6_roefk"]
 [ext_resource type="PackedScene" uid="uid://b5yef0a0ojum1" path="res://scenes/cards/card.tscn" id="6_xj15e"]
 [ext_resource type="PackedScene" uid="uid://bk7d7u8eshbcc" path="res://scenes/room/table/table.tscn" id="8_1qy25"]
@@ -25,40 +26,47 @@ sky = SubResource("Sky_iym5g")
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_roefk"]
 albedo_color = Color(0.27839726, 0.073209606, 0.09352485, 1)
 
-[node name="Node3D" type="Node3D" unique_id=89953794]
+[node name="Basement" type="Node3D" unique_id=89953794]
 script = ExtResource("1_ncac1")
 
-[node name="GameManager" parent="." unique_id=345521405 node_paths=PackedStringArray("player", "mammon", "table", "deck", "playerHand") instance=ExtResource("2_wlhqs")]
-player = NodePath("../Player")
-mammon = NodePath("../Mammon")
-table = NodePath("../Table")
-deck = NodePath("../Deck")
-playerHand = NodePath("../Hand")
+[node name="GameManager" parent="." unique_id=345521405 instance=ExtResource("2_wlhqs")]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=92136959]
+[node name="Environment" type="Node" parent="." unique_id=865137328]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=92136959]
 environment = SubResource("Environment_62ufc")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=366854768]
-transform = Transform3D(-0.9602937, 0.21742833, -0.17481688, 0, 0.62660384, 0.77933794, 0.27899107, 0.7483933, -0.60172373, 0, 0, 0)
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment" unique_id=366854768]
+transform = Transform3D(-0.9602937, 0.21742834, -0.17481688, 0, 0.6266039, 0.77933794, 0.27899107, 0.74839336, -0.60172373, 0, 0, 0)
 shadow_enabled = true
 
-[node name="PlaceholderFloor3D" type="CSGBox3D" parent="." unique_id=1363585177]
+[node name="PlaceholderFloor3D" type="CSGBox3D" parent="Environment" unique_id=1363585177]
 transform = Transform3D(20, 0, 0, 0, 1, 0, 0, 0, 20, 0, -0.5, 0)
 use_collision = true
 material = SubResource("StandardMaterial3D_roefk")
 
-[node name="Player" parent="." unique_id=1631573747 instance=ExtResource("3_xj15e")]
+[node name="Table" parent="Environment" unique_id=1266836209 instance=ExtResource("8_1qy25")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04843664, 0, 0)
+
+[node name="Chair" parent="Environment" unique_id=653590647 instance=ExtResource("2_roefk")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.8189101, 0.406, 0)
+
+[node name="CardGenerator" parent="." unique_id=1743155431 instance=ExtResource("5_tycko")]
+
+[node name="Player" parent="." unique_id=1631573747 node_paths=PackedStringArray("hand") instance=ExtResource("3_xj15e")]
 transform = Transform3D(-0.9998273, 0, -0.01858238, 0, 1, 0, 0.01858238, 0, -0.9998273, 0, 0.9538424, -4.2227554)
+hand = NodePath("../PlayerHand")
+
+[node name="PlayerHand" parent="." unique_id=862140363 node_paths=PackedStringArray("table") instance=ExtResource("4_1vij6")]
+transform = Transform3D(-0.0055037895, 0, 0.99998486, 0, 1, 0, -0.99998486, 0, -0.0055037895, 0.24226356, 0.99639976, 0.04796551)
+table = NodePath("../Environment/Table")
 
 [node name="Mammon" parent="." unique_id=1133050660 instance=ExtResource("3_1qy25")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4945481, 0.605513, 0.02339375)
 
-[node name="Hand" parent="." unique_id=862140363 node_paths=PackedStringArray("table") instance=ExtResource("4_1vij6")]
-transform = Transform3D(-0.0055037895, 0, 0.99998486, 0, 1, 0, -0.99998486, 0, -0.0055037895, 0.24226356, 0.99639976, 0.04796551)
-table = NodePath("../Table")
-
-[node name="Deck" parent="." unique_id=2121647248 instance=ExtResource("6_roefk")]
+[node name="Deck" parent="." unique_id=2121647248 node_paths=PackedStringArray("_card_generator") instance=ExtResource("6_roefk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.026726305, 0.93013775, -0.532892)
+_card_generator = NodePath("../CardGenerator")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1517021331]
 
@@ -68,8 +76,4 @@ visible = false
 [node name="Card" parent="." unique_id=1719931975 instance=ExtResource("6_xj15e")]
 transform = Transform3D(-15.565653, 0, 3.1440213, 0, 15.88, 0, -3.1440213, 0, -15.565653, -5.086941, 1.5425136, 2.0921297)
 
-[node name="Chair" parent="." unique_id=653590647 instance=ExtResource("2_roefk")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.8189101, 0.406, 0)
-
-[node name="Table" parent="." unique_id=1266836209 instance=ExtResource("8_1qy25")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04843664, 0, 0)
+[connection signal="draw_card" from="Deck" to="PlayerHand" method="_on_deck_draw_card"]

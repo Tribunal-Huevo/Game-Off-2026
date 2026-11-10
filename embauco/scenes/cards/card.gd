@@ -10,15 +10,9 @@ enum Palos {
 }
 const CARD = preload("uid://b5yef0a0ojum1")
 
-@onready var _front: MeshInstance3D = $Front
-
 var palo: Palos
 var value: int
 var selected = false;
-var sprite: Material:
-	set(value):
-		_front.material_override = value
-		print("Material cambiado")
 
 
 static func new_card(data: CardData) -> Card:
@@ -39,9 +33,3 @@ func unselect_Card() -> void:
 
 func is_card_selected() -> bool:
 	return selected
-
-
-#func _get_sprite_material(id: int):
-	# TODO Add logic to get the card images and uncomment c.sprite line
-	# TODO Recuerda, no se puede añadir a un nodo huérfano, así que habrá que mover el constructor al deck
-	#pass
