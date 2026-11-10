@@ -3,6 +3,14 @@ extends Node3D
 
 @export var hand: Node3D
 
+signal draw_requested(hand: Node3D)
+
+
+# TODO Provisional para probar, se borrará
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("mammon_draws"):
+		draw_card()
+
 
 func choose_card(table) -> Card:
 	for card in hand.get_children():
@@ -17,3 +25,7 @@ func play_turn(table,deck)->void:
 		table.place_card(card)
 		return
 	hand.newCard(deck)
+
+
+func draw_card():
+	draw_requested.emit(hand)
