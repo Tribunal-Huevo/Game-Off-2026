@@ -85,7 +85,7 @@ func _create_textures() -> void:
 			push_error("No se pudieron generar mipmaps para: " + file_name)
 			return
 		
-		print(file_name, " - mipmaps: ", image.get_mipmap_count())
+		#print(file_name, " - mipmaps: ", image.get_mipmap_count())
 		images.append(image)
 	
 	if images.is_empty():
@@ -96,4 +96,4 @@ func _create_textures() -> void:
 		push_error("Error creando Texture2DArray")
 		return
 	
-	print("Array de cartas creado con mipmaps")
+	#print("Array de cartas creado con mipmaps")

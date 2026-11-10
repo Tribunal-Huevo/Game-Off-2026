@@ -13,16 +13,35 @@ const REFERENCE_HAND = 10		#Tamaño de mano donde se alcanza el ancho maximo
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_released("interact") and player:
-		print("Input") # TODO Quizá comprobar que se está jugando (opcional)
+		# TODO Quizá comprobar que se está jugando (opcional)
 		for card in get_children():
 			if (card.is_card_selected()):
 				remove_child(card)
 				table.place_card(card)
 
 
+func _on_deck_card_drawn(card: Card, requester: Node) -> void:
+	if requester == self:
+		_new_card(card)
+
+
+#Cuando el raton esta encima de una carta la marca como selected
+func _on_card_mouse_entered(card: Node) -> void:
+	if is_ancestor_of(card):
+		card.select_Card()
+		_set_hover(card)
+
+
+#Cuando el raton deja de estar encima de una carta la desmarca
+func _on_card_mouse_exited(card: Node) -> void:
+	if is_ancestor_of(card):
+		card.unselect_Card()
+		_unset_hover(card)
+
+
 #Saca la última carta del mazo y la añade como hija de la mano
 func _new_card(card: Card) -> void:
-	if(player and card != null):
+	if player and card != null:
 		var c_area := card.get_node("Area3D") as Area3D
 		c_area.mouse_entered.connect(_on_card_mouse_entered.bind(card))
 		c_area.mouse_exited.connect(_on_card_mouse_exited.bind(card))
@@ -60,22 +79,3 @@ func _unset_hover(card: Node) ->void:
 	var front = card.get_node("Front")
 	front.position.y -= HOVERY
 	front.position.z -= HOVERZ
-
-
-func _on_deck_draw_card(card: Card) -> void:
-	if player:
-		_new_card(card)
-
-
-#Cuando el raton esta encima de una carta la marca como selected
-func _on_card_mouse_entered(card: Node) -> void:
-	if is_ancestor_of(card):
-		card.select_Card()
-		_set_hover(card)
-
-
-#Cuando el raton deja de estar encima de una carta la desmarca
-func _on_card_mouse_exited(card: Node) -> void:
-	if is_ancestor_of(card):
-		card.unselect_Card()
-		_unset_hover(card)
