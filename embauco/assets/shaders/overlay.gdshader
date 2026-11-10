@@ -12,7 +12,7 @@ render_mode unshaded, fog_disabled, depth_draw_never;
 
 // Los Uniform son variables que exponemos para poder ser editadas en el Editor 
 uniform sampler2D screen_texture : hint_screen_texture; // lo necesitamos para poder reducir posteriormente su resolución de píxeles
-uniform float pixel_size : hint_range(0.0, 40.0, 1.0); // Rango(inicio, fin, steps)
+uniform float pixel_size : hint_range(0.0, 20.0, 0.1); // Rango(inicio, fin, steps)
 uniform float color_level : hint_range(0.0, 100.0, 1.0); 
 uniform vec2 gamma; // Intensidad de los colores. (x -> Luces) (y -> sombras)
 uniform float line_thickness : hint_range(0.0, 3.0, 0.1); // Nuevo: Grosor de las líneas negras
