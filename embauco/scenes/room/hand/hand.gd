@@ -26,7 +26,7 @@ func _process(_delta: float) -> void:
 	
 	if Input.is_action_just_released("interact"):
 		for card in get_children():
-			if (card.is_card_selected()):
+			if (card.is_card_selected() && table.can_place_card_player()):
 				remove_child(card)
 				table.place_card(card)
 				
@@ -59,8 +59,8 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			new_Card(deck)
 			
 #Hace que una mano robe una carta
-func deal_Hand1(deck: Node) -> void:
-	new_Card(deck)
+func deal_Hand1(deckObj: Node) -> void:
+	new_Card(deckObj)
 
 
 #Cuando el raton esta encima de una carta la marca como selected

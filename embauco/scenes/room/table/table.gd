@@ -1,69 +1,74 @@
 extends Node3D
+const OFSET_CENTER = 0.25			#Que tanto se distancian las cartas del centro de la mesa, aumentarlo las pone más cerca 
+const RELATIVEZ = 0.25				#A mas alto más a la izquierda se ponen las cartas, la medida es respecto al centro de la mesa
+const PADING = 1.3					#Multiplicador para hacer el pading entre las cartas situadas en la mesa
+const MAX_CARDS = 4					#Maxima cantidad de cartas jugables por lado
 
+var _cardsPlayer: Array[Card] = []	#Array con las cartas jugadas por el jugador
+var _cardsMammon: Array[Card] = []	#Array con las cartas jugadas por mammon
 
-const ORDEN_CARTAS: Array[int] = [1, 2, 3, 4, 5, 6, 7, 10, 11, 12]
-const SEPARACION_CARTAS: float = 0.08
+var _playerPoints = 0				#Puntos en mesa del jugador
+var _mammonPoints = 0				#Puntos en mesa de mammon
 
-# Cartas que hay actualmente en cada palo de la mesa.
-var pilas: Dictionary = {
-	Card.Palos.oros: [],
-	Card.Palos.copas: [],
-	Card.Palos.espadas: [],
-	Card.Palos.bastos: [],
-}
-
-
-# Posición donde empieza cada pila.
-@onready var marcadores: Dictionary = {
-	Card.Palos.oros: $Palos/Oros,
-	Card.Palos.copas: $Palos/Copas,
-	Card.Palos.espadas: $Palos/Espadas,
-	Card.Palos.bastos: $Palos/Bastos,
-}
-
-
+#Coloca la carta que se le pasa en el lado del jugador y contabiliza sus puntos
 func place_card(carta: Card) -> void:
-	# Por tema de debugging esto se mantiene comentado ESTO SE TIENE QUE IR FUERA DE AQUI NO TIENE SENTIDO SI EL MALO O EL PLAYER COMPRUEBAN ANTES DE LANZAR
-	# HABLAR A NONI POR SI NO LO HAS ENTENDIDO
-	#if(!_rules_check(carta)): 
-	#	return
-	
-	var palo = carta.palo
-	var marcador: Marker3D = marcadores[palo]
-	# Guardamos la carta en la pila de su palo.
-	pilas[palo].append(carta)
+	#Comprueba que la carta que se le pasa no tenga padre y que no se halla superado el tamaño de mano maxima
+	if carta.get_parent() == null && _cardsPlayer.size()<MAX_CARDS:
+		#Altura para posicionar las cartas
+		var altura = _table_heigth()
+		
+		#Añade la carta como hija de la mesa
+		add_child(carta)
+		
+		#Añade la carta al array de cartas del jugador
+		_cardsPlayer.append(carta)
+		
+		#Calculo de escala, posición y rotación de las cartas del jugador
+		var rigthOfset = 0.0
+		var collision = carta.get_node("Area3D/CollisionShape3D")
+		rigthOfset = (collision.shape.size.x * _cardsPlayer.size() * PADING)-RELATIVEZ
+		carta.global_position = to_global(Vector3(OFSET_CENTER, altura, -rigthOfset))
+		carta.rotation_degrees = Vector3(-90, 90, 0)
+		carta.scale = Vector3.ONE * 1.5
+		
+		#Suma la puntuación de la carta al total del jugador
+		_playerPoints+=carta.value
+		
+#Coloca la carta que se le pasa en el lado de mammon y contabiliza sus puntos
+func place_card_mammon(carta: Card) -> void:
+	#Comprueba que la carta que se le pasa no tenga padre y que no se halla superado el tamaño de mano maxima
+	if carta.get_parent() == null && _cardsMammon.size()<MAX_CARDS:
+		#altura para posicionar las cartas
+		var altura = _table_heigth()
+		
+		#Añade la carta como hija de la mesa
+		add_child(carta)
+		
+		#Añade la carta al array de cartas de mammon
+		_cardsMammon.append(carta)
+		
+		#Calculo de escala, posición y rotación de las cartas de mammon
+		var rigthOfset = 0.0
+		var collision = carta.get_node("Area3D/CollisionShape3D")
+		rigthOfset = (collision.shape.size.x * _cardsPlayer.size() * PADING)-RELATIVEZ
+		carta.global_position = to_global(Vector3(-OFSET_CENTER, altura, -rigthOfset))
+		carta.rotation_degrees = Vector3(-90, 90, 0)
+		carta.scale = Vector3.ONE * 1.5
+		
+		#Suma la puntuación de la carta al total de mammon
+		_mammonPoints+=carta.value
+		
 
-	# La carta pasa a ser hija de la mesa.
-	if carta.get_parent() != null:
-		carta.reparent(marcador)
-	else: # Si una carta no viene de una mano (si más adelante se nos ocurre alguna trampa o algo por parte del demonio pues eso)
-		marcador.add_child(carta)
+#Calcula la altura de la mesa, basandose en la hitbox
+func _table_heigth() -> float:
+	var hitbox = $StaticBody3D/CollisionShape3D
+	var caja = hitbox.shape as BoxShape3D
+	return hitbox.position.y + caja.size.y / 2.0
 
-	# El marcador corresponde a la posición del 5.
-	var indice = ORDEN_CARTAS.find(carta.value)
-	var indice_cinco = ORDEN_CARTAS.find(5)
+#devuelve true si hay menos de MAX_CARDS cartas en el lado del jugador
+func can_place_card_player() ->bool:
+	return _cardsPlayer.size()<MAX_CARDS
 
-
-	var desplazamiento = (indice - indice_cinco) * SEPARACION_CARTAS
-	carta.position = Vector3(0, 0, desplazamiento)
-	# Dejamos la carta tumbada sobre la mesa, con el anverso hacia arriba.
-	carta.rotation_degrees = Vector3(-90, 90, 0)
-	carta.scale = Vector3.ONE * 2.0
-
-
-func rules_check(carta:Card) -> bool:
-	var indice = ORDEN_CARTAS.find(carta.value)
-	var pila: Array = pilas[carta.palo]
-
-	# Si el palo aún no está abierto, solo se puede jugar el 5.
-	if pila.is_empty():
-		return carta.value == 5
-
-	# Debe estar presente la carta anterior o la siguiente en el orden.
-	for carta_en_mesa: Card in pila:
-		var indice_en_mesa = ORDEN_CARTAS.find(carta_en_mesa.value)
-
-		if abs(indice - indice_en_mesa) == 1:
-			return true
-
-	return false
+#devuelve true si hay menos de MAX_CARDS cartas en el lado de mammon
+func can_place_card_mammon() ->bool:
+	return _cardsMammon.size()<MAX_CARDS

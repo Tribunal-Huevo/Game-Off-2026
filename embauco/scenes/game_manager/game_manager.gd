@@ -62,7 +62,7 @@ func _ready() -> void:
 func main() -> void:
 	# Más adelante: preparar y repartir las cartas.
 	var mamoHand = mammon.get_node("Hand")
-	for i in range(10):
+	for i in range(4):
 		
 		mamoHand.deal_Hand1(deck)
 		playerHand.deal_Hand1(deck)
