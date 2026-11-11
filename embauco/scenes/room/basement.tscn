@@ -79,8 +79,14 @@ hand = NodePath("../PlayerHand")
 transform = Transform3D(-0.0055037895, 0, 0.99998486, 0, 1, 0, -0.99998486, 0, -0.0055037895, 0.62799037, 1.1130435, 0.04796551)
 table = NodePath("../Environment/Table")
 
-[node name="Mammon" parent="." unique_id=1133050660 instance=ExtResource("3_1qy25")]
+[node name="Mammon" parent="." unique_id=1133050660 node_paths=PackedStringArray("hand") instance=ExtResource("3_1qy25")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4945481, 0.605513, 0.02339375)
+hand = NodePath("../MammonHand")
+
+[node name="MammonHand" parent="." unique_id=1184793621 node_paths=PackedStringArray("table") instance=ExtResource("4_1vij6")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.5302741, 1.0838329, 0.012491703)
+player = false
+table = NodePath("../Environment/Table")
 
 [node name="Deck" parent="." unique_id=2121647248 node_paths=PackedStringArray("_card_generator") instance=ExtResource("6_roefk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.026726305, 0.93013775, -0.532892)
@@ -94,4 +100,6 @@ visible = false
 [node name="Card" parent="." unique_id=1719931975 instance=ExtResource("6_xj15e")]
 transform = Transform3D(-15.565653, 0, 3.1440213, 0, 15.88, 0, -3.1440213, 0, -15.565653, -5.086941, 1.5425136, 2.0921297)
 
-[connection signal="draw_card" from="Deck" to="PlayerHand" method="_on_deck_draw_card"]
+[connection signal="draw_requested" from="Mammon" to="Deck" method="_on_mammon_draw_requested"]
+[connection signal="card_drawn" from="Deck" to="PlayerHand" method="_on_deck_card_drawn"]
+[connection signal="card_drawn" from="Deck" to="MammonHand" method="_on_deck_card_drawn"]
