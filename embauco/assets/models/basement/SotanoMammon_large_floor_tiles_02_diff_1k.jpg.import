@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dwih3v3ibebfw"
-path.s3tc="res://.godot/imported/SotanoMammon_Image_0_11.jpg-e660c0ab8dfb3c0e1e199bb8c0f1525a.s3tc.ctex"
+uid="uid://bmrvt2j3w52jq"
+path.s3tc="res://.godot/imported/SotanoMammon_large_floor_tiles_02_diff_1k.jpg-e991c664d526e3ec71021be14a885772.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "e519f08693db318424853c10d25d039e"
+"md5": "1394e20ce83f417bfc8c1cb64b707905"
 }
 
 [deps]
 
-source_file="res://scenes/room/Basement/SotanoMammon_Image_0_11.jpg"
-dest_files=["res://.godot/imported/SotanoMammon_Image_0_11.jpg-e660c0ab8dfb3c0e1e199bb8c0f1525a.s3tc.ctex"]
+source_file="res://assets/models/basement/SotanoMammon_large_floor_tiles_02_diff_1k.jpg"
+dest_files=["res://.godot/imported/SotanoMammon_large_floor_tiles_02_diff_1k.jpg-e991c664d526e3ec71021be14a885772.s3tc.ctex"]
 
 [params]
 

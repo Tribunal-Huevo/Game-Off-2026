@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dhit7vvbqqhll"
-path.s3tc="res://.godot/imported/SotanoMammon_concrete_floor_damaged_01_diff_1k.jpg-797c0af24dea8056ed7e4a9c2eb68880.s3tc.ctex"
+uid="uid://dwih3v3ibebfw"
+path.s3tc="res://.godot/imported/SotanoMammon_Image_0_11.jpg-c4620e68501ba75e2788a2f1f3aab61e.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "619e0e63f8af60c213531363cebb6f6e"
+"md5": "e519f08693db318424853c10d25d039e"
 }
 
 [deps]
 
-source_file="res://scenes/room/Basement/SotanoMammon_concrete_floor_damaged_01_diff_1k.jpg"
-dest_files=["res://.godot/imported/SotanoMammon_concrete_floor_damaged_01_diff_1k.jpg-797c0af24dea8056ed7e4a9c2eb68880.s3tc.ctex"]
+source_file="res://assets/models/basement/SotanoMammon_Image_0_11.jpg"
+dest_files=["res://.godot/imported/SotanoMammon_Image_0_11.jpg-c4620e68501ba75e2788a2f1f3aab61e.s3tc.ctex"]
 
 [params]
 

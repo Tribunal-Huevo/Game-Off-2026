@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cb0xdmcp6umfk"
-path.s3tc="res://.godot/imported/SotanoMammon_Image_1.png-71a6628a0b7d88d97b9f7e047fe24859.s3tc.ctex"
+uid="uid://e2xcpk3ibveo"
+path.s3tc="res://.godot/imported/SotanoMammon_Image_0_12.jpg-dddb668b6bbaa857228a24bfb611158c.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "fcbc158235bc1d3d44ad618556b46fde"
+"md5": "e519f08693db318424853c10d25d039e"
 }
 
 [deps]
 
-source_file="res://scenes/room/Basement/SotanoMammon_Image_1.png"
-dest_files=["res://.godot/imported/SotanoMammon_Image_1.png-71a6628a0b7d88d97b9f7e047fe24859.s3tc.ctex"]
+source_file="res://assets/models/basement/SotanoMammon_Image_0_12.jpg"
+dest_files=["res://.godot/imported/SotanoMammon_Image_0_12.jpg-dddb668b6bbaa857228a24bfb611158c.s3tc.ctex"]
 
 [params]
 

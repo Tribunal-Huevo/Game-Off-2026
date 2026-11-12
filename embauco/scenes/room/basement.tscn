@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://btxyq0s2bg2s0" path="res://scenes/room/chair/chair.tscn" id="2_roefk"]
 [ext_resource type="PackedScene" uid="uid://kt36nt1mnb86" path="res://scenes/game_manager/game_manager.tscn" id="2_wlhqs"]
 [ext_resource type="PackedScene" uid="uid://do0wrepmsmmsk" path="res://scenes/mammon/mammon.tscn" id="3_1qy25"]
-[ext_resource type="PackedScene" uid="uid://b3p4adktnugqw" path="res://scenes/room/Basement/SotanoMammon.glb" id="3_en6em"]
+[ext_resource type="PackedScene" uid="uid://b3p4adktnugqw" path="res://assets/models/basement/SotanoMammon.glb" id="3_en6em"]
 [ext_resource type="PackedScene" uid="uid://cbeeus1htlnr6" path="res://scenes/player/player.tscn" id="3_xj15e"]
 [ext_resource type="PackedScene" uid="uid://6kx80ksk3eud" path="res://scenes/user_interface/pause_menu.tscn" id="4_1qy25"]
 [ext_resource type="PackedScene" uid="uid://frmhkdvuqk6f" path="res://scenes/room/hand/hand.tscn" id="4_1vij6"]

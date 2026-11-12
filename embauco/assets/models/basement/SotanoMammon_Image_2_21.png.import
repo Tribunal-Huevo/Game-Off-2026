@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dqfhlqg3cj85q"
-path.s3tc="res://.godot/imported/SotanoMammon_medieval_red_brick_nor_gl_1k.png-599c9022e58c1d780ad2dd0120b7f636.s3tc.ctex"
+uid="uid://bx1lhswq4ijw5"
+path.s3tc="res://.godot/imported/SotanoMammon_Image_2_21.png-765f695eb9a58ebbf5da8b532c24509c.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "499e710be0a29b3df128efe65457da83"
+"md5": "6d17797f824b329c2ea061d3d2e58779"
 }
 
 [deps]
 
-source_file="res://scenes/room/Basement/SotanoMammon_medieval_red_brick_nor_gl_1k.png"
-dest_files=["res://.godot/imported/SotanoMammon_medieval_red_brick_nor_gl_1k.png-599c9022e58c1d780ad2dd0120b7f636.s3tc.ctex"]
+source_file="res://assets/models/basement/SotanoMammon_Image_2_21.png"
+dest_files=["res://.godot/imported/SotanoMammon_Image_2_21.png-765f695eb9a58ebbf5da8b532c24509c.s3tc.ctex"]
 
 [params]
 
@@ -30,7 +30,7 @@ compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=1
-roughness/src_normal="res://scenes/room/Basement/SotanoMammon_medieval_red_brick_nor_gl_1k.png"
+roughness/src_normal="res://scenes/room/Basement/SotanoMammon_Image_2_21.png"
 process/channel_remap/red=0
 process/channel_remap/green=1
 process/channel_remap/blue=2

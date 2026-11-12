@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bmrvt2j3w52jq"
-path.s3tc="res://.godot/imported/SotanoMammon_large_floor_tiles_02_diff_1k.jpg-b4b9c9cf9092f979a2bbd2cc235c5761.s3tc.ctex"
+uid="uid://gb2ywhqxfs6"
+path.s3tc="res://.godot/imported/SotanoMammon_Image_1_22.png-412310b4b0c29403f43375669d40c692.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "1394e20ce83f417bfc8c1cb64b707905"
+"md5": "4c40aec541caa49c9b66a2def5bb1e27"
 }
 
 [deps]
 
-source_file="res://scenes/room/Basement/SotanoMammon_large_floor_tiles_02_diff_1k.jpg"
-dest_files=["res://.godot/imported/SotanoMammon_large_floor_tiles_02_diff_1k.jpg-b4b9c9cf9092f979a2bbd2cc235c5761.s3tc.ctex"]
+source_file="res://assets/models/basement/SotanoMammon_Image_1_22.png"
+dest_files=["res://.godot/imported/SotanoMammon_Image_1_22.png-412310b4b0c29403f43375669d40c692.s3tc.ctex"]
 
 [params]
 
@@ -29,8 +29,8 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
-roughness/mode=0
-roughness/src_normal=""
+roughness/mode=8
+roughness/src_normal="res://scenes/room/Basement/SotanoMammon_Image_2_21.png"
 process/channel_remap/red=0
 process/channel_remap/green=1
 process/channel_remap/blue=2

@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b3p4adktnugqw"
-path="res://.godot/imported/SotanoMammon.glb-b709f763ad1610d2d9aa667e6c8240af.scn"
+path="res://.godot/imported/SotanoMammon.glb-f3397ca0ee74523f919aa2d689c836c2.scn"
 
 [deps]
 
-source_file="res://scenes/room/Basement/SotanoMammon.glb"
-dest_files=["res://.godot/imported/SotanoMammon.glb-b709f763ad1610d2d9aa667e6c8240af.scn"]
+source_file="res://assets/models/basement/SotanoMammon.glb"
+dest_files=["res://.godot/imported/SotanoMammon.glb-f3397ca0ee74523f919aa2d689c836c2.scn"]
 
 [params]
 
