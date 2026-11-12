@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bswidd7d0vgq5"]
+
+[ext_resource type="PackedScene" uid="uid://b4pnqlnwibfqy" path="res://placeholders/furniture/Velas/Velas.glb" id="1_joh6p"]
+[ext_resource type="Texture2D" uid="uid://r3lkwh3xt0ri" path="res://placeholders/furniture/Velas/Velas_Image_3.png" id="2_v8s8v"]
+[ext_resource type="Material" uid="uid://dn03e6c4p85a0" path="res://assets/materials/emissive_candles.tres" id="3_adsop"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mot6j"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+shading_mode = 0
+albedo_texture = ExtResource("2_v8s8v")
+grow_amount = 2.689
+
+[node name="Velas" unique_id=26311496 instance=ExtResource("1_joh6p")]
+
+[node name="CandleSet01_Stick01_Flame_geo_Candles_Fire_MAT_0" parent="Sketchfab_model/Candles_fbx/RootNode/CandleSet01_grp/CandleSet01_Stick01_Flame_geo" parent_id_path=PackedInt32Array(1357761336) index="0" unique_id=1278162105]
+surface_material_override/0 = SubResource("StandardMaterial3D_mot6j")
+
+[node name="CandleSet01_Stick02_Flame_geo_Candles_Fire_MAT_0" parent="Sketchfab_model/Candles_fbx/RootNode/CandleSet01_grp/CandleSet01_Stick02_Flame_geo" parent_id_path=PackedInt32Array(1584402663) index="0" unique_id=1861048496]
+surface_material_override/0 = ExtResource("3_adsop")
+
+[node name="CandleSet01_Stick03_Flame_geo_Candles_Fire_MAT_0" parent="Sketchfab_model/Candles_fbx/RootNode/CandleSet01_grp/CandleSet01_Stick03_Flame_geo" parent_id_path=PackedInt32Array(112231643) index="0" unique_id=1291687857]
+surface_material_override/0 = SubResource("StandardMaterial3D_mot6j")
