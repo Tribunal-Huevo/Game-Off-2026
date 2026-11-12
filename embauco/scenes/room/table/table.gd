@@ -22,7 +22,7 @@ var pilas: Dictionary = {
 }
 
 
-func place_card(carta: Card) -> void:
+func _place_card(carta: Card) -> void:
 	# Por tema de debugging esto se mantiene comentado ESTO SE TIENE QUE IR FUERA DE AQUI NO TIENE SENTIDO SI EL MALO O EL PLAYER COMPRUEBAN ANTES DE LANZAR
 	# HABLAR A NONI POR SI NO LO HAS ENTENDIDO
 	#if(!_rules_check(carta)): 
@@ -51,7 +51,7 @@ func place_card(carta: Card) -> void:
 	carta.scale = Vector3.ONE * 2.0
 
 
-func rules_check(carta:Card) -> bool:
+func _rules_check(carta:Card) -> bool:
 	var indice = ORDEN_CARTAS.find(carta.value)
 	var pila: Array = pilas[carta.palo]
 
@@ -67,3 +67,8 @@ func rules_check(carta:Card) -> bool:
 			return true
 
 	return false
+
+
+func _on_hand_play_card(card: Card, _player: bool) -> void:
+	#TODO check if played card is from player/mammon with _player
+	_place_card(card)

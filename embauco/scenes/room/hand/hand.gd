@@ -8,39 +8,42 @@ const REFERENCE_HAND = 10		#Tamaño de mano donde se alcanza el ancho maximo
 
 @export var curve : Curve		#curva que organiza el abanico de cartas en horizontal
 @export var player = true		#Boolean que determina si la mano pertenece al jugador
-@export var table: Node3D		#referencia a la mesa
+
+var focused_card: Card = null	# Carta seleccionada por el ratón
+
+signal play_card(card: Card, player: bool)
 
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_released("interact") and player:
 		# TODO Quizá comprobar que se está jugando (opcional)
 		for card in get_children():
-			if (card.is_card_selected()):
+			if (card == focused_card):
 				remove_child(card)
-				table.place_card(card)
+				play_card.emit(card, player)
 
 
 func _on_deck_card_drawn(card: Card, requester: Node) -> void:
 	if requester == self:
-		_new_card(card)
+		_new_card_on_hand(card)
 
 
 #Cuando el raton esta encima de una carta la marca como selected
-func _on_card_mouse_entered(card: Node) -> void:
+func _on_card_mouse_entered(card: Card) -> void:
 	if is_ancestor_of(card):
-		card.select_Card()
-		_set_hover(card)
+		focused_card = card
+		_set_hover(focused_card)
 
 
 #Cuando el raton deja de estar encima de una carta la desmarca
-func _on_card_mouse_exited(card: Node) -> void:
+func _on_card_mouse_exited(card: Card) -> void:
 	if is_ancestor_of(card):
-		card.unselect_Card()
+		focused_card = null
 		_unset_hover(card)
 
 
 #Saca la última carta del mazo y la añade como hija de la mano
-func _new_card(card: Card) -> void:
+func _new_card_on_hand(card: Card) -> void:
 	if player and card != null:
 		var c_area := card.get_node("Area3D") as Area3D
 		c_area.mouse_entered.connect(_on_card_mouse_entered.bind(card))
@@ -69,13 +72,13 @@ func _organize_hand() -> void:
 		card.global_transform = destination
 
 
-func _set_hover(card: Node) -> void:
+func _set_hover(card: Card) -> void:
 	var front = card.get_node("Front")
 	front.position.y += HOVERY
 	front.position.z += HOVERZ
 
 
-func _unset_hover(card: Node) ->void:
+func _unset_hover(card: Card) -> void:
 	var front = card.get_node("Front")
 	front.position.y -= HOVERY
 	front.position.z -= HOVERZ
