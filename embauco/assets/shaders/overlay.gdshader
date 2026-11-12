@@ -8,14 +8,14 @@
 shader_type spatial;
 // Hacemos que este Quad no se vea (si no, ocuparía toda la pantalla) y desactivamos la niebla
 // Añadimos depth_draw_never para que no corrompa el búfer de profundidad del mundo
-render_mode unshaded, fog_disabled, depth_draw_never;
+//render_mode unshaded, fog_disabled, depth_draw_never;
+render_mode unshaded, fog_disabled, depth_draw_never, blend_mix;
 
 // Los Uniform son variables que exponemos para poder ser editadas en el Editor 
 uniform sampler2D screen_texture : hint_screen_texture; // lo necesitamos para poder reducir posteriormente su resolución de píxeles
 uniform float pixel_size : hint_range(0.0, 20.0, 0.1); // Rango(inicio, fin, steps)
 uniform float color_level : hint_range(0.0, 100.0, 1.0); 
 uniform vec2 gamma; // Intensidad de los colores. (x -> Luces) (y -> sombras)
-uniform float line_thickness : hint_range(0.0, 3.0, 0.1); // Nuevo: Grosor de las líneas negras
 
 void vertex() {
 	// Posiciona el Quad siempre enfrente de la pantalla porque mantiene las coordenadas X e Y iguales pero le metemos a la Z 1.0
@@ -35,37 +35,6 @@ void fragment() {
 		pixelated_uv = floor(SCREEN_UV * pixel_count) / pixel_count; 
 	}
 	vec4 color = texture(screen_texture, pixelated_uv);
-	
-	// --- DILATACIÓN DE LÍNEAS NEGRAS ---
-	// Si el grosor es mayor a 0, comprobamos los vecinos para engrosar los trazos oscuros
-	if (line_thickness > 0.0) {
-		vec2 texel_size = 1.0 / text_size;
-		vec3 min_color = color.rgb;
-		
-		// Comprobamos una cruz de vecinos cercana basada en el grosor
-		float step_size = line_thickness;
-		vec2 offsets[4] = vec2[](
-			vec2(texel_size.x * step_size, 0.0),
-			vec2(-texel_size.x * step_size, 0.0),
-			vec2(0.0, texel_size.y * step_size),
-			vec2(0.0, -texel_size.y * step_size)
-		);
-		
-		for(int i = 0; i < 4; i++) {
-			vec2 neighbor_uv = pixelated_uv + offsets[i];
-			if (pixel_size > 0.0) {
-				vec2 pixel_count = text_size / (pixel_size * 2.0);
-				neighbor_uv = floor(neighbor_uv * pixel_count) / pixel_count;
-			}
-			vec3 neighbor_color = texture(screen_texture, neighbor_uv).rgb;
-			// Nos quedamos con el color más oscuro (mínimo) entre el píxel y sus vecinos
-			min_color = min(min_color, neighbor_color);
-		}
-		color.rgb = min_color;
-	}
-	
-	// Así asignamos la textura de la pantalla, para verla igual que la veríamos sin modificar nada de sus coordenadas UV
-	// vec4 color = texture(screen_texture, SCREEN_UV);
 	
 	// 2º Ajustar el Gamma In (Luces. Antes de la posterización)
 	color.rgb = pow(color.rgb, vec3(gamma.x));
@@ -95,6 +64,10 @@ void fragment() {
 	// 4º Ajustar el Gamma Out (Sombras. Después de la posterización)
 	color.rgb = pow(color.rgb, vec3(gamma.y));
 	
+	// Así asignamos la textura de la pantalla, para verla igual que la veríamos sin modificar nada de sus coordenadas UV
+	// vec4 color = texture(screen_texture, SCREEN_UV);
+	
 	ALBEDO = color.rgb;
 	ALPHA = color.a;	
+	//ALPHA = 1.0;
 }
