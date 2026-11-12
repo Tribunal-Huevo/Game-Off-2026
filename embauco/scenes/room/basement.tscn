@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://btxyq0s2bg2s0" path="res://scenes/room/chair/chair.tscn" id="2_roefk"]
 [ext_resource type="PackedScene" uid="uid://kt36nt1mnb86" path="res://scenes/game_manager/game_manager.tscn" id="2_wlhqs"]
 [ext_resource type="PackedScene" uid="uid://do0wrepmsmmsk" path="res://scenes/mammon/mammon.tscn" id="3_1qy25"]
+[ext_resource type="PackedScene" uid="uid://b3p4adktnugqw" path="res://scenes/room/Basement/SotanoMammon.glb" id="3_en6em"]
 [ext_resource type="PackedScene" uid="uid://cbeeus1htlnr6" path="res://scenes/player/player.tscn" id="3_xj15e"]
 [ext_resource type="PackedScene" uid="uid://6kx80ksk3eud" path="res://scenes/user_interface/pause_menu.tscn" id="4_1qy25"]
 [ext_resource type="PackedScene" uid="uid://frmhkdvuqk6f" path="res://scenes/room/hand/hand.tscn" id="4_1vij6"]
@@ -21,7 +22,9 @@ sky_material = SubResource("ProceduralSkyMaterial_xlnlo")
 
 [sub_resource type="Environment" id="Environment_62ufc"]
 background_mode = 2
+background_energy_multiplier = 0.4
 sky = SubResource("Sky_iym5g")
+glow_intensity = 0.35
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_roefk"]
 albedo_color = Color(0.27839726, 0.073209606, 0.09352485, 1)
@@ -33,30 +36,124 @@ script = ExtResource("1_ncac1")
 
 [node name="Environment" type="Node" parent="." unique_id=865137328]
 
+[node name="SotanoMammon" parent="Environment" unique_id=730699701 instance=ExtResource("3_en6em")]
+transform = Transform3D(0.45, 0, 0, 0, 0.45, 0, 0, 0, 0.45, 0, -0.52, -0.75)
+
 [node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=92136959]
 environment = SubResource("Environment_62ufc")
 
-[node name="OmniLight3D2" type="OmniLight3D" parent="Environment" unique_id=635370574]
-transform = Transform3D(0.56566614, 0.6269559, -0.5356754, -0.63371974, 0.74615216, 0.2040987, 0.5276562, 0.22401638, 0.8193873, 1.4649172, 1.1664236, 0.15285629)
-light_color = Color(0.99999994, 0.922128, 0.82025844, 1)
-light_energy = 0.729
-light_specular = 0.36
-omni_range = 1.199
-omni_attenuation = 1.967
+[node name="Luces" type="Node" parent="Environment" unique_id=1181045371]
 
-[node name="OmniLight3D" type="OmniLight3D" parent="Environment" unique_id=340695089]
-transform = Transform3D(-0.5820525, -0.6337198, 0.50952345, -2.4248532e-08, 0.62660366, 0.7793381, -0.8131513, 0.4536157, -0.36471617, 4.172325e-07, 1.7518377, 2.9802322e-08)
-light_color = Color(0.99999994, 0.922128, 0.82025844, 1)
-light_energy = 1.196
+[node name="OmniLight3D" type="OmniLight3D" parent="Environment/Luces" unique_id=340695089]
+transform = Transform3D(-0.5820525, -0.63371974, 0.50952345, -2.424853e-08, 0.6266036, 0.7793381, -0.8131512, 0.45361573, -0.36471623, -0.119538724, 1.5080168, 0.6966997)
+light_color = Color(0.99999684, 0.7369529, 0.34770235, 1)
+light_energy = 0.554
+light_size = 0.259
 light_specular = 0.36
 light_bake_mode = 1
-omni_range = 1.625
-omni_attenuation = 1.967
+shadow_enabled = true
+omni_range = 2.24
+omni_attenuation = 2.0
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment" unique_id=366854768]
-transform = Transform3D(-0.472143, -0.68700355, 0.5523648, -2.2927559e-08, 0.6266036, 0.779338, -0.88152194, 0.36795908, -0.29584664, 0, 0, 0)
+[node name="Malas" type="Node" parent="Environment/Luces" unique_id=1568381809]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment/Luces/Malas" unique_id=366854768]
+transform = Transform3D(-0.47214302, -0.6870037, 0.5523649, -2.292756e-08, 0.62660366, 0.7793381, -0.881522, 0.36795902, -0.29584658, 0, 0, 0)
 visible = false
 shadow_enabled = true
+
+[node name="OmniLight3D6" type="OmniLight3D" parent="Environment/Luces/Malas" unique_id=2112740604]
+transform = Transform3D(-0.5820525, -0.63371974, 0.50952345, -2.424853e-08, 0.6266036, 0.7793381, -0.8131512, 0.45361573, -0.36471623, -3.377877, 1.6642201, 0.984936)
+visible = false
+light_color = Color(0.99999684, 0.7369529, 0.34770235, 1)
+light_energy = 0.273
+light_size = 0.259
+light_specular = 0.36
+light_bake_mode = 1
+omni_range = 1.162
+omni_attenuation = 2.351
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="Environment/Luces" unique_id=261642230]
+transform = Transform3D(-0.5820525, -0.63371974, 0.50952345, -2.424853e-08, 0.6266036, 0.7793381, -0.8131512, 0.45361573, -0.36471623, 0.2478415, 1.5080168, -0.5473723)
+light_color = Color(0.99999684, 0.7369529, 0.34770235, 1)
+light_energy = 0.554
+light_size = 0.259
+light_specular = 0.36
+light_bake_mode = 1
+omni_range = 2.24
+omni_attenuation = 2.0
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Environment/Luces" unique_id=1349666117]
+transform = Transform3D(0.5255891, -0.034575686, 0.8500357, -0.8505444, 3.4774878e-08, 0.5259034, -0.0181835, -0.9994022, -0.02940813, 1.7162057, 1.564, 0)
+light_color = Color(0.99999684, 0.7369529, 0.34770235, 1)
+light_energy = 1.244
+light_bake_mode = 1
+distance_fade_begin = 2447.3
+distance_fade_shadow = 215.58
+distance_fade_length = 3243.69
+spot_range = 1.781
+spot_attenuation = 2.0
+spot_angle = 20.68
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="Environment/Luces" unique_id=902753261]
+transform = Transform3D(-0.5820525, -0.63371974, 0.50952345, -2.424853e-08, 0.6266036, 0.7793381, -0.8131512, 0.45361573, -0.36471623, -0.5290743, 1.8151284, -2.037323)
+light_color = Color(0.99999684, 0.7369529, 0.34770235, 1)
+light_energy = 0.273
+light_size = 0.259
+light_specular = 0.36
+light_bake_mode = 1
+omni_range = 3.77
+omni_attenuation = 2.351
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="Environment/Luces" unique_id=1543920859]
+transform = Transform3D(-0.5820525, -0.63371974, 0.50952345, -2.424853e-08, 0.6266036, 0.7793381, -0.8131512, 0.45361573, -0.36471623, 1.024747, 1.3589519, -3.0612822)
+light_color = Color(0.99999684, 0.7369529, 0.34770235, 1)
+light_energy = 0.273
+light_size = 0.259
+light_specular = 0.36
+light_bake_mode = 1
+omni_range = 1.162
+omni_attenuation = 2.351
+
+[node name="OmniLight3D5" type="OmniLight3D" parent="Environment/Luces" unique_id=1293576143]
+transform = Transform3D(-0.5820525, -0.63371974, 0.50952345, -2.424853e-08, 0.6266036, 0.7793381, -0.8131512, 0.45361573, -0.36471623, -3.1147535, 1.0102452, -3.4224074)
+light_color = Color(0.99999684, 0.7369529, 0.34770235, 1)
+light_energy = 0.273
+light_size = 0.259
+light_specular = 0.36
+light_bake_mode = 1
+omni_range = 1.721
+omni_attenuation = 2.351
+
+[node name="OmniLight3D7" type="OmniLight3D" parent="Environment/Luces" unique_id=554056967]
+transform = Transform3D(-0.5820525, -0.63371974, 0.50952345, -2.424853e-08, 0.6266036, 0.7793381, -0.8131512, 0.45361573, -0.36471623, -2.5743601, 2.8487704, 2.5463123)
+light_color = Color(0.99999684, 0.7369529, 0.34770235, 1)
+light_energy = 0.273
+light_size = 0.259
+light_specular = 0.36
+light_bake_mode = 1
+omni_range = 2.755
+omni_attenuation = 2.917
+
+[node name="OmniLight3D8" type="OmniLight3D" parent="Environment/Luces" unique_id=517695202]
+transform = Transform3D(-0.5820525, -0.63371974, 0.50952345, -2.424853e-08, 0.6266036, 0.7793381, -0.8131512, 0.45361573, -0.36471623, -0.95552635, 1.3492517, 3.314962)
+light_color = Color(0.99999684, 0.7369529, 0.34770235, 1)
+light_energy = 0.273
+light_size = 0.259
+light_specular = 0.36
+light_bake_mode = 1
+omni_range = 1.162
+omni_attenuation = 2.351
+
+[node name="OmniLight3D9" type="OmniLight3D" parent="Environment/Luces" unique_id=457860939]
+transform = Transform3D(-0.5820525, -0.63371974, 0.50952345, -2.424853e-08, 0.6266036, 0.7793381, -0.8131512, 0.45361573, -0.36471623, 2.6605158, 1.6776013, 2.9428852)
+light_color = Color(0.99999684, 0.7369529, 0.34770235, 1)
+light_energy = 0.273
+light_size = 0.259
+light_specular = 0.36
+light_bake_mode = 1
+omni_range = 1.162
+omni_attenuation = 2.351
 
 [node name="PlaceholderFloor3D" type="CSGBox3D" parent="Environment" unique_id=1363585177]
 transform = Transform3D(20, 0, 0, 0, 1, 0, 0, 0, 20, 0, -0.5, 0)
@@ -72,7 +169,7 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.8189101, 0.406, 0)
 [node name="CardGenerator" parent="." unique_id=1743155431 instance=ExtResource("5_tycko")]
 
 [node name="Player" parent="." unique_id=1631573747 node_paths=PackedStringArray("hand") instance=ExtResource("3_xj15e")]
-transform = Transform3D(-0.9998273, 0, -0.01858238, 0, 1, 0, 0.01858238, 0, -0.9998273, 0, 0.9538424, -4.2227554)
+transform = Transform3D(-0.9998273, 0, -0.01858238, 0, 1, 0, 0.01858238, 0, -0.9998273, 6.435575, 0.7747648, -0.3712213)
 hand = NodePath("../PlayerHand")
 
 [node name="PlayerHand" parent="." unique_id=862140363 node_paths=PackedStringArray("table") instance=ExtResource("4_1vij6")]

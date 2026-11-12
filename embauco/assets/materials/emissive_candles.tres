@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dn03e6c4p85a0"]
+
+[ext_resource type="Texture2D" uid="uid://r3lkwh3xt0ri" path="res://placeholders/furniture/Velas/Velas_Image_3.png" id="1_cv2li"]
+
+[resource]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+shading_mode = 0
+albedo_texture = ExtResource("1_cv2li")

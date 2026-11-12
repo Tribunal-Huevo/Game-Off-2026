@@ -1,13 +1,25 @@
 [gd_scene format=3 uid="uid://bk7d7u8eshbcc"]
 
 [ext_resource type="Script" uid="uid://bcl20ywtm2v18" path="res://scenes/room/table/table.gd" id="1_gexnd"]
+[ext_resource type="PackedScene" uid="uid://cfype12q515rc" path="res://placeholders/furniture/Mesa/wooden_table.glb" id="2_0wxp8"]
+[ext_resource type="PackedScene" uid="uid://bswidd7d0vgq5" path="res://placeholders/furniture/Velas/Velas.tscn" id="3_bc2ly"]
 [ext_resource type="PackedScene" uid="uid://w104dxe82rgc" path="res://placeholders/furniture/antique_table.glb" id="3_hqe7x"]
 
 [node name="Table" type="Node3D" unique_id=1266836209]
 script = ExtResource("1_gexnd")
 
-[node name="Sketchfab_Scene" parent="." unique_id=1696418663 instance=ExtResource("3_hqe7x")]
+[node name="MesaBuena" parent="." unique_id=247863000 instance=ExtResource("2_0wxp8")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="Velas" parent="MesaBuena" unique_id=26311496 instance=ExtResource("3_bc2ly")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.545636, 0.857352, 0.28862196)
+
+[node name="Velas2" parent="MesaBuena" unique_id=522480901 instance=ExtResource("3_bc2ly")]
+transform = Transform3D(0.5590719, 0, 0.8291192, 0, 1, 0, -0.8291192, 0, 0.5590719, -0.7745707, 0.857352, -0.101339504)
+
+[node name="MesaTemporal" parent="." unique_id=1696418663 instance=ExtResource("3_hqe7x")]
 transform = Transform3D(0.315, 0, 0, 0, 0.315, 0, 0, 0, 0.315, 0, 0.827, 0)
+visible = false
 
 [node name="Palos" type="Node3D" parent="." unique_id=1800914589]
 

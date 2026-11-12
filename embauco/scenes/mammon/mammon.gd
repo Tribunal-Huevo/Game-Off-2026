@@ -4,6 +4,8 @@ extends Node3D
 @export var hand: Node3D
 @export var rightHandAnimation: AnimatedSprite3D
 @export var leftHandAnimation: AnimatedSprite3D
+@export var animationPlayerRightHand: AnimationPlayer
+@export var animationPlayerLeftHand: AnimationPlayer
 
 signal draw_requested(hand: Node3D)
 
@@ -13,8 +15,10 @@ func _input(event: InputEvent) -> void:
 		draw_card()
 
 func _ready():
-	rightHandAnimation.play()
-	leftHandAnimation.play()
+	animationPlayerRightHand.play("RightHand")
+	animationPlayerLeftHand.play("LeftHand")
+	#rightHandAnimation.play()
+	#leftHandAnimation.play()
 	# print("Right hand - Is playing: ", rightHandAnimation.is_playing(), " | Anim: ", rightHandAnimation.animation)
 	# print("Left hand - Is playing: ", leftHandAnimation.is_playing(), " | Anim: ", leftHandAnimation.animation)
 
