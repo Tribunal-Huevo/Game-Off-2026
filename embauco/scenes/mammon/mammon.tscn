@@ -783,7 +783,6 @@ animation = &"ManoIzquierda"
 
 [node name="MeshRightHand" type="MeshInstance3D" parent="MeshInstance3D" unique_id=2059911376]
 transform = Transform3D(0.4986875, -5.8764904e-08, 0.03620537, 0.03620539, -2.316267e-08, -0.49868724, 6.028791e-08, 0.49999982, -1.8846654e-08, -0.017636426, 0.50729537, 0.5229844)
-visible = false
 mesh = SubResource("PlaneMesh_8w0r3")
 
 [node name="AnimationPlayerRightHand" type="AnimationPlayer" parent="MeshInstance3D/MeshRightHand" unique_id=1592463354]
@@ -792,7 +791,6 @@ speed_scale = 0.125
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1311016558]
 transform = Transform3D(0.5, -2.1855683e-08, 9.553423e-16, 0, -2.1855687e-08, -0.49999985, 2.185569e-08, 0.49999985, -2.1855687e-08, -7.954791e-09, 0.45579314, 0.5229844)
-visible = false
 mesh = SubResource("PlaneMesh_h4t55")
 
 [node name="AnimationPlayerLeftHand" type="AnimationPlayer" parent="MeshInstance3D/MeshInstance3D" unique_id=2113084410]
