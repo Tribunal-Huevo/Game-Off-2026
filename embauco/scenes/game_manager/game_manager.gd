@@ -1,91 +1,93 @@
 extends Node
 
-@export var player: Node3D
-@export var mammon: Node3D
-@export var table: Node3D
-@export var deck: Node3D
-@export var playerHand: Node3D
+@export var mammon_hand: Node3D
+@export var player_hand: Node3D
 
-enum Turn {
-	PLAYER,
-	MAMMON
+var _current_state: GameStates
+
+var _die_result: Card.Palos
+var _mammon_revealed_palo: Card.Palos
+
+signal draw_step(mammon_hand: Hand, player_hand: Hand)
+signal die_step # TODO Create die scene and connect
+signal mammon_step(die_result: Card.Palos)
+signal player_step
+signal table_step(die_result: Card.Palos, mammon_revealed_palo: Card.Palos)
+signal game_finished
+
+enum GameStates {
+	DRAW_CARD,
+	ROLL_DIE,
+	MAMMON_PLAYS,
+	PLAYER_PLAYS,
+	CARDS_PLAYED,
+	GAME_FINISHED,
+	PILLAO_TOLAI,
 }
 
-
-# Prueba que está comentada pero todo guay al parecer
-#func test_mammon() -> void:
-	## Prueba temporal: Mammón juega las 40 cartas en orden válido.
-	#var cartas_mazo: Array = deck.get("_cards")
-	#var palos = [Card.Palos.oros, Card.Palos.copas, Card.Palos.espadas, Card.Palos.bastos]
-	#var marcadores = ["Oros", "Copas", "Espadas", "Bastos"]
-	#var orden_prueba = [5, 4, 6, 3, 7, 2, 10, 1, 11, 12]
-	#var cartas_jugadas := 0
-	#var datos: CardData = null
-#
-	#for valor in orden_prueba:
-		#for palo_index in range(palos.size()):
-			#var indice_carta := -1
-			#for i in range(cartas_mazo.size()):
-				#datos = cartas_mazo[i]
-				#if datos.palo == palos[palo_index] and datos.value == valor:
-					#indice_carta = i
-					#break
-#
-			#if indice_carta == -1:
-				#print("PRUEBA FALLIDA: no se ha encontrado el ", valor, " de ", marcadores[palo_index])
-				#return
-#
-			#datos = cartas_mazo[indice_carta]
-			#cartas_mazo.remove_at(indice_carta)
-			#var carta: Card = Card.new_card(datos)
-			#mammon.get_node("Hand").add_child(carta)
-			#mammon_turn()
-#
-			#if carta.get_parent() != table.get_node("Palos/" + marcadores[palo_index]):
-				#print("PRUEBA FALLIDA: el ", valor, " de ", marcadores[palo_index], " no está en su pila")
-				#return
-			#cartas_jugadas += 1
-			#print("PRUEBA: Mammón ha lanzado el ", valor, " de ", marcadores[palo_index])
-#
-	#print("PRUEBA SUPERADA: Mammón ha lanzado ", cartas_jugadas, " cartas")
-
-var current_turn: Turn
+# HACK temporal para probar
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("mammon_draws"):
+		_current_state = GameStates.DRAW_CARD
+		_next_step()
 
 
-func _ready() -> void:
-	await get_tree().process_frame
-	#main()
-
-	#call_deferred("test_mammon")
-
-
-func main() -> void:
-	# Más adelante: preparar y repartir las cartas.
-	var mamoHand = mammon.get_node("Hand")
-	for i in range(10):
-		
-		mamoHand.deal_Hand1(deck)
-		playerHand.deal_Hand1(deck)
-		
-	player_turn()
+func _next_step() -> void:
+	match _current_state:
+		GameStates.DRAW_CARD:
+			_draw_step()
+		GameStates.ROLL_DIE:
+			_die_step()
+		GameStates.MAMMON_PLAYS:
+			_mammon_step()
+		GameStates.PLAYER_PLAYS:
+			_player_step()
+		GameStates.CARDS_PLAYED:
+			_table_step()
+		GameStates.GAME_FINISHED:
+			_table_step()
 
 
-func player_turn() -> void:
-	current_turn = Turn.PLAYER
-	print("Turno del jugador")
+func _draw_step() -> void: # Both mammon and player draw
+	draw_step.emit(mammon_hand, player_hand)
+
+func _die_step() -> void: # We roll the die to set the potentiated palo
+	die_step.emit() # Get current potentiated palo
+
+func _mammon_step() -> void: # Mammon chooses and plays his cards (Maybe revealing one)
+	mammon_step.emit(_die_result) # Pass current potentiated palo, get mammon's revealed palo
+
+func _player_step() -> void: # Player chooses and plays cards
+	player_step.emit()
+
+func _table_step() -> void: # CARDS_PLAYED The table chooses winning hand and deals damage -> REPEAT / WIN / LOSE
+	table_step.emit(_die_result, _mammon_revealed_palo)
+
+func _game_finished() -> void:
+	game_finished.emit()
+	
+# TODO Posible función necesaria
+#func _mammon_te_pilla():
+	#pass
 
 
-func mammon_turn() -> void:
-	current_turn = Turn.MAMMON
-	print("Turno de Mammón")
-
-	mammon.play_turn(table, deck)
-
-	player_turn()
+func _on_deck_draw_step_ended() -> void:
+	_current_state = GameStates.ROLL_DIE
+	_next_step()
 
 
-func _on_player_turn_finished() -> void:
-	if current_turn != Turn.PLAYER:
-		return
+# func _on_die_step_ended(die_result: Card.Palos):
+#	_current_state = GameStates.MAMMON_PLAYS
+#	_die_result = die_result
+#	_next_step()
 
-	mammon_turn()
+
+func _on_mammon_step_ended(revealed_palo: Card.Palos) -> void:
+	_current_state = GameStates.PLAYER_PLAYS
+	_mammon_revealed_palo = revealed_palo
+	_next_step()
+
+
+func _on_player_step_ended() -> void:
+	_current_state = GameStates.CARDS_PLAYED
+	_next_step()

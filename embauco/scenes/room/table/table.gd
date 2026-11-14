@@ -69,6 +69,9 @@ func _rules_check(carta:Card) -> bool:
 	return false
 
 
-func _on_hand_play_card(card: Card, _player: bool) -> void:
-	#TODO check if played card is from player/mammon with _player
+func _on_player_hand_play_card(card: Card) -> void:
+	_place_card(card)
+
+
+func _on_mammon_hand_play_card(card: Card) -> void:
 	_place_card(card)
