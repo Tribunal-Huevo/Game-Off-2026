@@ -15,10 +15,6 @@ var current_chair: StaticBody3D = null
 signal step_ended
 
 
-func _ready() -> void:
-	hand.add_to_group("player_hand")
-
-
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		if current_chair != null:
