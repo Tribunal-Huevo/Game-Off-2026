@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dkshrc0chgaxq"]
+
+[ext_resource type="Texture2D" uid="uid://ceynls6auyrl8" path="res://assets/sprites/ElViejoPepo.png" id="1_0k7eq"]
+
+[resource]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+albedo_texture = ExtResource("1_0k7eq")
