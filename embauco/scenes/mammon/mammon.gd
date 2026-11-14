@@ -1,18 +1,13 @@
-class_name Hand
 extends Node3D
 
-@export var hand: Node3D
+@export var hand: MammonHand
 @export var rightHandAnimation: AnimatedSprite3D
 @export var leftHandAnimation: AnimatedSprite3D
 @export var animationPlayerRightHand: AnimationPlayer
 @export var animationPlayerLeftHand: AnimationPlayer
 
-signal draw_requested(hand: Node3D)
+signal step_ended(revealed_palo: Card.Palos)
 
-# TODO Provisional para probar, se borrará
-func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("mammon_draws"):
-		draw_card()
 
 func _ready():
 	animationPlayerRightHand.play("RightHand")
@@ -22,20 +17,19 @@ func _ready():
 	# print("Right hand - Is playing: ", rightHandAnimation.is_playing(), " | Anim: ", rightHandAnimation.animation)
 	# print("Left hand - Is playing: ", leftHandAnimation.is_playing(), " | Anim: ", leftHandAnimation.animation)
 
-func choose_card(table) -> Card:
-	for card in hand.get_children():
-		if table.rules_check(card):
-			return card
-	return null
+
+func _on_game_manager_mammon_step(die_result: Card.Palos) -> void:
+	# TODO Añadir nodo de IA de mammón
+	# El nodo recibe la referencia a la mano -> hand: MammonHand
+	# Elige la carta a jugar
+	# Se emite la señal de la mano play_card(card: Card, player: bool)
+	# Modificar señal para mandar array de cartas en lugar de solo una
+	# La mesa recibirá estas cartas boca abajo, y una posible girada
+	# Especificar si se manda una carta revelada
+	pass
 
 
-func play_turn(table,deck)->void:
-	var card := choose_card(table)
-	if card != null:
-		table.place_card(card)
-		return
-	hand.newCard(deck)
-
-
-func draw_card():
-	draw_requested.emit(hand)
+# HACK PROVISIONAL
+func mammon_ya_ha_jugado():
+	var revealed_palo = "temp"
+	step_ended.emit(revealed_palo)

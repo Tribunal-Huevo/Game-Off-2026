@@ -5,10 +5,14 @@ const SPEED = 5.0
 const MOUSE_SENS: float = 0.01
 
 @onready var neck: Node3D = $Neck
-@export var hand: Node3D
+@onready var play_cards_button: Button = $UILayer/PlayCardsButton
+
+@export var hand: PlayerHand
 
 # The chair manages the seated state and horizontal look while seated.
 var current_chair: StaticBody3D = null
+
+signal step_ended
 
 
 func _ready() -> void:
@@ -87,3 +91,16 @@ func _walking(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, SPEED)
 
 	move_and_slide()
+
+
+func _on_game_manager_player_step() -> void:
+	hand.begin_player_step()
+	play_cards_button.visible = true
+
+
+func _on_play_cards_button_pressed() -> void:
+	# TODO modificar para que las cartas se jueguen al pulsar este botón
+	# Habrá que añadir una función a la mano
+	hand.end_player_step()
+	play_cards_button.visible = false
+	step_ended.emit()
