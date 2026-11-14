@@ -1,11 +1,9 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://4rpek3d74vfu"]
 
-[ext_resource type="Texture2D" uid="uid://c2blhnllrlrkj" path="res://assets/animations/ManosRecortadas/Derecha/D_1_19.png" id="1_fvxlb"]
+[ext_resource type="Texture2D" uid="uid://x51skaqn8pld" path="res://assets/animations/ManosRecortadas/Derecha/D_9.png" id="1_fvxlb"]
 
 [resource]
 transparency = 2
 alpha_scissor_threshold = 0.5
 alpha_antialiasing_mode = 0
-shading_mode = 0
-albedo_color = Color(1, 1, 1, 0)
 albedo_texture = ExtResource("1_fvxlb")
