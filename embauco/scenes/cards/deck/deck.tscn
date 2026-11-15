@@ -1,13 +1,8 @@
 [gd_scene format=3 uid="uid://dajwth8fw35n2"]
 
 [ext_resource type="Script" uid="uid://cynevkkjjc2jt" path="res://scenes/cards/deck/deck.gd" id="1_upthg"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dales"]
-albedo_color = Color(0.46426708, 0.36959434, 0.2039802, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_fo0v4"]
-material = SubResource("StandardMaterial3D_dales")
-size = Vector3(0.062, 0.03, 0.095)
+[ext_resource type="Script" uid="uid://c5krwske0bvih" path="res://tools/generate_deck_model.gd" id="2_dales"]
+[ext_resource type="PackedScene" uid="uid://cew1x4yua7lxf" path="res://assets/models/deck/carta_para_mazo.glb" id="3_7ugnv"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_i4s4l"]
 size = Vector3(0.075, 0.03, 0.11)
@@ -15,8 +10,127 @@ size = Vector3(0.075, 0.03, 0.11)
 [node name="Deck" type="Node3D" unique_id=2121647248]
 script = ExtResource("1_upthg")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1239963986]
-mesh = SubResource("BoxMesh_fo0v4")
+[node name="DeckCards" type="Node3D" parent="." unique_id=496493783]
+script = ExtResource("2_dales")
+
+[node name="CardModel0" type="Node3D" parent="DeckCards" unique_id=1757818570 instance=ExtResource("3_7ugnv")]
+
+[node name="CardModel1" type="Node3D" parent="DeckCards" unique_id=1535817505 instance=ExtResource("3_7ugnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.001, 0)
+
+[node name="CardModel2" type="Node3D" parent="DeckCards" unique_id=726305809 instance=ExtResource("3_7ugnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.002, 0)
+
+[node name="CardModel3" type="Node3D" parent="DeckCards" unique_id=1179553437 instance=ExtResource("3_7ugnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, 0)
+
+[node name="CardModel4" type="Node3D" parent="DeckCards" unique_id=189982929 instance=ExtResource("3_7ugnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.004, 0)
+
+[node name="CardModel5" type="Node3D" parent="DeckCards" unique_id=1908490853 instance=ExtResource("3_7ugnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.005, 0)
+
+[node name="CardModel6" type="Node3D" parent="DeckCards" unique_id=2032842686 instance=ExtResource("3_7ugnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006, 0)
+
+[node name="CardModel7" type="Node3D" parent="DeckCards" unique_id=2011039280 instance=ExtResource("3_7ugnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.007, 0)
+
+[node name="CardModel8" type="Node3D" parent="DeckCards" unique_id=2089725375 instance=ExtResource("3_7ugnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.008, 0)
+
+[node name="CardModel9" type="Node3D" parent="DeckCards" unique_id=105409967 instance=ExtResource("3_7ugnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.009, 0)
+
+[node name="CardModel10" type="Node3D" parent="DeckCards" unique_id=874129241 instance=ExtResource("3_7ugnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+
+[node name="CardModel11" type="Node3D" parent="DeckCards" unique_id=2046256539 instance=ExtResource("3_7ugnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.011, 0)
+
+[node name="CardModel12" type="Node3D" parent="DeckCards" unique_id=1417527156 instance=ExtResource("3_7ugnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0)
+
+[node name="CardModel13" type="Node3D" parent="DeckCards" unique_id=85699174 instance=ExtResource("3_7ugnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.013, 0)
+
+[node name="CardModel14" type="Node3D" parent="DeckCards" unique_id=1272948512 instance=ExtResource("3_7ugnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.014, 0)
+
+[node name="CardModel15" type="Node3D" parent="DeckCards" unique_id=1228849131 instance=ExtResource("3_7ugnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
+
+[node name="CardModel16" type="Node3D" parent="DeckCards" unique_id=1645353073 instance=ExtResource("3_7ugnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.016, 0)
+
+[node name="CardModel17" type="Node3D" parent="DeckCards" unique_id=1140119344 instance=ExtResource("3_7ugnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.017, 0)
+
+[node name="CardModel18" type="Node3D" parent="DeckCards" unique_id=2024444323 instance=ExtResource("3_7ugnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.018, 0)
+
+[node name="CardModel19" type="Node3D" parent="DeckCards" unique_id=1909974357 instance=ExtResource("3_7ugnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.019, 0)
+
+[node name="CardModel20" type="Node3D" parent="DeckCards" unique_id=1041319882 instance=ExtResource("3_7ugnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+
+[node name="CardModel21" type="Node3D" parent="DeckCards" unique_id=64024900 instance=ExtResource("3_7ugnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.021, 0)
+
+[node name="CardModel22" type="Node3D" parent="DeckCards" unique_id=2116995954 instance=ExtResource("3_7ugnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.022, 0)
+
+[node name="CardModel23" type="Node3D" parent="DeckCards" unique_id=1581184051 instance=ExtResource("3_7ugnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.023, 0)
+
+[node name="CardModel24" type="Node3D" parent="DeckCards" unique_id=993875392 instance=ExtResource("3_7ugnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.024, 0)
+
+[node name="CardModel25" type="Node3D" parent="DeckCards" unique_id=834528512 instance=ExtResource("3_7ugnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
+
+[node name="CardModel26" type="Node3D" parent="DeckCards" unique_id=207037503 instance=ExtResource("3_7ugnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.026, 0)
+
+[node name="CardModel27" type="Node3D" parent="DeckCards" unique_id=326688458 instance=ExtResource("3_7ugnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.027, 0)
+
+[node name="CardModel28" type="Node3D" parent="DeckCards" unique_id=2107458323 instance=ExtResource("3_7ugnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.028, 0)
+
+[node name="CardModel29" type="Node3D" parent="DeckCards" unique_id=497709224 instance=ExtResource("3_7ugnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.029, 0)
+
+[node name="CardModel30" type="Node3D" parent="DeckCards" unique_id=716032874 instance=ExtResource("3_7ugnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+
+[node name="CardModel31" type="Node3D" parent="DeckCards" unique_id=1431970645 instance=ExtResource("3_7ugnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.031, 0)
+
+[node name="CardModel32" type="Node3D" parent="DeckCards" unique_id=1650130831 instance=ExtResource("3_7ugnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.032, 0)
+
+[node name="CardModel33" type="Node3D" parent="DeckCards" unique_id=2062236456 instance=ExtResource("3_7ugnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.033, 0)
+
+[node name="CardModel34" type="Node3D" parent="DeckCards" unique_id=1738980149 instance=ExtResource("3_7ugnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.034, 0)
+
+[node name="CardModel35" type="Node3D" parent="DeckCards" unique_id=1188293454 instance=ExtResource("3_7ugnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
+
+[node name="CardModel36" type="Node3D" parent="DeckCards" unique_id=1513110576 instance=ExtResource("3_7ugnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.036, 0)
+
+[node name="CardModel37" type="Node3D" parent="DeckCards" unique_id=1303041764 instance=ExtResource("3_7ugnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.037, 0)
+
+[node name="CardModel38" type="Node3D" parent="DeckCards" unique_id=64803585 instance=ExtResource("3_7ugnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.038, 0)
+
+[node name="CardModel39" type="Node3D" parent="DeckCards" unique_id=1628529619 instance=ExtResource("3_7ugnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.039, 0)
 
 [node name="CardSpawn" type="Marker3D" parent="." unique_id=1715391300]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.062974714, 0)
