@@ -3,14 +3,28 @@ extends Control
 @onready var play_button: Button = $Buttons/PlayButton
 const BASEMENT = preload("uid://o2xwd4a126ke")
 
+func _ready() -> void:
+	SoundManager.play_music_menu()
+	# Recorre todos los botones hijos de $Buttons y les conecta el hover automáticamente
+	for child in $Buttons.find_children("*", "BaseButton", true, false):
+		if child is BaseButton:
+			child.mouse_entered.connect(_on_button_hover)
+			child.focus_entered.connect(_on_button_hover)
+
+func _on_button_hover() -> void:
+	SoundManager.play_hover()
 
 func _on_play_button_pressed() -> void:
+	SoundManager.play_click()
+	SoundManager.stop_music_menu()
 	get_tree().change_scene_to_node(BASEMENT.instantiate())
 
 
 func _on_settings_button_pressed() -> void:
+	SoundManager.play_click()
 	pass # TODO Llamada al menú de settings
 
 
 func _on_exit_button_pressed() -> void:
+	SoundManager.play_click()
 	get_tree().quit()

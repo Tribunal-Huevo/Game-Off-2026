@@ -42,6 +42,7 @@ offset_right = 706.0
 offset_bottom = 334.0
 theme_override_font_sizes/font_size = 40
 text = "PLAY"
+metadata/sound_type = "accept"
 
 [node name="SettingsButton" type="Button" parent="Buttons" unique_id=1893171361]
 offset_left = 459.0
@@ -50,6 +51,7 @@ offset_right = 707.0
 offset_bottom = 407.0
 theme_override_font_sizes/font_size = 40
 text = "SETTINGS"
+metadata/sound_type = "accept"
 
 [node name="ExitButton" type="Button" parent="Buttons" unique_id=174650268]
 offset_left = 456.0
@@ -58,7 +60,9 @@ offset_right = 707.0
 offset_bottom = 477.0
 theme_override_font_sizes/font_size = 40
 text = "EXIT"
+metadata/sound_type = "back"
 
+[connection signal="mouse_entered" from="Buttons/PlayButton" to="." method="_on_play_button_mouse_entered"]
 [connection signal="pressed" from="Buttons/PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="Buttons/SettingsButton" to="." method="_on_settings_button_pressed"]
 [connection signal="pressed" from="Buttons/ExitButton" to="." method="_on_exit_button_pressed"]

@@ -5,7 +5,7 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_8tyc6"]
 shader = ExtResource("2_n0dx3")
-shader_parameter/lod = 1.5000000712500001
+shader_parameter/lod = 1.50000007125
 
 [sub_resource type="LabelSettings" id="LabelSettings_fkk0x"]
 font_size = 100

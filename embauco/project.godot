@@ -8,12 +8,21 @@
 
 config_version=5
 
+[Fmod]
+
+General/banks_path="res://assets/FMOD_Banks/Desktop"
+
 [application]
 
 config/name="Embauco"
 run/main_scene="uid://lblen380snyu"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[autoload]
+
+FmodManager="*uid://cds10pm7hwn3p"
+SoundManager="*uid://bkjnk3w0x30xf"
 
 [display]
 
@@ -26,7 +35,7 @@ project/assembly_name="Embauco"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/Todo_Manager/plugin.cfg")
+enabled=PackedStringArray("res://addons/Todo_Manager/plugin.cfg", "res://addons/fmod/plugin.cfg")
 
 [input]
 
