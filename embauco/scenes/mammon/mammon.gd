@@ -1,10 +1,9 @@
 extends Node3D
 
 @export var hand: MammonHand
-@export var rightHandAnimation: AnimatedSprite3D
-@export var leftHandAnimation: AnimatedSprite3D
 @export var animationPlayerRightHand: AnimationPlayer
 @export var animationPlayerLeftHand: AnimationPlayer
+@export var animationPlayerPepo: AnimationPlayer
 
 signal step_ended(revealed_palo: Card.Palos)
 
@@ -12,10 +11,7 @@ signal step_ended(revealed_palo: Card.Palos)
 func _ready():
 	animationPlayerRightHand.play("RightHand")
 	animationPlayerLeftHand.play("LeftHand")
-	#rightHandAnimation.play()
-	#leftHandAnimation.play()
-	# print("Right hand - Is playing: ", rightHandAnimation.is_playing(), " | Anim: ", rightHandAnimation.animation)
-	# print("Left hand - Is playing: ", leftHandAnimation.is_playing(), " | Anim: ", leftHandAnimation.animation)
+	animationPlayerPepo.play("Idle")
 
 
 func _on_game_manager_mammon_step(die_result: Card.Palos) -> void:

@@ -42,3 +42,7 @@ func play_music_menu() -> void:
 func stop_music_menu() -> void:
 	if music_menu_event and music_menu_event.has_method("stop"):
 		music_menu_event.stop()
+
+
+#func set_event_parameter(String name, float value) -> void:
+	#x_event.set_parameter(name, value)
