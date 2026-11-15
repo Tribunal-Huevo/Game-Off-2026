@@ -2,7 +2,9 @@ extends Node3D
 
 const _VALUES: Array[int] = [1, 2, 3, 4, 5, 6, 7, 10, 11, 12]
 
+@onready var deck_cards: Node3D = $DeckCards
 @export var _card_generator: CardGenerator
+
 # TODO Posiblemente eliminar @onready var card_spawn: Marker3D = $CardSpawn 
 var _cards: Array[CardData] = []
 
@@ -35,6 +37,10 @@ func _generate_deck() -> void:
 func _draw_card(parent: Node3D) -> Card:
 	if _cards.size() != 0:
 		var next_card: CardData = _cards.pop_back()
+		var card_models := deck_cards.get_children()
+		card_models[card_models.size() - 1].queue_free()
+		card_models[card_models.size() - 2].queue_free() # TODO Dale una vuelta
+		
 		return _card_generator.create_card(next_card, parent)
 	return null
 
