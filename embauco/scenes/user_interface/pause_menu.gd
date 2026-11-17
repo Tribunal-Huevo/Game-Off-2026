@@ -43,6 +43,8 @@ func _on_resume_button_pressed() -> void:
 
 func _on_exit_button_pressed() -> void:
 	# TODO añadir diálogo de confirmación
+	SoundManager.stop_ambiente()
+	SoundManager.stop_pause_snapshot()
 	SoundManager.play_click()
 	get_tree().paused = false
 	get_tree().change_scene_to_packed(load("uid://lblen380snyu"))

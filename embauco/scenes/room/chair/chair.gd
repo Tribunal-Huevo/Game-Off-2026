@@ -42,6 +42,7 @@ func _sit_down(player_to_sit: Player) -> void:
 	camera.fov = 45.0
 	
 	player_to_sit.current_chair = self # Bool para sentarse o no
+	player_to_sit.is_sitting = true
 	player_to_sit.get_node("CollisionShape3D").set_deferred("disabled", true)
 	
 	# Colocamos al jugador en la silla y cámara hacia la mesa
@@ -54,6 +55,7 @@ func _sit_down(player_to_sit: Player) -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
+
 func _stand_up() -> void:
 	#Restaurar cámara etc
 	occupant.neck.position.y = standing_neck_y
@@ -62,6 +64,8 @@ func _stand_up() -> void:
 	occupant.get_node("CollisionShape3D").set_deferred("disabled", false)
 	
 	occupant.current_chair = null
+	occupant.is_sitting = false
+	
 	# Recuperar fov
 	var camera: Camera3D = occupant.neck.get_node("Camera3D")
 	camera.fov = standing_fov

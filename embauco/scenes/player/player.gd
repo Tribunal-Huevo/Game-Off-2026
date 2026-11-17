@@ -11,6 +11,7 @@ const MOUSE_SENS: float = 0.01
 
 # The chair manages the seated state and horizontal look while seated.
 var current_chair: StaticBody3D = null
+var is_sitting: bool = false
 
 signal step_ended
 

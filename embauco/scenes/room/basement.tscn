@@ -8,12 +8,16 @@
 [ext_resource type="PackedScene" uid="uid://b7en6lnjofih0" path="res://assets/models/newBasement/SotanoMejor.glb" id="3_tlscr"]
 [ext_resource type="PackedScene" uid="uid://cbeeus1htlnr6" path="res://scenes/player/player.tscn" id="3_xj15e"]
 [ext_resource type="PackedScene" uid="uid://frmhkdvuqk6f" path="res://scenes/room/hand/hand.tscn" id="4_1vij6"]
+[ext_resource type="Script" uid="uid://cqqm4hi5dsgap" path="res://scenes/room/cobertura_controller.gd" id="4_vf4r2"]
 [ext_resource type="PackedScene" uid="uid://xyjqb03innm5" path="res://scenes/cards/card_generator.tscn" id="5_tycko"]
 [ext_resource type="PackedScene" uid="uid://dajwth8fw35n2" path="res://scenes/cards/deck/deck.tscn" id="6_roefk"]
 [ext_resource type="PackedScene" uid="uid://b5yef0a0ojum1" path="res://scenes/cards/card.tscn" id="6_xj15e"]
 [ext_resource type="PackedScene" uid="uid://bk7d7u8eshbcc" path="res://scenes/room/table/table.tscn" id="8_1qy25"]
 [ext_resource type="Script" uid="uid://dxeryq1js5wp0" path="res://scenes/room/hand/player_hand.gd" id="9_f6bmw"]
 [ext_resource type="Script" uid="uid://bpe4w3ttk885w" path="res://scenes/room/hand/mammon_hand.gd" id="11_tlscr"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8w0r3"]
+size = Vector3(6.791603, 11.766892, 6.356016)
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xlnlo"]
 sky_top_color = Color(0.115362234, 0.17976245, 0.4996149, 1)
@@ -55,6 +59,14 @@ player_hand = NodePath("../PlayerHand")
 
 [node name="SotanoMejor" parent="Environment" unique_id=976511449 instance=ExtResource("3_tlscr")]
 transform = Transform3D(-0.79, 0, 1.1928668e-07, 0, 0.79, 0, -1.1928668e-07, 0, -0.79, -0.62132764, -0.24651676, -0.46721178)
+
+[node name="Area3D" type="Area3D" parent="Environment/SotanoMejor" unique_id=2033127567]
+script = ExtResource("4_vf4r2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/SotanoMejor/Area3D" unique_id=243810571]
+transform = Transform3D(0.9999229, 0, 5.8406613e-12, 0, 0.9999229, 0, -5.8406613e-12, 0, 0.9999229, -0.6801363, 3.445467, -0.64413416)
+shape = SubResource("BoxShape3D_8w0r3")
+debug_color = Color(2.8637796e-06, 0.6512994, 0.011511143, 0.42)
 
 [node name="SotanoMammon" parent="Environment" unique_id=730699701 instance=ExtResource("3_en6em")]
 transform = Transform3D(0.45, 0, 0, 0, 0.45, 0, 0, 0, 0.45, 0, -0.52, -0.75)
@@ -281,7 +293,7 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.8189101, 0.406, 0)
 
 [node name="CardGenerator" parent="." unique_id=1743155431 instance=ExtResource("5_tycko")]
 
-[node name="Player" parent="." unique_id=1631573747 node_paths=PackedStringArray("hand") instance=ExtResource("3_xj15e")]
+[node name="Player" parent="." unique_id=1631573747 node_paths=PackedStringArray("hand") groups=["player"] instance=ExtResource("3_xj15e")]
 transform = Transform3D(-0.9998273, 0, -0.01858238, 0, 1, 0, 0.01858238, 0, -0.9998273, 6.435575, 0.7747648, -0.3712213)
 hand = NodePath("../PlayerHand")
 
@@ -309,6 +321,8 @@ transform = Transform3D(-15.565653, 0, 3.1440213, 0, 15.88, 0, -3.1440213, 0, -1
 [connection signal="draw_step" from="GameManager" to="Deck" method="_on_game_manager_draw_step"]
 [connection signal="mammon_step" from="GameManager" to="Mammon" method="_on_game_manager_mammon_step"]
 [connection signal="player_step" from="GameManager" to="Player" method="_on_game_manager_player_step"]
+[connection signal="body_entered" from="Environment/SotanoMejor/Area3D" to="Environment/SotanoMejor/Area3D" method="_on_body_entered"]
+[connection signal="body_exited" from="Environment/SotanoMejor/Area3D" to="Environment/SotanoMejor/Area3D" method="_on_body_exited"]
 [connection signal="step_ended" from="Player" to="GameManager" method="_on_player_step_ended"]
 [connection signal="play_card" from="PlayerHand" to="Environment/Table" method="_on_player_hand_play_card"]
 [connection signal="step_ended" from="Mammon" to="GameManager" method="_on_mammon_step_ended"]
