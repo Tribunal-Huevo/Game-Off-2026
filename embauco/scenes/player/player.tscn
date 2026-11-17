@@ -38,6 +38,8 @@ mesh = SubResource("CapsuleMesh_i4s4l")
 extra_cull_margin = 16384.0
 mesh = SubResource("QuadMesh_1mbid")
 
+[node name="FmodListener3D" type="FmodListener3D" parent="Neck/Camera3D" unique_id=1640325052]
+
 [node name="UILayer" type="CanvasLayer" parent="." unique_id=598725348]
 
 [node name="PauseMenu" parent="UILayer" unique_id=1937535549 instance=ExtResource("3_gmlin")]

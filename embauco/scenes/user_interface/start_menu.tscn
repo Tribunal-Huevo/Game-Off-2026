@@ -62,6 +62,8 @@ theme_override_font_sizes/font_size = 40
 text = "EXIT"
 metadata/sound_type = "back"
 
+[node name="FmodListener2D" type="FmodListener2D" parent="." unique_id=663466259]
+
 [connection signal="mouse_entered" from="Buttons/PlayButton" to="." method="_on_play_button_mouse_entered"]
 [connection signal="pressed" from="Buttons/PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="Buttons/SettingsButton" to="." method="_on_settings_button_pressed"]

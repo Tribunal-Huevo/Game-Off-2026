@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bbhidheh5y2y"]
+
+[ext_resource type="Script" uid="uid://bmteugat5sols" path="res://scenes/room/radio/radio.gd" id="1_mhonf"]
+[ext_resource type="PackedScene" uid="uid://b62oq3lynuos7" path="res://assets/models/radio/vintage_retro_radio.glb" id="2_nicrr"]
+
+[node name="Radio" type="Node3D" unique_id=2012020491 node_paths=PackedStringArray("radio_event", "radio_loop_event", "radio_off_event")]
+script = ExtResource("1_mhonf")
+radio_event = NodePath("RadioEvent")
+radio_loop_event = NodePath("RadioLoopEvent")
+radio_off_event = NodePath("RadioOffEvent")
+min_wait_seconds = 10.0
+max_wait_seconds = 30.0
+
+[node name="Sketchfab_Scene2" parent="." unique_id=457864863 instance=ExtResource("2_nicrr")]
+transform = Transform3D(-5.4639235e-09, 0, -0.125, 0, 0.125, 0, 0.125, 0, -5.4639235e-09, 0, 0, 0)
+
+[node name="RadioEvent" type="FmodEventEmitter3D" parent="." unique_id=1568690946]
+event_name = "event:/SFX/Radio/Radio"
+event_guid = "{ffeccaac-788f-455c-854a-c804ab62b554}"
+
+[node name="RadioLoopEvent" type="FmodEventEmitter3D" parent="." unique_id=1871390519]
+event_name = "event:/SFX/Radio/RadioOnLoop"
+event_guid = "{c5b2253f-d19d-44d4-8772-b982d96088b0}"
+
+[node name="RadioOffEvent" type="FmodEventEmitter3D" parent="." unique_id=182890004]
+event_name = "event:/SFX/Radio/RadioOff"
+event_guid = "{39ae1c45-a638-4acd-989d-629e7fd6d9fa}"
