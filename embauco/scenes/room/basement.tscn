@@ -312,7 +312,7 @@ script = ExtResource("11_tlscr")
 curve = SubResource("Curve_3bvxj")
 
 [node name="Deck" parent="." unique_id=2121647248 node_paths=PackedStringArray("_card_generator") instance=ExtResource("6_roefk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.026726305, 0.93013775, -0.532892)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.41402382, 0.93013775, -0.0027531981)
 _card_generator = NodePath("../CardGenerator")
 
 [node name="Card" parent="." unique_id=1719931975 instance=ExtResource("6_xj15e")]
