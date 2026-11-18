@@ -16,7 +16,7 @@ cobertura = 1.0
 pasuse_snapshot = NodePath("Snapshots/PauseSnapshot")
 
 [node name="FmodBankLoader" type="FmodBankLoader" parent="." unique_id=1673173762]
-bank_paths = ["res://assets/FMOD_Banks/Desktop/Master.bank", "res://assets/FMOD_Banks/Desktop/Menus.bank", "res://assets/FMOD_Banks/Desktop/Gameplay.bank"]
+bank_paths = ["res://assets/FMOD_Banks/Desktop/Master.strings.bank", "res://assets/FMOD_Banks/Desktop/Master.bank", "res://assets/FMOD_Banks/Desktop/Menus.bank", "res://assets/FMOD_Banks/Desktop/Gameplay.bank"]
 
 [node name="EventosGenerales" type="Node" parent="." unique_id=312438786]
 

@@ -14,6 +14,18 @@ extends Node
 # Snapshots
 @export var pasuse_snapshot: Node
 
+# Buses
+var _master_bus: FmodBus
+var _music_bus: FmodBus
+var _sfx_bus: FmodBus
+
+
+func _ready() -> void:
+	_master_bus = FmodServer.get_bus("bus:/")
+	_music_bus = FmodServer.get_bus("bus:/Music")
+	_sfx_bus = FmodServer.get_bus("bus:/SFX")
+
+
 # Eventos 2D
 func play_hover() -> void:
 	if hover_event and hover_event.has_method("play"):
@@ -79,3 +91,52 @@ func set_global_cobertura(newValue: float) -> void:
 		newValue = 0.0
 	cobertura = newValue
 	FmodServer.set_global_parameter_by_name("Cobertura", cobertura)
+	
+func set_master_volume(newValue: float) -> void:
+	var bus = get_master_bus()
+	if bus:
+		bus.set_volume(slider_to_fmod_db(newValue))
+
+func set_music_volume(newValue: float) -> void:
+	var bus = get_music_bus()
+	if bus:
+		bus.set_volume(slider_to_fmod_db(newValue))
+	
+func set_sfx_volume(newValue: float) -> void:
+	var bus = get_sfx_bus()
+	if bus:
+		bus.set_volume(slider_to_fmod_db(newValue))
+
+# Función utilizando exactamente la fórmula de decibelios de la imagen
+func slider_to_fmod_db(value: float) -> float:
+	if value <= 0.0:
+		return 0.0 # Silencio absoluto (-inf)
+		
+	# 1. Convertimos el valor del slider (0 a 100) a decibelios (dB) 
+	# El rango va desde -40 dB (silencio perceptible) hasta 0 dB (máximo volumen)
+	var db = remap(value, 0.0, 100.0, -40.0, 0.0)
+	
+	# 2. Aplicamos la fórmula de la imagen: Decimal = 10^(dB / 10)
+	var decimal = pow(10.0, db / 10.0)
+	
+	return decimal
+
+func set_mute(toggled_on: bool) -> void:
+	var bus = get_master_bus()
+	if bus:
+		bus.set_mute(toggled_on)
+	
+func get_master_bus() -> FmodBus:
+	if not _master_bus:
+		_master_bus = FmodServer.get_bus("bus:/")
+	return _master_bus
+
+func get_music_bus() -> FmodBus:
+	if not _music_bus:
+		_music_bus = FmodServer.get_bus("bus:/Music")
+	return _music_bus
+
+func get_sfx_bus() -> FmodBus:
+	if not _sfx_bus:
+		_sfx_bus = FmodServer.get_bus("bus:/SFX")
+	return _sfx_bus

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://crj87k6w5ayij" path="res://scenes/user_interface/pause_menu.gd" id="1_yasr7"]
 [ext_resource type="Shader" uid="uid://coir4owci5ra5" path="res://assets/shaders/blur.gdshader" id="2_n0dx3"]
+[ext_resource type="PackedScene" uid="uid://d3xvuuust0a5r" path="res://scenes/user_interface/settings_menu.tscn" id="3_jd7q4"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_8tyc6"]
 shader = ExtResource("2_n0dx3")
@@ -10,7 +11,7 @@ shader_parameter/lod = 1.50000007125
 [sub_resource type="LabelSettings" id="LabelSettings_fkk0x"]
 font_size = 100
 
-[node name="PauseMenu" type="Control" unique_id=1937535549]
+[node name="PauseMenu" type="Control" unique_id=1937535549 node_paths=PackedStringArray("settings_menu")]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 15
@@ -19,6 +20,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_yasr7")
+settings_menu = NodePath("SettingsMenu")
 
 [node name="Background" type="ColorRect" parent="." unique_id=1322645007]
 material = SubResource("ShaderMaterial_8tyc6")
@@ -64,6 +66,10 @@ offset_right = 707.0
 offset_bottom = 477.0
 theme_override_font_sizes/font_size = 40
 text = "EXIT"
+
+[node name="SettingsMenu" parent="." unique_id=1192057894 instance=ExtResource("3_jd7q4")]
+visible = false
+layout_mode = 1
 
 [connection signal="pressed" from="Buttons/ResumeButton" to="." method="_on_resume_button_pressed"]
 [connection signal="pressed" from="Buttons/SettingsButton" to="." method="_on_settings_button_pressed"]

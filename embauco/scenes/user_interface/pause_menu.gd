@@ -1,5 +1,7 @@
 extends Control
 
+@export var settings_menu: Node
+
 func _ready() -> void:
 	# Recorre todos los botones hijos de $Buttons y les conecta el hover automáticamente
 	for child in $Buttons.find_children("*", "BaseButton", true, false):
@@ -34,7 +36,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 func _on_settings_button_pressed() -> void:
 	SoundManager.play_click()
-	pass # TODO Añadir settings
+	settings_menu.visible = true
 
 
 func _on_resume_button_pressed() -> void:

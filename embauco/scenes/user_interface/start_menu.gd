@@ -1,6 +1,9 @@
 extends Control
 
 @onready var play_button: Button = $Buttons/PlayButton
+
+@export var settings_menu: Node
+
 const BASEMENT = preload("uid://o2xwd4a126ke")
 
 func _ready() -> void:
@@ -22,7 +25,7 @@ func _on_play_button_pressed() -> void:
 
 func _on_settings_button_pressed() -> void:
 	SoundManager.play_click()
-	pass # TODO Llamada al menú de settings
+	settings_menu.visible = true
 
 
 func _on_exit_button_pressed() -> void:
