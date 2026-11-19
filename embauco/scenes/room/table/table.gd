@@ -75,3 +75,7 @@ func _on_player_hand_play_card(card: Card) -> void:
 
 func _on_mammon_hand_play_card(card: Card) -> void:
 	_place_card(card)
+
+
+func _on_d_4_roll_finished(value: Variant) -> void:
+	print("Cara: ", str(value))

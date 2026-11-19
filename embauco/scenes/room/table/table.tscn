@@ -2,12 +2,28 @@
 
 [ext_resource type="Script" uid="uid://bcl20ywtm2v18" path="res://scenes/room/table/table.gd" id="1_gexnd"]
 [ext_resource type="PackedScene" uid="uid://cfype12q515rc" path="res://placeholders/furniture/Mesa/wooden_table.glb" id="2_0wxp8"]
+[ext_resource type="PackedScene" uid="uid://bb8oym2nnnmhy" path="res://scenes/dice/D4.tscn" id="2_bc2ly"]
 [ext_resource type="PackedScene" uid="uid://bbhidheh5y2y" path="res://scenes/room/radio/radio.tscn" id="2_hqe7x"]
 [ext_resource type="PackedScene" uid="uid://bswidd7d0vgq5" path="res://placeholders/furniture/Velas/Velas.tscn" id="3_bc2ly"]
 [ext_resource type="PackedScene" uid="uid://w104dxe82rgc" path="res://placeholders/furniture/antique_table.glb" id="3_hqe7x"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_h4t55"]
+size = Vector3(0.94781494, 0.8809452, 1.9882813)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_s6pat"]
+bounce = 1.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_w7mgy"]
+size = Vector3(0.7138672, 0.10620117, 0.3720703)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4e15o"]
+size = Vector3(0.810791, 0.56933594, 0.11035156)
+
 [node name="Table" type="Node3D" unique_id=1266836209]
 script = ExtResource("1_gexnd")
+
+[node name="D4" parent="." unique_id=301408323 instance=ExtResource("2_bc2ly")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0032924414, 1.0294542, 0.40885398)
 
 [node name="Radio" parent="." unique_id=2012020491 instance=ExtResource("2_hqe7x")]
 transform = Transform3D(0.39634362, 0, 0.9181022, 0, 1, 0, -0.9181022, 0, 0.39634362, -0.23377788, 0.8241427, -0.63445073)
@@ -38,3 +54,46 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.883, 0)
 
 [node name="Bastos" type="Marker3D" parent="Palos" unique_id=1299465144]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.883, 0)
+
+[node name="Colisiones" type="Node" parent="." unique_id=62130887]
+
+[node name="CollisionMesa" type="StaticBody3D" parent="Colisiones" unique_id=2144187577]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.846294, 0)
+collision_layer = 12
+collision_mask = 12
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Colisiones/CollisionMesa" unique_id=706754023]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0128479, -0.40854174, 0.0029296875)
+shape = SubResource("BoxShape3D_h4t55")
+
+[node name="ColisionRegion" type="StaticBody3D" parent="Colisiones" unique_id=957387577]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.846294, 0.42218775)
+collision_layer = 4
+collision_mask = 4
+physics_material_override = SubResource("PhysicsMaterial_s6pat")
+
+[node name="Techo" type="CollisionShape3D" parent="Colisiones/ColisionRegion" unique_id=1494279499]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.035461426, 0.52182966, 0.0029296875)
+shape = SubResource("BoxShape3D_w7mgy")
+
+[node name="P1" type="CollisionShape3D" parent="Colisiones/ColisionRegion" unique_id=2105920483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.035461426, 0.2504887, 0.24356851)
+shape = SubResource("BoxShape3D_4e15o")
+debug_color = Color(0, 0.6, 0.69803923, 1)
+
+[node name="P2" type="CollisionShape3D" parent="Colisiones/ColisionRegion" unique_id=36882975]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.41621912, 0.2504887, 0.0029297173)
+shape = SubResource("BoxShape3D_4e15o")
+debug_color = Color(0, 0.6, 0.69803923, 1)
+
+[node name="P3" type="CollisionShape3D" parent="Colisiones/ColisionRegion" unique_id=72581185]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.035461426, 0.2504887, -0.23770905)
+shape = SubResource("BoxShape3D_4e15o")
+debug_color = Color(0, 0.6, 0.69803923, 1)
+
+[node name="P4" type="CollisionShape3D" parent="Colisiones/ColisionRegion" unique_id=1501119056]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.31434476, 0.2504887, 0.0029296847)
+shape = SubResource("BoxShape3D_4e15o")
+debug_color = Color(0, 0.6, 0.69803923, 1)
+
+[connection signal="roll_finished" from="D4" to="." method="_on_d_4_roll_finished"]

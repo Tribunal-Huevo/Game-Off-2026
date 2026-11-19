@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://bb8oym2nnnmhy"]
+
+[ext_resource type="PackedScene" uid="uid://d1ncdgvrqpmp1" path="res://assets/models/dice/D4_Mammon.glb" id="1_eq3sq"]
+[ext_resource type="Script" uid="uid://busqpmuhmultw" path="res://scenes/dice/d4.gd" id="1_g2rjw"]
+[ext_resource type="PackedScene" uid="uid://bhcoavjcdfpra" path="res://scenes/dice/die_raycast.tscn" id="3_s6pat"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_g2rjw"]
+friction = 0.55
+bounce = 0.17
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ydnqi"]
+points = PackedVector3Array(1.048, -0.428, 0.605, 0, -0.428, -1.21, -1.048, -0.428, 0.605, 0, 1.284, 0)
+
+[node name="D4" type="RigidBody3D" unique_id=301408323]
+collision_layer = 4
+collision_mask = 4
+mass = 2.0
+physics_material_override = SubResource("PhysicsMaterial_g2rjw")
+freeze = true
+script = ExtResource("1_g2rjw")
+
+[node name="D4_Mammon" parent="." unique_id=385562296 instance=ExtResource("1_eq3sq")]
+transform = Transform3D(0.025, 0, 0, 0, 0.025, 0, 0, 0, 0.025, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=36348429]
+transform = Transform3D(0.025, 0, 0, 0, 0.025, 0, 0, 0, 0.025, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_ydnqi")
+debug_color = Color(0, 0.6, 0.69803923, 1)
+
+[node name="Raycasts" type="Node3D" parent="." unique_id=1436046284]
+
+[node name="R1" parent="Raycasts" unique_id=1076411986 instance=ExtResource("3_s6pat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.011352416, 0)
+target_value = 1
+
+[node name="R4" parent="Raycasts" unique_id=1637316080 instance=ExtResource("3_s6pat")]
+transform = Transform3D(-0.28908524, -0.8163514, 0.49999997, 0.9426415, -0.33380684, 0, 0.16690344, 0.47132072, 0.8660253, 0.010288392, 0.0054456964, -0.0048842602)
+target_value = 4
+
+[node name="R2" parent="Raycasts" unique_id=777447560 instance=ExtResource("3_s6pat")]
+transform = Transform3D(2.9802322e-08, 2.9802322e-08, -0.9999999, 0.9426415, -0.33380687, 1.4901159e-08, -0.33380687, -0.94264144, -5.9604645e-08, 0, 0.005, 0.01)
+target_value = 2
+
+[node name="R3" parent="Raycasts" unique_id=344299686 instance=ExtResource("3_s6pat")]
+transform = Transform3D(0.28908524, 0.8163514, 0.49999988, 0.9426415, -0.33380687, 1.4901159e-08, 0.1669035, 0.4713207, -0.8660254, -0.01, 0.005, -0.005)
+target_value = 3
+
+[connection signal="sleeping_state_changed" from="." to="." method="_on_sleeping_state_changed"]
