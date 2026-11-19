@@ -33,6 +33,7 @@ func _input(event: InputEvent) -> void:
 
 
 func _next_step() -> void:
+	print(GameStates.find_key(_current_state))
 	match _current_state:
 		GameStates.DRAW_CARD:
 			_draw_step()
