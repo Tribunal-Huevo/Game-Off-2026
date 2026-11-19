@@ -1,19 +1,31 @@
-class_name Hand
 extends Node3D
 
-@export var hand: Node3D
+@export var hand: MammonHand
+@export var animationPlayerRightHand: AnimationPlayer
+@export var animationPlayerLeftHand: AnimationPlayer
+@export var animationPlayerPepo: AnimationPlayer
+
+signal step_ended(revealed_palo: Card.Palos)
 
 
-func choose_card(table) -> Card:
-	for card in hand.get_children():
-		if table.rules_check(card):
-			return card
-	return null
+func _ready():
+	animationPlayerRightHand.play("RightHand")
+	animationPlayerLeftHand.play("LeftHand")
+	animationPlayerPepo.play("Idle")
 
 
-func play_turn(table,deck)->void:
-	var card := choose_card(table)
-	if card != null:
-		table.place_card(card)
-		return
-	hand.newCard(deck)
+func _on_game_manager_mammon_step(die_result: Card.Palos) -> void:
+	# TODO Añadir nodo de IA de mammón
+	# El nodo recibe la referencia a la mano -> hand: MammonHand
+	# Elige la carta a jugar
+	# Se emite la señal de la mano play_card(card: Card, player: bool)
+	# Modificar señal para mandar array de cartas en lugar de solo una
+	# La mesa recibirá estas cartas boca abajo, y una posible girada
+	# Especificar si se manda una carta revelada
+	pass
+
+
+# HACK PROVISIONAL
+func mammon_ya_ha_jugado():
+	var revealed_palo = "temp"
+	step_ended.emit(revealed_palo)

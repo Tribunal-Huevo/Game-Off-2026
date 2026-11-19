@@ -1,33 +1,12 @@
+class_name Hand
 extends Node3D
 
-const CARD_SCENE: PackedScene = preload("uid://b5yef0a0ojum1")
 const HAND_WIDTH: float = 0.25	#Ancho maximo de mano
 const HOVERY = 0.02 			#Movimiento del hover en y
 const HOVERZ = 0.02				#Movimiento del hover en z
 const REFERENCE_HAND = 10		#Tamaño de mano donde se alcanza el ancho maximo
 
 @export var curve : Curve		#curva que organiza el abanico de cartas en horizontal
-@export var player = true		#Boolean que determina si la mano pertenece al jugador
-@export var table: Node3D		#referencia a la mesa
-
-
-func _input(event: InputEvent) -> void:
-	if event.is_action_released("interact") and player:
-		print("Input") # TODO Quizá comprobar que se está jugando (opcional)
-		for card in get_children():
-			if (card.is_card_selected() && table.can_place_card_player()):
-				remove_child(card)
-				table.place_card(card)
-
-
-#Saca la última carta del mazo y la añade como hija de la mano
-func _new_card(card: Card) -> void:
-	if(player and card != null):
-		var c_area := card.get_node("Area3D") as Area3D
-		c_area.mouse_entered.connect(_on_card_mouse_entered.bind(card))
-		c_area.mouse_exited.connect(_on_card_mouse_exited.bind(card))
-	
-	_organize_hand()
 
 
 #organiza la mano y gestiona el hover (es lo del último if)
@@ -48,34 +27,3 @@ func _organize_hand() -> void:
 			
 		destination.origin.z += curve.sample(hand_ratio) * handSize
 		card.global_transform = destination
-
-
-func _set_hover(card: Node) -> void:
-	var front = card.get_node("Front")
-	front.position.y += HOVERY
-	front.position.z += HOVERZ
-
-
-func _unset_hover(card: Node) ->void:
-	var front = card.get_node("Front")
-	front.position.y -= HOVERY
-	front.position.z -= HOVERZ
-
-
-func _on_deck_draw_card(card: Card) -> void:
-	if player:
-		_new_card(card)
-
-
-#Cuando el raton esta encima de una carta la marca como selected
-func _on_card_mouse_entered(card: Node) -> void:
-	if is_ancestor_of(card):
-		card.select_Card()
-		_set_hover(card)
-
-
-#Cuando el raton deja de estar encima de una carta la desmarca
-func _on_card_mouse_exited(card: Node) -> void:
-	if is_ancestor_of(card):
-		card.unselect_Card()
-		_unset_hover(card)

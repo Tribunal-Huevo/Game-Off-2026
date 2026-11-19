@@ -11,7 +11,7 @@ var _playerPoints = 0				#Puntos en mesa del jugador
 var _mammonPoints = 0				#Puntos en mesa de mammon
 
 #Coloca la carta que se le pasa en el lado del jugador y contabiliza sus puntos
-func place_card(carta: Card) -> void:
+func _place_card(carta: Card) -> void:
 	#Comprueba que la carta que se le pasa no tenga padre y que no se halla superado el tamaño de mano maxima
 	if carta.get_parent() == null && _cardsPlayer.size()<MAX_CARDS:
 		#Altura para posicionar las cartas
@@ -72,3 +72,10 @@ func can_place_card_player() ->bool:
 #devuelve true si hay menos de MAX_CARDS cartas en el lado de mammon
 func can_place_card_mammon() ->bool:
 	return _cardsMammon.size()<MAX_CARDS
+
+func _on_player_hand_play_card(card: Card) -> void:
+	_place_card(card)
+
+
+func _on_mammon_hand_play_card(card: Card) -> void:
+	_place_card(card)

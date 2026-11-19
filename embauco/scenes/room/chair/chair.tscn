@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dhu8pvhetef81" path="res://scenes/room/chair/chair.gd" id="1_21v5p"]
 [ext_resource type="PackedScene" uid="uid://sg8n42fgy4jh" path="res://placeholders/furniture/bar_stool.glb" id="2_kmxpw"]
+[ext_resource type="PackedScene" uid="uid://4p8rdg3id88u" path="res://placeholders/furniture/Silla/Caja.glb" id="3_nc54e"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_21v5p"]
 size = Vector3(0.45, 0.8, 0.46)
@@ -27,3 +28,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.67148125, 0)
 
 [node name="ChairModel" parent="." unique_id=1162676854 instance=ExtResource("2_kmxpw")]
 transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 0, -0.39398196, -0.043780625)
+visible = false
+
+[node name="Caja" parent="." unique_id=1235256317 instance=ExtResource("3_nc54e")]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, -0.12702537, 0)
