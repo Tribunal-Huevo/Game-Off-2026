@@ -24,6 +24,11 @@
 [ext_resource type="Material" uid="uid://dkshrc0chgaxq" path="res://assets/materials/material_Pepo.tres" id="22_dbqim"]
 [ext_resource type="Texture2D" uid="uid://ceynls6auyrl8" path="res://assets/sprites/ElViejoPepo.png" id="23_6p6rh"]
 [ext_resource type="Texture2D" uid="uid://hx83b06yqp64" path="res://assets/sprites/ElViejoPepoMiradaPicara.png" id="24_267ac"]
+[ext_resource type="Script" uid="uid://bb0t2ovl7wifo" path="res://addons/beehave/nodes/beehave_tree.gd" id="25_o6vnm"]
+[ext_resource type="Script" uid="uid://8hn4kne15ac5" path="res://addons/beehave/nodes/composites/selector.gd" id="26_qsody"]
+[ext_resource type="Script" uid="uid://d0d3axm34knfi" path="res://scenes/mammon/bluf_play_bf.gd" id="27_o6vnm"]
+[ext_resource type="Script" uid="uid://tb4q7cmjei4" path="res://scenes/mammon/action_bluf_play_bf.gd" id="28_47cb2"]
+[ext_resource type="Script" uid="uid://d1a633ig3mxb1" path="res://scenes/mammon/sirius_play_bf.gd" id="28_qsody"]
 
 [sub_resource type="ORMMaterial3D" id="ORMMaterial3D_5dcdb"]
 transparency = 1
@@ -849,3 +854,26 @@ mesh = SubResource("PlaneMesh_w7mgy")
 [node name="AnimationPlayerPepo" type="AnimationPlayer" parent="MeshInstance3D/MeshPepo" unique_id=882996309]
 libraries/ = SubResource("AnimationLibrary_h5s07")
 speed_scale = 0.125
+
+[node name="BeehaveTree" type="Node" parent="." unique_id=1533989651 node_paths=PackedStringArray("blackboard", "actor")]
+script = ExtResource("25_o6vnm")
+actor_node_path = NodePath("..")
+blackboard = NodePath("@Node@25200")
+actor = NodePath("..")
+metadata/_custom_type_script = "uid://bb0t2ovl7wifo"
+
+[node name="SelectorComposite" type="Node" parent="BeehaveTree" unique_id=1573139994]
+script = ExtResource("26_qsody")
+metadata/_custom_type_script = "uid://8hn4kne15ac5"
+
+[node name="Bluf_play_bf" type="Node" parent="BeehaveTree/SelectorComposite" unique_id=582611466]
+script = ExtResource("27_o6vnm")
+metadata/_custom_type_script = "uid://cbnbvj8prv63i"
+
+[node name="Action_bluf_play_bf" type="Node" parent="BeehaveTree/SelectorComposite/Bluf_play_bf" unique_id=1042686847]
+script = ExtResource("28_47cb2")
+metadata/_custom_type_script = "uid://cv74jjdrwevpr"
+
+[node name="Sirius_play_bf" type="Node" parent="BeehaveTree/SelectorComposite" unique_id=1471344947]
+script = ExtResource("28_qsody")
+metadata/_custom_type_script = "uid://cbnbvj8prv63i"
