@@ -6,19 +6,19 @@ const SEPARACION_CARTAS: float = 0.08
 
 # Cartas que hay actualmente en cada palo de la mesa.
 var pilas: Dictionary = {
-	Card.Palos.oros: [],
-	Card.Palos.copas: [],
-	Card.Palos.espadas: [],
-	Card.Palos.bastos: [],
+	Card.Palos.OROS: [],
+	Card.Palos.COPAS: [],
+	Card.Palos.ESPADAS: [],
+	Card.Palos.BASTOS: [],
 }
 
 
 # Posición donde empieza cada pila.
 @onready var marcadores: Dictionary = {
-	Card.Palos.oros: $Palos/Oros,
-	Card.Palos.copas: $Palos/Copas,
-	Card.Palos.espadas: $Palos/Espadas,
-	Card.Palos.bastos: $Palos/Bastos,
+	Card.Palos.OROS: $Palos/Oros,
+	Card.Palos.COPAS: $Palos/Copas,
+	Card.Palos.ESPADAS: $Palos/Espadas,
+	Card.Palos.BASTOS: $Palos/Bastos,
 }
 
 
