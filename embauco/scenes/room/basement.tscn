@@ -316,13 +316,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.41402382, 0.93013775, -0.00
 _card_generator = NodePath("../CardGenerator")
 
 [node name="Card" parent="." unique_id=1719931975 instance=ExtResource("6_xj15e")]
-transform = Transform3D(-15.565653, 0, 3.1440213, 0, 15.88, 0, -3.1440213, 0, -15.565653, -5.086941, 1.5425136, 2.0921297)
+transform = Transform3D(15.880002, 0, 0, 0, 15.88, 0, 0, 0, 15.880002, -5.086941, 1.5425136, 2.0921297)
 
+[connection signal="die_step" from="GameManager" to="Environment/Table" method="_on_game_manager_die_step"]
 [connection signal="draw_step" from="GameManager" to="Deck" method="_on_game_manager_draw_step"]
 [connection signal="mammon_step" from="GameManager" to="Mammon" method="_on_game_manager_mammon_step"]
 [connection signal="player_step" from="GameManager" to="Player" method="_on_game_manager_player_step"]
+[connection signal="table_step" from="GameManager" to="Environment/Table" method="_on_game_manager_table_step"]
 [connection signal="body_entered" from="Environment/SotanoMejor/Area3D" to="Environment/SotanoMejor/Area3D" method="_on_body_entered"]
 [connection signal="body_exited" from="Environment/SotanoMejor/Area3D" to="Environment/SotanoMejor/Area3D" method="_on_body_exited"]
+[connection signal="die_step_ended" from="Environment/Table" to="GameManager" method="_on_table_die_step_ended"]
+[connection signal="table_step_ended" from="Environment/Table" to="GameManager" method="_on_table_table_step_ended"]
 [connection signal="step_ended" from="Player" to="GameManager" method="_on_player_step_ended"]
 [connection signal="play_card" from="PlayerHand" to="Environment/Table" method="_on_player_hand_play_card"]
 [connection signal="step_ended" from="Mammon" to="GameManager" method="_on_mammon_step_ended"]

@@ -1,6 +1,5 @@
 extends Node3D
 
-
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	SoundManager.set_global_tormenta(2.0)
