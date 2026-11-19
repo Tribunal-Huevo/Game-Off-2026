@@ -33,6 +33,7 @@ func _input(event: InputEvent) -> void:
 
 
 func _next_step() -> void:
+	print(GameStates.find_key(_current_state))
 	match _current_state:
 		GameStates.DRAW_CARD:
 			_draw_step()
@@ -76,10 +77,10 @@ func _on_deck_draw_step_ended() -> void:
 	_next_step()
 
 
-# func _on_die_step_ended(die_result: Card.Palos):
-#	_current_state = GameStates.MAMMON_PLAYS
-#	_die_result = die_result
-#	_next_step()
+func _on_table_die_step_ended(die_result: Card.Palos) -> void:
+	_current_state = GameStates.MAMMON_PLAYS
+	_die_result = die_result
+	_next_step()
 
 
 func _on_mammon_step_ended(revealed_palo: Card.Palos) -> void:
@@ -90,4 +91,10 @@ func _on_mammon_step_ended(revealed_palo: Card.Palos) -> void:
 
 func _on_player_step_ended() -> void:
 	_current_state = GameStates.CARDS_PLAYED
+	_next_step()
+
+
+func _on_table_table_step_ended() -> void:
+	# TODO Gestionar si se gana / pierde
+	_current_state = GameStates.DRAW_CARD
 	_next_step()

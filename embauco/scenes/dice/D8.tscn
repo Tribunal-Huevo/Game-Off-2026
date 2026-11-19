@@ -29,38 +29,35 @@ shape = SubResource("ConvexPolygonShape3D_ydnqi")
 debug_color = Color(0, 0.6, 0.69803923, 1)
 
 [node name="RaycastsD8" type="Node3D" parent="." unique_id=1436046284]
-visible = false
 
 [node name="R8" parent="RaycastsD8" unique_id=1076411986 instance=ExtResource("3_42lvb")]
 transform = Transform3D(0.07066749, -0.7075384, 0, 0.07075384, 0.7066749, 0, 0, 0, 0.1, 0.005, -0.005, 0)
-target_value = 8
+target_value = 3
 
 [node name="R5" parent="RaycastsD8" unique_id=158006 instance=ExtResource("3_42lvb")]
 transform = Transform3D(-3.0889742e-09, 3.0927488e-08, 0.1, 0.07075384, 0.7066749, 0, -0.07066749, 0.7075384, -4.371139e-09, 0, -0.005, -0.005)
-target_value = 5
+target_value = 2
 
 [node name="R4" parent="RaycastsD8" unique_id=733130882 instance=ExtResource("3_42lvb")]
 transform = Transform3D(-0.07066748, 0.70753837, -8.742277e-09, 0.07075384, 0.7066749, 1.3027008e-16, 6.177948e-09, -6.1854976e-08, -0.1, -0.005, -0.005, 0)
-target_value = 4
+target_value = 1
 
 [node name="R1" parent="RaycastsD8" unique_id=835645203 instance=ExtResource("3_42lvb")]
 transform = Transform3D(7.443875e-09, -3.2357118e-08, -0.1, 0.07075384, 0.70667475, 2.9802327e-09, 0.070667475, -0.7075384, 7.54979e-09, -3.3283037e-10, -0.004731033, 0.004722149)
-target_value = 1
 
 [node name="R6" parent="RaycastsD8" unique_id=278151067 instance=ExtResource("3_42lvb")]
 transform = Transform3D(3.090862e-09, 3.0908616e-08, -0.1, 0.07071068, -0.7071067, 0, -0.07071068, -0.7071067, -4.371139e-09, 0, 0.005, 0.005)
-target_value = 6
+target_value = 2
 
 [node name="R3" parent="RaycastsD8" unique_id=1744888855 instance=ExtResource("3_42lvb")]
 transform = Transform3D(-0.070710674, -0.70710665, 0, 0.07071068, -0.7071067, 1.3027008e-16, -4.214685e-09, 4.2146848e-08, 0.1, 0.005, 0.005, 0)
-target_value = 3
+target_value = 1
 
 [node name="R2" parent="RaycastsD8" unique_id=640342600 instance=ExtResource("3_42lvb")]
 transform = Transform3D(-5.3385083e-09, 1.1520231e-07, 0.1, 0.07071069, -0.70710665, 1.3027008e-16, 0.07071067, 0.7071067, -4.3711386e-09, 0, 0.005, -0.005)
-target_value = 2
 
 [node name="R7" parent="RaycastsD8" unique_id=290647304 instance=ExtResource("3_42lvb")]
 transform = Transform3D(0.07071067, 0.7071067, -8.742278e-09, 0.0707107, -0.7071067, 8.290449e-17, 4.3549897e-09, -1.6718437e-07, -0.10000002, -0.005, 0.005, 0)
-target_value = 7
+target_value = 3
 
 [connection signal="sleeping_state_changed" from="." to="." method="_on_sleeping_state_changed"]
