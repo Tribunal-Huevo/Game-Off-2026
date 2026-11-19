@@ -26,9 +26,11 @@
 [ext_resource type="Texture2D" uid="uid://hx83b06yqp64" path="res://assets/sprites/ElViejoPepoMiradaPicara.png" id="24_267ac"]
 [ext_resource type="Script" uid="uid://bb0t2ovl7wifo" path="res://addons/beehave/nodes/beehave_tree.gd" id="25_o6vnm"]
 [ext_resource type="Script" uid="uid://8hn4kne15ac5" path="res://addons/beehave/nodes/composites/selector.gd" id="26_qsody"]
+[ext_resource type="Script" uid="uid://cbnbvj8prv63i" path="res://addons/beehave/nodes/leaves/condition.gd" id="27_47cb2"]
+[ext_resource type="Script" uid="uid://cg016dbe7gs1x" path="res://addons/beehave/nodes/composites/sequence.gd" id="27_aeyxh"]
 [ext_resource type="Script" uid="uid://d0d3axm34knfi" path="res://scenes/mammon/bluf_play_bf.gd" id="27_o6vnm"]
 [ext_resource type="Script" uid="uid://tb4q7cmjei4" path="res://scenes/mammon/action_bluf_play_bf.gd" id="28_47cb2"]
-[ext_resource type="Script" uid="uid://d1a633ig3mxb1" path="res://scenes/mammon/sirius_play_bf.gd" id="28_qsody"]
+[ext_resource type="Script" uid="uid://cv74jjdrwevpr" path="res://addons/beehave/nodes/leaves/action.gd" id="31_2ffsu"]
 
 [sub_resource type="ORMMaterial3D" id="ORMMaterial3D_5dcdb"]
 transparency = 1
@@ -866,14 +868,122 @@ metadata/_custom_type_script = "uid://bb0t2ovl7wifo"
 script = ExtResource("26_qsody")
 metadata/_custom_type_script = "uid://8hn4kne15ac5"
 
-[node name="Bluf_play_bf" type="Node" parent="BeehaveTree/SelectorComposite" unique_id=582611466]
+[node name="Bluf_secuence" type="Node" parent="BeehaveTree/SelectorComposite" unique_id=1370935825]
+script = ExtResource("27_aeyxh")
+metadata/_custom_type_script = "uid://cg016dbe7gs1x"
+
+[node name="ConditionLeaf" type="Node" parent="BeehaveTree/SelectorComposite/Bluf_secuence" unique_id=1108452644]
+script = ExtResource("27_47cb2")
+metadata/_custom_type_script = "uid://cbnbvj8prv63i"
+
+[node name="Bluf" type="Node" parent="BeehaveTree/SelectorComposite/Bluf_secuence" unique_id=1252514537]
+script = ExtResource("26_qsody")
+metadata/_custom_type_script = "uid://8hn4kne15ac5"
+
+[node name="Bluf_reveal" type="Node" parent="BeehaveTree/SelectorComposite/Bluf_secuence/Bluf" unique_id=1263878080]
+script = ExtResource("27_aeyxh")
+metadata/_custom_type_script = "uid://cg016dbe7gs1x"
+
+[node name="Bluf_play_bf" type="Node" parent="BeehaveTree/SelectorComposite/Bluf_secuence/Bluf/Bluf_reveal" unique_id=582611466]
 script = ExtResource("27_o6vnm")
 metadata/_custom_type_script = "uid://cbnbvj8prv63i"
 
-[node name="Action_bluf_play_bf" type="Node" parent="BeehaveTree/SelectorComposite/Bluf_play_bf" unique_id=1042686847]
+[node name="Action_bluf_play_bf" type="Node" parent="BeehaveTree/SelectorComposite/Bluf_secuence/Bluf/Bluf_reveal" unique_id=1042686847]
 script = ExtResource("28_47cb2")
 metadata/_custom_type_script = "uid://cv74jjdrwevpr"
 
-[node name="Sirius_play_bf" type="Node" parent="BeehaveTree/SelectorComposite" unique_id=1471344947]
-script = ExtResource("28_qsody")
+[node name="Bluf_not_reveal" type="Node" parent="BeehaveTree/SelectorComposite/Bluf_secuence/Bluf" unique_id=2070893298]
+script = ExtResource("27_aeyxh")
+metadata/_custom_type_script = "uid://cg016dbe7gs1x"
+
+[node name="ConditionLeaf" type="Node" parent="BeehaveTree/SelectorComposite/Bluf_secuence/Bluf/Bluf_not_reveal" unique_id=2097408383]
+script = ExtResource("27_47cb2")
 metadata/_custom_type_script = "uid://cbnbvj8prv63i"
+
+[node name="ActionLeaf" type="Node" parent="BeehaveTree/SelectorComposite/Bluf_secuence/Bluf/Bluf_not_reveal" unique_id=475245028]
+script = ExtResource("31_2ffsu")
+metadata/_custom_type_script = "uid://cv74jjdrwevpr"
+
+[node name="Serius_secuence" type="Node" parent="BeehaveTree/SelectorComposite" unique_id=625187203]
+script = ExtResource("27_aeyxh")
+metadata/_custom_type_script = "uid://cg016dbe7gs1x"
+
+[node name="ConditionLeaf" type="Node" parent="BeehaveTree/SelectorComposite/Serius_secuence" unique_id=2051831795]
+script = ExtResource("27_47cb2")
+metadata/_custom_type_script = "uid://cbnbvj8prv63i"
+
+[node name="Serius" type="Node" parent="BeehaveTree/SelectorComposite/Serius_secuence" unique_id=342810743]
+script = ExtResource("26_qsody")
+metadata/_custom_type_script = "uid://8hn4kne15ac5"
+
+[node name="Reveal" type="Node" parent="BeehaveTree/SelectorComposite/Serius_secuence/Serius" unique_id=954881502]
+script = ExtResource("27_aeyxh")
+metadata/_custom_type_script = "uid://cg016dbe7gs1x"
+
+[node name="ConditionLeaf" type="Node" parent="BeehaveTree/SelectorComposite/Serius_secuence/Serius/Reveal" unique_id=942281339]
+script = ExtResource("27_47cb2")
+metadata/_custom_type_script = "uid://cbnbvj8prv63i"
+
+[node name="Reveal_tree" type="Node" parent="BeehaveTree/SelectorComposite/Serius_secuence/Serius/Reveal" unique_id=1400452400]
+script = ExtResource("26_qsody")
+metadata/_custom_type_script = "uid://8hn4kne15ac5"
+
+[node name="Reveal_all_in" type="Node" parent="BeehaveTree/SelectorComposite/Serius_secuence/Serius/Reveal/Reveal_tree" unique_id=269309559]
+script = ExtResource("27_aeyxh")
+metadata/_custom_type_script = "uid://cg016dbe7gs1x"
+
+[node name="ConditionLeaf" type="Node" parent="BeehaveTree/SelectorComposite/Serius_secuence/Serius/Reveal/Reveal_tree/Reveal_all_in" unique_id=299792701]
+script = ExtResource("27_47cb2")
+metadata/_custom_type_script = "uid://cbnbvj8prv63i"
+
+[node name="ActionLeaf" type="Node" parent="BeehaveTree/SelectorComposite/Serius_secuence/Serius/Reveal/Reveal_tree/Reveal_all_in" unique_id=1091829212]
+script = ExtResource("31_2ffsu")
+metadata/_custom_type_script = "uid://cv74jjdrwevpr"
+
+[node name="Reveal_conservative" type="Node" parent="BeehaveTree/SelectorComposite/Serius_secuence/Serius/Reveal/Reveal_tree" unique_id=1060611464]
+script = ExtResource("27_aeyxh")
+metadata/_custom_type_script = "uid://cg016dbe7gs1x"
+
+[node name="ConditionLeaf" type="Node" parent="BeehaveTree/SelectorComposite/Serius_secuence/Serius/Reveal/Reveal_tree/Reveal_conservative" unique_id=1325660020]
+script = ExtResource("27_47cb2")
+metadata/_custom_type_script = "uid://cbnbvj8prv63i"
+
+[node name="ActionLeaf" type="Node" parent="BeehaveTree/SelectorComposite/Serius_secuence/Serius/Reveal/Reveal_tree/Reveal_conservative" unique_id=1307365913]
+script = ExtResource("31_2ffsu")
+metadata/_custom_type_script = "uid://cv74jjdrwevpr"
+
+[node name="Not_reveal" type="Node" parent="BeehaveTree/SelectorComposite/Serius_secuence/Serius" unique_id=2101549970]
+script = ExtResource("27_aeyxh")
+metadata/_custom_type_script = "uid://cg016dbe7gs1x"
+
+[node name="ConditionLeaf" type="Node" parent="BeehaveTree/SelectorComposite/Serius_secuence/Serius/Not_reveal" unique_id=466025962]
+script = ExtResource("27_47cb2")
+metadata/_custom_type_script = "uid://cbnbvj8prv63i"
+
+[node name="SelectorComposite" type="Node" parent="BeehaveTree/SelectorComposite/Serius_secuence/Serius/Not_reveal" unique_id=1522885971]
+script = ExtResource("26_qsody")
+metadata/_custom_type_script = "uid://8hn4kne15ac5"
+
+[node name="Not_reveal_all_in" type="Node" parent="BeehaveTree/SelectorComposite/Serius_secuence/Serius/Not_reveal/SelectorComposite" unique_id=674381941]
+script = ExtResource("27_aeyxh")
+metadata/_custom_type_script = "uid://cg016dbe7gs1x"
+
+[node name="ConditionLeaf" type="Node" parent="BeehaveTree/SelectorComposite/Serius_secuence/Serius/Not_reveal/SelectorComposite/Not_reveal_all_in" unique_id=261188953]
+script = ExtResource("27_47cb2")
+metadata/_custom_type_script = "uid://cbnbvj8prv63i"
+
+[node name="ActionLeaf" type="Node" parent="BeehaveTree/SelectorComposite/Serius_secuence/Serius/Not_reveal/SelectorComposite/Not_reveal_all_in" unique_id=1974915358]
+script = ExtResource("31_2ffsu")
+metadata/_custom_type_script = "uid://cv74jjdrwevpr"
+
+[node name="Not_Reveal_conservative" type="Node" parent="BeehaveTree/SelectorComposite/Serius_secuence/Serius/Not_reveal/SelectorComposite" unique_id=594508835]
+script = ExtResource("27_aeyxh")
+metadata/_custom_type_script = "uid://cg016dbe7gs1x"
+
+[node name="ConditionLeaf" type="Node" parent="BeehaveTree/SelectorComposite/Serius_secuence/Serius/Not_reveal/SelectorComposite/Not_Reveal_conservative" unique_id=458586749]
+script = ExtResource("27_47cb2")
+metadata/_custom_type_script = "uid://cbnbvj8prv63i"
+
+[node name="ActionLeaf" type="Node" parent="BeehaveTree/SelectorComposite/Serius_secuence/Serius/Not_reveal/SelectorComposite/Not_Reveal_conservative" unique_id=770862028]
+script = ExtResource("31_2ffsu")
+metadata/_custom_type_script = "uid://cv74jjdrwevpr"
