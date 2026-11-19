@@ -2,28 +2,26 @@
 
 [ext_resource type="Script" uid="uid://bcl20ywtm2v18" path="res://scenes/room/table/table.gd" id="1_gexnd"]
 [ext_resource type="PackedScene" uid="uid://cfype12q515rc" path="res://placeholders/furniture/Mesa/wooden_table.glb" id="2_0wxp8"]
+[ext_resource type="PackedScene" uid="uid://cgna4qpieeyab" path="res://scenes/dice/D8.tscn" id="2_562kk"]
 [ext_resource type="PackedScene" uid="uid://bb8oym2nnnmhy" path="res://scenes/dice/D4.tscn" id="2_bc2ly"]
 [ext_resource type="PackedScene" uid="uid://bbhidheh5y2y" path="res://scenes/room/radio/radio.tscn" id="2_hqe7x"]
 [ext_resource type="PackedScene" uid="uid://bswidd7d0vgq5" path="res://placeholders/furniture/Velas/Velas.tscn" id="3_bc2ly"]
-[ext_resource type="PackedScene" uid="uid://w104dxe82rgc" path="res://placeholders/furniture/antique_table.glb" id="3_hqe7x"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_h4t55"]
-size = Vector3(0.94781494, 0.8809452, 1.9882813)
+[ext_resource type="PackedScene" uid="uid://cw003uh881bh7" path="res://assets/models/dice/dice_tray.glb" id="8_qgddj"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_s6pat"]
 bounce = 1.0
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_w7mgy"]
-size = Vector3(0.7138672, 0.10620117, 0.3720703)
+size = Vector3(0.39343262, 0.06774902, 0.44921875)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_4e15o"]
-size = Vector3(0.810791, 0.56933594, 0.11035156)
+size = Vector3(0.24707031, 0.56933594, 0.013793945)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h4t55"]
+size = Vector3(0.94781494, 0.8809452, 1.9882813)
 
 [node name="Table" type="Node3D" unique_id=1266836209]
 script = ExtResource("1_gexnd")
-
-[node name="D4" parent="." unique_id=301408323 instance=ExtResource("2_bc2ly")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0032924414, 1.0294542, 0.40885398)
 
 [node name="Radio" parent="." unique_id=2012020491 instance=ExtResource("2_hqe7x")]
 transform = Transform3D(0.39634362, 0, 0.9181022, 0, 1, 0, -0.9181022, 0, 0.39634362, -0.23377788, 0.8241427, -0.63445073)
@@ -36,10 +34,6 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.54
 
 [node name="Velas2" parent="MesaBuena" unique_id=522480901 instance=ExtResource("3_bc2ly")]
 transform = Transform3D(0.5590719, 0, 0.8291192, 0, 1, 0, -0.8291192, 0, 0.5590719, -0.7745707, 0.857352, -0.101339504)
-
-[node name="MesaTemporal" parent="." unique_id=1696418663 instance=ExtResource("3_hqe7x")]
-transform = Transform3D(0.315, 0, 0, 0, 0.315, 0, 0, 0, 0.315, 0, 0.827, 0)
-visible = false
 
 [node name="Palos" type="Node3D" parent="." unique_id=1800914589]
 
@@ -55,45 +49,67 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.883, 0)
 [node name="Bastos" type="Marker3D" parent="Palos" unique_id=1299465144]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.883, 0)
 
-[node name="Colisiones" type="Node" parent="." unique_id=62130887]
+[node name="Dados" type="Node" parent="." unique_id=62130887]
 
-[node name="CollisionMesa" type="StaticBody3D" parent="Colisiones" unique_id=2144187577]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.846294, 0)
-collision_layer = 12
-collision_mask = 12
+[node name="Dice" type="Node3D" parent="Dados" unique_id=683915530]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Colisiones/CollisionMesa" unique_id=706754023]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0128479, -0.40854174, 0.0029296875)
-shape = SubResource("BoxShape3D_h4t55")
+[node name="D4" parent="Dados/Dice" unique_id=301408323 instance=ExtResource("2_bc2ly")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.21479681, 1.0294542, 0.47886968)
 
-[node name="ColisionRegion" type="StaticBody3D" parent="Colisiones" unique_id=957387577]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.846294, 0.42218775)
+[node name="D8" parent="Dados/Dice" unique_id=745950054 instance=ExtResource("2_562kk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08538753, 1.0294542, 0.4865569)
+
+[node name="dice_tray" parent="Dados" unique_id=687388341 instance=ExtResource("8_qgddj")]
+transform = Transform3D(0.23, 0, 0, 0, 0.23, 0, 0, 0, 0.23, 0.1628436, 0.85971, 0.49199325)
+
+[node name="ColisionRegion" type="StaticBody3D" parent="Dados/dice_tray" unique_id=957387577]
+transform = Transform3D(4.347826, 0, 0, 0, 4.347826, 0, 0, 0, 4.347826, -0.7080156, -0.058330536, -0.3035022)
 collision_layer = 4
 collision_mask = 4
 physics_material_override = SubResource("PhysicsMaterial_s6pat")
 
-[node name="Techo" type="CollisionShape3D" parent="Colisiones/ColisionRegion" unique_id=1494279499]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.035461426, 0.52182966, 0.0029296875)
+[node name="Techo" type="CollisionShape3D" parent="Dados/dice_tray/ColisionRegion" unique_id=1494279499]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16462809, 0.54105574, 0.07579708)
 shape = SubResource("BoxShape3D_w7mgy")
 
-[node name="P1" type="CollisionShape3D" parent="Colisiones/ColisionRegion" unique_id=2105920483]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.035461426, 0.2504887, 0.24356851)
+[node name="P1" type="CollisionShape3D" parent="Dados/dice_tray/ColisionRegion" unique_id=2105920483]
+transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, 0.25846145, 0.2504887, 0.23558867)
 shape = SubResource("BoxShape3D_4e15o")
 debug_color = Color(0, 0.6, 0.69803923, 1)
 
-[node name="P2" type="CollisionShape3D" parent="Colisiones/ColisionRegion" unique_id=36882975]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.41621912, 0.2504887, 0.0029297173)
+[node name="P2" type="CollisionShape3D" parent="Dados/dice_tray/ColisionRegion" unique_id=36882975]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.029009864, 0.2504887, 0.07054008)
 shape = SubResource("BoxShape3D_4e15o")
 debug_color = Color(0, 0.6, 0.69803923, 1)
 
-[node name="P3" type="CollisionShape3D" parent="Colisiones/ColisionRegion" unique_id=72581185]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.035461426, 0.2504887, -0.23770905)
+[node name="P3" type="CollisionShape3D" parent="Dados/dice_tray/ColisionRegion" unique_id=210148706]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.3544734, 0.2504887, 0.07054006)
 shape = SubResource("BoxShape3D_4e15o")
 debug_color = Color(0, 0.6, 0.69803923, 1)
 
-[node name="P4" type="CollisionShape3D" parent="Colisiones/ColisionRegion" unique_id=1501119056]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.31434476, 0.2504887, 0.0029296847)
+[node name="P4" type="CollisionShape3D" parent="Dados/dice_tray/ColisionRegion" unique_id=288441758]
+transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, 0.06695255, 0.2504887, -0.09611447)
 shape = SubResource("BoxShape3D_4e15o")
 debug_color = Color(0, 0.6, 0.69803923, 1)
 
-[connection signal="roll_finished" from="D4" to="." method="_on_d_4_roll_finished"]
+[node name="P5" type="CollisionShape3D" parent="Dados/dice_tray/ColisionRegion" unique_id=328926736]
+transform = Transform3D(0.8660254, 0, -0.5, 0, 1, 0, 0.5, 0, 0.8660254, 0.06746684, 0.2504887, 0.23636964)
+shape = SubResource("BoxShape3D_4e15o")
+debug_color = Color(0, 0.6, 0.69803923, 1)
+
+[node name="P6" type="CollisionShape3D" parent="Dados/dice_tray/ColisionRegion" unique_id=2048527114]
+transform = Transform3D(0.8660254, 0, -0.5, 0, 1, 0, 0.5, 0, 0.8660254, 0.25910777, 0.2504887, -0.09556216)
+shape = SubResource("BoxShape3D_4e15o")
+debug_color = Color(0, 0.6, 0.69803923, 1)
+
+[node name="CollisionMesa" type="StaticBody3D" parent="Dados" unique_id=2144187577]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.846294, 0)
+collision_layer = 12
+collision_mask = 12
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Dados/CollisionMesa" unique_id=706754023]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0128479, -0.40854174, 0.0029296875)
+shape = SubResource("BoxShape3D_h4t55")
+
+[connection signal="roll_finished" from="Dados/Dice/D4" to="." method="_on_d_4_roll_finished"]
+[connection signal="roll_finished" from="Dados/Dice/D8" to="." method="_on_d_8_roll_finished"]

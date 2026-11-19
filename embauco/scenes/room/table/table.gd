@@ -78,4 +78,8 @@ func _on_mammon_hand_play_card(card: Card) -> void:
 
 
 func _on_d_4_roll_finished(value: Variant) -> void:
-	print("Cara: ", str(value))
+	print("Cara D4: ", str(value))
+	
+
+func _on_d_8_roll_finished(value: Variant) -> void:
+	print("Cara D8: ", str(value))

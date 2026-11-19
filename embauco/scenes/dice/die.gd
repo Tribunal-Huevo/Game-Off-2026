@@ -1,6 +1,7 @@
 extends RigidBody3D
 
-@onready var raycasts = $Raycasts.get_children()
+@export var raycasts_parent: Node
+@onready var raycasts = raycasts_parent.get_children()
 
 @export var impulse_strength: float = 2.5
 @export var spin_strength: float = 6.0

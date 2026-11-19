@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://d1ncdgvrqpmp1"
-path="res://.godot/imported/D4_Mammon.glb-a90d4ab40e7f3b5bd78d60bb308f3945.scn"
+uid="uid://cw003uh881bh7"
+path="res://.godot/imported/dice_tray.glb-2528fe7ecbc50c516c19be952f0b0c1b.scn"
 
 [deps]
 
-source_file="res://assets/models/dice/D4_Mammon.glb"
-dest_files=["res://.godot/imported/D4_Mammon.glb-a90d4ab40e7f3b5bd78d60bb308f3945.scn"]
+source_file="res://assets/models/dice/dice_tray.glb"
+dest_files=["res://.godot/imported/dice_tray.glb-2528fe7ecbc50c516c19be952f0b0c1b.scn"]
 
 [params]
 
