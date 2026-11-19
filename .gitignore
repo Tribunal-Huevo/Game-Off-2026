@@ -1141,3 +1141,6 @@ pyrightconfig.json
 # Additional files built by Visual Studio
 
 # End of https://www.toptal.com/developers/gitignore/api/godot,visualstudio,visualstudiocode,jetbrains,jetbrains+all,intellij,intellij+all,rider,csharp,dotnetcore,python
+
+# PERSONALIZADO
+~libGodotFmod.windows.editor.x86_64.dll
