@@ -2,6 +2,7 @@ extends RigidBody3D
 
 @export var raycasts_parent: Node
 @onready var raycasts := raycasts_parent.get_children()
+@onready var roll_sound_event : FmodEventEmitter3D = $RollEvent
 
 @export var impulse_strength: float = 2.5
 @export var spin_strength: float = 6.0
@@ -53,6 +54,8 @@ func roll():
 	apply_torque_impulse(random_torque)
 	
 	is_rolling = true
+	if roll_sound_event and roll_sound_event.has_method("play"):
+		roll_sound_event.play()
 
 
 func _on_sleeping_state_changed() -> void:

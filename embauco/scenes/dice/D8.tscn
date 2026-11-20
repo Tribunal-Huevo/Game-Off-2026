@@ -60,4 +60,8 @@ transform = Transform3D(-5.3385083e-09, 1.1520231e-07, 0.1, 0.07071069, -0.70710
 transform = Transform3D(0.07071067, 0.7071067, -8.742278e-09, 0.0707107, -0.7071067, 8.290449e-17, 4.3549897e-09, -1.6718437e-07, -0.10000002, -0.005, 0.005, 0)
 target_value = 3
 
+[node name="RollEvent" type="FmodEventEmitter3D" parent="." unique_id=1574412671]
+event_name = "event:/SFX/Dice/Roll"
+event_guid = "{210e7df1-2a78-4cf1-8f96-61a1de76da20}"
+
 [connection signal="sleeping_state_changed" from="." to="." method="_on_sleeping_state_changed"]

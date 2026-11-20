@@ -107,6 +107,18 @@ shape = SubResource("BoxShape3D_h4t55")
 wait_time = 3.0
 one_shot = true
 
+[node name="Node" type="Node" parent="." unique_id=2033036250]
+
+[node name="PlayCardEventMammon" type="FmodEventEmitter3D" parent="Node" unique_id=1504671898]
+event_name = "event:/SFX/Cards/PlayCard"
+event_guid = "{bb6f05c7-a016-4e56-afc0-fbdb4b52110d}"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.883, 0)
+
+[node name="PlayCardEventPlayer" type="FmodEventEmitter3D" parent="Node" unique_id=1732113866]
+event_name = "event:/SFX/Cards/PlayCard"
+event_guid = "{bb6f05c7-a016-4e56-afc0-fbdb4b52110d}"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.883, 0)
+
 [connection signal="roll_finished" from="Dados/Dice/D4" to="." method="_on_d_4_roll_finished"]
 [connection signal="roll_finished" from="Dados/Dice/D8" to="." method="_on_d_8_roll_finished"]
 [connection signal="timeout" from="TimerDEPRUEBAS" to="." method="_on_timer_depruebas_timeout"]
