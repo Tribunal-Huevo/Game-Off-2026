@@ -24,9 +24,16 @@ func create_card(card_data: CardData, parent: Node3D) -> Card:
 
 #FIXME Añadir segundo sprite del otro estado de la carta
 func _set_card_sprite(card: Card, index: int) -> void:
-	var mi3d := card.get_node("Front") as MeshInstance3D
-	var quadMesh := mi3d.mesh as QuadMesh
-	var material := quadMesh.surface_get_material(0) as Material
+	var mi3d := card.get_node("StandingModel/Front") as MeshInstance3D
+	var mesh_object := mi3d.mesh as Mesh
+	var material := mesh_object.surface_get_material(0) as Material
+	
+	material.set_shader_parameter("texture_array", _texture_array)
+	material.set_shader_parameter("texture_index", index-1)
+	
+	mi3d = card.get_node("LayingModel/Front")
+	mesh_object = mi3d.mesh
+	material = mesh_object.surface_get_material(0)
 	
 	material.set_shader_parameter("texture_array", _texture_array)
 	material.set_shader_parameter("texture_index", index-1)

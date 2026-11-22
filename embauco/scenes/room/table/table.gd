@@ -12,6 +12,12 @@ const SEPARACION_CARTAS: float = 0.08
 signal die_step_ended(die_result: Card.Palos)
 signal table_step_ended
 
+# HACK SOLO PARA PROBAR
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("test_card_rotation"):
+		for card: Card in fila_mammon.get_children():
+			card.flip_card()
+
 
 func _place_card(carta: Card, is_player: bool) -> void:
 	# Por tema de debugging esto se mantiene comentado ESTO SE TIENE QUE IR FUERA DE AQUI NO TIENE SENTIDO SI EL MALO O EL PLAYER COMPRUEBAN ANTES DE LANZAR
@@ -29,36 +35,19 @@ func _place_card(carta: Card, is_player: bool) -> void:
 	
 	carta.position = Vector3(0, 0, 0)
 	# Dejamos la carta tumbada sobre la mesa, con el anverso hacia arriba.
-	carta.rotation_degrees = Vector3(-90, 90, 0)
+	#carta.rotation_degrees = Vector3(-90, 90, 0)
 	carta.scale = Vector3.ONE * 2.0
 
 
-# TODO Comentado porque me da pereza quitar lo que no funciona
-#func _rules_check(carta:Card) -> bool:
-	#var indice = ORDEN_CARTAS.find(carta.value)
-	#var pila: Array = pilas[carta.palo]
-#
-	## Si el palo aún no está abierto, solo se puede jugar el 5.
-	#if pila.is_empty():
-		#return carta.value == 5
-#
-	## Debe estar presente la carta anterior o la siguiente en el orden.
-	#for carta_en_mesa: Card in pila:
-		#var indice_en_mesa = ORDEN_CARTAS.find(carta_en_mesa.value)
-#
-		#if abs(indice - indice_en_mesa) == 1:
-			#return true
-#
-	#return false
-
-
 func _on_player_hand_play_card(card: Card) -> void:
+	card.state = Card.States.REVEALED
 	_place_card(card, true)
 	if play_card_player_sound_event and play_card_player_sound_event.has_method("play"):
 		play_card_player_sound_event.play()
 
 
 func _on_mammon_hand_play_card(card: Card) -> void:
+	card.state = Card.States.UNREVEALED
 	_place_card(card, false)
 	if play_card_mammon_sound_event and play_card_mammon_sound_event.has_method("play"):
 		play_card_mammon_sound_event.play()
