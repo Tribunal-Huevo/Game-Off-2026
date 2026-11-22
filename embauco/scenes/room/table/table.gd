@@ -46,7 +46,7 @@ func _on_player_hand_play_card(card: Card) -> void:
 		play_card_player_sound_event.play()
 
 
-func _on_mammon_hand_play_card(card: Card) -> void:
+func _on_mammon_hand_play_card(card: Card, rev:bool) -> void:
 	card.state = Card.States.UNREVEALED
 	_place_card(card, false)
 	if play_card_mammon_sound_event and play_card_mammon_sound_event.has_method("play"):

@@ -15,6 +15,7 @@ const DAMPLIG = 0.9 #lo uso para reducir ciertas probabilidades
 @onready var mammon_life = MAX_LIFE
 @onready var player_life = MAX_LIFE
 @onready var acction:Action = Action.waiting
+var  _referecePalo:Card.Palos = Card.Palos.OROS #por si acaso le he puesto un valor por defecto
 
 enum Action{
 	waiting,
@@ -42,7 +43,13 @@ func _on_game_manager_mammon_step(die_result: Card.Palos) -> void:
 	# Modificar señal para mandar array de cartas en lugar de solo una
 	# La mesa recibirá estas cartas boca abajo, y una posible girada
 	# Especificar si se manda una carta revelada
-	_metodo_provisional()
+	#_metodo_provisional()
+	
+	activate_ai()
+	_referecePalo = die_result
+	mammon_ya_ha_jugado_temp()
+	
+	
 
 
 func _metodo_provisional():
@@ -99,14 +106,43 @@ func play_bluf_reveal() -> void:
 					minIndex = x
 			if children[i].value < children[index[minIndex]].value:
 				index[minIndex] = i
-				
-	var random = randi_range(0, 3)
-	#TODO si la carta correspondiente a este indice es del palo potenciado, seleccionar otra
-	#TODO si todas las cartas son del palo potenciado NO revela ninguna
 	
-	#for i in range(index.size()):
-		#jugar la carta de cada index
-	
+	var count = [0, 0, 0 ,0]
+	for i in range(index.size()):
+		
+		match children[index[i]].palo:
+			Card.Palos.OROS:
+				count[0]+=1
+			Card.Palos.COPAS:
+				count[1]+=1
+			Card.Palos.ESPADAS:
+				count[2]+=1
+			Card.Palos.BASTOS:
+				count[3]+=1
+	var maxCount = 0
+	var maxPalo = -1
+	for i in range(4):
+		if count[i] > maxCount:
+			maxCount = count[i]
+			maxPalo = i
+	if maxPalo == _referecePalo || maxPalo == -1:
+		for i in range(index.size()):
+			hand.play_card_mammon(children[index[i]])
+	else:
+		var minCard = -1
+		var minCardValue = 100
+		
+		for i in range(index.size()):
+			if children[index[i]].palo == maxPalo && children[index[i]].value < minCardValue:
+				minCard = i
+				minCardValue = children[index[i]].value
+		
+		hand.play_card_mammon_rev(children[index[minCard]])
+		index.remove_at(minCard)
+		
+		for i in range(index.size()):
+			hand.play_card_mammon(children[index[i]])
+
 	acction = Action.waiting
 	deactivate_ai()
 
@@ -125,8 +161,8 @@ func play_bluf_not_reveal() -> void:
 				index[minIndex] = i
 				
 	
-	#for i in range(index.size()):
-		#jugar la carta de cada index
+	for i in range(index.size()):
+		hand.play_card_mammon(children[index[i]])
 	
 	acction = Action.waiting
 	deactivate_ai()
@@ -144,10 +180,43 @@ func play_reveal_all_in() -> void:
 					minIndex = x
 			if children[i].value > children[index[minIndex]].value:
 				index[minIndex] = i
-	#TODO deteminar carta potenciada, en base a la carta más baja del palo más comun
-	#TODO si todas las cartas son del palo potenciado NO revela ninguna
-	#for i in range(index.size()):
-		#jugar la carta de cada index
+	
+	
+	var count = [0, 0, 0 ,0]
+	for i in range(index.size()):
+		
+		match children[index[i]].palo:
+			Card.Palos.OROS:
+				count[0]+=1
+			Card.Palos.COPAS:
+				count[1]+=1
+			Card.Palos.ESPADAS:
+				count[2]+=1
+			Card.Palos.BASTOS:
+				count[3]+=1
+	var maxCount = 0
+	var maxPalo = -1
+	for i in range(4):
+		if count[i] > maxCount:
+			maxCount = count[i]
+			maxPalo = i
+	if maxPalo == _referecePalo || maxPalo == -1:
+		for i in range(index.size()):
+			hand.play_card_mammon(children[index[i]])
+	else:
+		var minCard = -1
+		var minCardValue = 100
+		
+		for i in range(index.size()):
+			if children[index[i]].palo == maxPalo && children[index[i]].value < minCardValue:
+				minCard = i
+				minCardValue = children[index[i]].value
+		
+		hand.play_card_mammon_rev(children[index[minCard]])
+		index.remove_at(minCard)
+		
+		for i in range(index.size()):
+			hand.play_card_mammon(children[index[i]])
 	
 	acction = Action.waiting
 	deactivate_ai()
@@ -183,7 +252,41 @@ func play_reveal_conservative() -> void:
 				difIndex[maxDif] = diference
 				index = maxDif
 				
-	var random = randi_range(0, amount)
+	var count = [0, 0, 0 ,0]
+	for i in range(index.size()):
+		
+		match children[index[i]].palo:
+			Card.Palos.OROS:
+				count[0]+=1
+			Card.Palos.COPAS:
+				count[1]+=1
+			Card.Palos.ESPADAS:
+				count[2]+=1
+			Card.Palos.BASTOS:
+				count[3]+=1
+	var maxCount = 0
+	var maxPalo = -1
+	for i in range(4):
+		if count[i] > maxCount:
+			maxCount = count[i]
+			maxPalo = i
+	if maxPalo == _referecePalo || maxPalo == -1:
+		for i in range(index.size()):
+			hand.play_card_mammon(children[index[i]])
+	else:
+		var minCard = -1
+		var minCardValue = 100
+		
+		for i in range(index.size()):
+			if children[index[i]].palo == maxPalo && children[index[i]].value < minCardValue:
+				minCard = i
+				minCardValue = children[index[i]].value
+		
+		hand.play_card_mammon_rev(children[index[minCard]])
+		index.remove_at(minCard)
+		
+		for i in range(index.size()):
+			hand.play_card_mammon(children[index[i]])
 	
 	acction = Action.waiting
 	deactivate_ai()
@@ -203,8 +306,8 @@ func play_not_reveal_all_in() -> void:
 			if children[i].value > children[index[minIndex]].value:
 				index[minIndex] = i
 	
-	#for i in range(index.size()):
-		#jugar la carta de cada index
+	for i in range(index.size()):
+		hand.play_card_mammon(children[index[i]])
 	
 	acction = Action.waiting
 	deactivate_ai()
@@ -240,7 +343,9 @@ func play_not_Reveal_conservative() -> void:
 				difIndex[maxDif] = diference
 				index = maxDif
 				
-	
+	for i in range(index.size()):
+		hand.play_card_mammon(children[index[i]])
+		
 	acction = Action.waiting
 	deactivate_ai()
 	
