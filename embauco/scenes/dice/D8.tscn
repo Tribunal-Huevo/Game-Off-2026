@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://cgna4qpieeyab"]
+
+[ext_resource type="Script" uid="uid://busqpmuhmultw" path="res://scenes/dice/die.gd" id="1_oqqct"]
+[ext_resource type="PackedScene" uid="uid://c51ww337vccl7" path="res://assets/models/dice/D8/D8_Mammon.glb" id="2_42lvb"]
+[ext_resource type="PackedScene" uid="uid://bhcoavjcdfpra" path="res://scenes/dice/die_raycast.tscn" id="3_42lvb"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_g2rjw"]
+friction = 0.55
+bounce = 0.17
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ydnqi"]
+points = PackedVector3Array(0, -1.31, 0, 0.926, 0, 0.926, -0.926, 0, -0.926, -0.926, 0, 0.926, 0.926, 0, -0.926, 0, 1.31, 0)
+
+[node name="D8" type="RigidBody3D" unique_id=301408323 node_paths=PackedStringArray("raycasts_parent")]
+collision_layer = 4
+collision_mask = 4
+mass = 2.0
+physics_material_override = SubResource("PhysicsMaterial_g2rjw")
+freeze = true
+script = ExtResource("1_oqqct")
+raycasts_parent = NodePath("RaycastsD8")
+
+[node name="D8_Mammon" parent="." unique_id=514837286 instance=ExtResource("2_42lvb")]
+transform = Transform3D(0.025, 0, 0, 0, 0.025, 0, 0, 0, 0.025, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=36348429]
+transform = Transform3D(0.025, 0, 0, 0, 0.025, 0, 0, 0, 0.025, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_ydnqi")
+debug_color = Color(0, 0.6, 0.69803923, 1)
+
+[node name="RaycastsD8" type="Node3D" parent="." unique_id=1436046284]
+
+[node name="R8" parent="RaycastsD8" unique_id=1076411986 instance=ExtResource("3_42lvb")]
+transform = Transform3D(0.07066749, -0.7075384, 0, 0.07075384, 0.7066749, 0, 0, 0, 0.1, 0.005, -0.005, 0)
+target_value = 3
+
+[node name="R5" parent="RaycastsD8" unique_id=158006 instance=ExtResource("3_42lvb")]
+transform = Transform3D(-3.0889742e-09, 3.0927488e-08, 0.1, 0.07075384, 0.7066749, 0, -0.07066749, 0.7075384, -4.371139e-09, 0, -0.005, -0.005)
+target_value = 2
+
+[node name="R4" parent="RaycastsD8" unique_id=733130882 instance=ExtResource("3_42lvb")]
+transform = Transform3D(-0.07066748, 0.70753837, -8.742277e-09, 0.07075384, 0.7066749, 1.3027008e-16, 6.177948e-09, -6.1854976e-08, -0.1, -0.005, -0.005, 0)
+target_value = 1
+
+[node name="R1" parent="RaycastsD8" unique_id=835645203 instance=ExtResource("3_42lvb")]
+transform = Transform3D(7.443875e-09, -3.2357118e-08, -0.1, 0.07075384, 0.70667475, 2.9802327e-09, 0.070667475, -0.7075384, 7.54979e-09, -3.3283037e-10, -0.004731033, 0.004722149)
+
+[node name="R6" parent="RaycastsD8" unique_id=278151067 instance=ExtResource("3_42lvb")]
+transform = Transform3D(3.090862e-09, 3.0908616e-08, -0.1, 0.07071068, -0.7071067, 0, -0.07071068, -0.7071067, -4.371139e-09, 0, 0.005, 0.005)
+target_value = 2
+
+[node name="R3" parent="RaycastsD8" unique_id=1744888855 instance=ExtResource("3_42lvb")]
+transform = Transform3D(-0.070710674, -0.70710665, 0, 0.07071068, -0.7071067, 1.3027008e-16, -4.214685e-09, 4.2146848e-08, 0.1, 0.005, 0.005, 0)
+target_value = 1
+
+[node name="R2" parent="RaycastsD8" unique_id=640342600 instance=ExtResource("3_42lvb")]
+transform = Transform3D(-5.3385083e-09, 1.1520231e-07, 0.1, 0.07071069, -0.70710665, 1.3027008e-16, 0.07071067, 0.7071067, -4.3711386e-09, 0, 0.005, -0.005)
+
+[node name="R7" parent="RaycastsD8" unique_id=290647304 instance=ExtResource("3_42lvb")]
+transform = Transform3D(0.07071067, 0.7071067, -8.742278e-09, 0.0707107, -0.7071067, 8.290449e-17, 4.3549897e-09, -1.6718437e-07, -0.10000002, -0.005, 0.005, 0)
+target_value = 3
+
+[node name="RollEvent" type="FmodEventEmitter3D" parent="." unique_id=1574412671]
+event_name = "event:/SFX/Dice/Roll"
+event_guid = "{210e7df1-2a78-4cf1-8f96-61a1de76da20}"
+
+[connection signal="sleeping_state_changed" from="." to="." method="_on_sleeping_state_changed"]

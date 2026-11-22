@@ -42,12 +42,17 @@ func _on_game_manager_mammon_step(die_result: Card.Palos) -> void:
 	# Modificar señal para mandar array de cartas en lugar de solo una
 	# La mesa recibirá estas cartas boca abajo, y una posible girada
 	# Especificar si se manda una carta revelada
-	pass
+	_metodo_provisional()
+
+
+func _metodo_provisional():
+	hand.play_card_temp()
+	mammon_ya_ha_jugado_temp()
 
 
 # HACK PROVISIONAL
-func mammon_ya_ha_jugado():
-	var revealed_palo = "temp"
+func mammon_ya_ha_jugado_temp():
+	var revealed_palo := Card.Palos.OROS
 	step_ended.emit(revealed_palo)
 
 #Activa la ejecución del behaviour tree todos los frames

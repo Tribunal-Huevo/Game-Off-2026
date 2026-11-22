@@ -28,6 +28,43 @@ size = Vector2(0.062, 0.095)
 [sub_resource type="BoxShape3D" id="BoxShape3D_cyb3g"]
 size = Vector3(0.075, 0.13207763, 0.02)
 
+[sub_resource type="Animation" id="Animation_jl6rh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_73nwn"]
+resource_name = "rotate"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, -3.1415927, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1q37b"]
+_data = {
+&"RESET": SubResource("Animation_jl6rh"),
+&"rotate": SubResource("Animation_73nwn")
+}
+
 [node name="Card" type="Node3D" unique_id=1719931975]
 script = ExtResource("1_73nwn")
 
@@ -44,3 +81,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.0003018938)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=2145701103]
 transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 1, 0, 0.0103142, 0.001)
 shape = SubResource("BoxShape3D_cyb3g")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1867845105]
+libraries/ = SubResource("AnimationLibrary_1q37b")
+
+[node name="RevealedEvent" type="FmodEventEmitter3D" parent="." unique_id=1599332921]
+event_name = "event:/SFX/Cards/ReverseCard"
+event_guid = "{4595e996-8eef-44a1-9af9-141b7a98fb9b}"
