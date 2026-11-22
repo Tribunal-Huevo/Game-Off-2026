@@ -24,7 +24,6 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_released("interact"):
 		for card: Card in get_children():
 			if (card == focused_card):
-				remove_child(card)
 				play_card.emit(card)
 				_organize_hand()
 
@@ -52,13 +51,13 @@ func _new_card_on_hand(card: Card) -> void:
 
 
 func _set_hover(card: Card) -> void:
-	var front = card.get_node("Front")
+	var front = card.get_node("StandingModel/Front")
 	front.position.y += HOVERY
 	front.position.z += HOVERZ
 
 
 func _unset_hover(card: Card) -> void:
-	var front = card.get_node("Front")
+	var front = card.get_node("StandingModel/Front")
 	front.position.y -= HOVERY
 	front.position.z -= HOVERZ
 

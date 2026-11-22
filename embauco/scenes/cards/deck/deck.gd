@@ -18,6 +18,7 @@ func _ready() -> void:
 
 func _handle_draw(hand: Hand) -> void:
 	var card := _draw_card(hand)
+	card.state = Card.States.ON_HAND
 	card_drawn.emit(card, hand)
 
 
@@ -49,13 +50,6 @@ func _on_game_manager_draw_step(mammon_hand: Hand, player_hand: Hand) -> void:
 	_handle_draw(mammon_hand)
 	_handle_draw(player_hand)
 	draw_step_ended.emit()
-
-
-# TODO Borrar métodos y los nodos que referencian
-func _on_area_3d_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
-	if event.is_action_pressed("interact"):
-		var player_hand := get_tree().get_first_node_in_group("player_hand") as Node3D
-		_handle_draw(player_hand)
 
 
 func _on_mammon_draw_requested(mammon_hand: Node3D) -> void:
