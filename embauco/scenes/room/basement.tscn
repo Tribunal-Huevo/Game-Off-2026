@@ -4,8 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://btxyq0s2bg2s0" path="res://scenes/room/chair/chair.tscn" id="2_roefk"]
 [ext_resource type="PackedScene" uid="uid://kt36nt1mnb86" path="res://scenes/game_manager/game_manager.tscn" id="2_wlhqs"]
 [ext_resource type="PackedScene" uid="uid://do0wrepmsmmsk" path="res://scenes/mammon/mammon.tscn" id="3_1qy25"]
-[ext_resource type="PackedScene" uid="uid://b3p4adktnugqw" path="res://assets/models/basement/SotanoMammon.glb" id="3_en6em"]
-[ext_resource type="PackedScene" uid="uid://b7en6lnjofih0" path="res://assets/models/newBasement/SotanoMejor.glb" id="3_tlscr"]
+[ext_resource type="PackedScene" uid="uid://b7en6lnjofih0" path="res://assets/models/basement/SotanoMejor.glb" id="3_tlscr"]
 [ext_resource type="PackedScene" uid="uid://cbeeus1htlnr6" path="res://scenes/player/player.tscn" id="3_xj15e"]
 [ext_resource type="PackedScene" uid="uid://frmhkdvuqk6f" path="res://scenes/room/hand/hand.tscn" id="4_1vij6"]
 [ext_resource type="Script" uid="uid://cqqm4hi5dsgap" path="res://scenes/room/cobertura_controller.gd" id="4_vf4r2"]
@@ -67,10 +66,6 @@ script = ExtResource("4_vf4r2")
 transform = Transform3D(0.9999229, 0, 5.8406613e-12, 0, 0.9999229, 0, -5.8406613e-12, 0, 0.9999229, -0.6801363, 3.445467, -0.64413416)
 shape = SubResource("BoxShape3D_8w0r3")
 debug_color = Color(2.8637796e-06, 0.6512994, 0.011511143, 0.42)
-
-[node name="SotanoMammon" parent="Environment" unique_id=730699701 instance=ExtResource("3_en6em")]
-transform = Transform3D(0.45, 0, 0, 0, 0.45, 0, 0, 0, 0.45, 0, -0.52, -0.75)
-visible = false
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=92136959]
 environment = SubResource("Environment_62ufc")
