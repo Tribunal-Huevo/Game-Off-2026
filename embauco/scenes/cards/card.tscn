@@ -25,6 +25,22 @@ albedo_texture = ExtResource("4_4tkg3")
 material = SubResource("StandardMaterial3D_fo0v4")
 size = Vector2(0.062, 0.095)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jl6rh"]
+render_priority = 0
+shader = ExtResource("2_jl6rh")
+shader_parameter/texture_index = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_mo7yc"]
+material = SubResource("ShaderMaterial_jl6rh")
+size = Vector2(0.062, 0.095)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jl6rh"]
+albedo_texture = ExtResource("4_4tkg3")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_73nwn"]
+material = SubResource("StandardMaterial3D_jl6rh")
+size = Vector2(0.062, 0.095)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_cyb3g"]
 size = Vector3(0.075, 0.13207763, 0.02)
 
@@ -33,7 +49,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath(".:rotation")
+tracks/0/path = NodePath("LayingModel:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -44,36 +60,48 @@ tracks/0/keys = {
 }
 
 [sub_resource type="Animation" id="Animation_73nwn"]
-resource_name = "rotate"
+resource_name = "flip"
 length = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath(".:rotation")
+tracks/0/path = NodePath("LayingModel:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.2),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(0, 0, 0), Vector3(0, -3.1415927, 0)]
+"values": [Vector3(0, 0, -3.1415927), Vector3(0, 0, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_1q37b"]
 _data = {
 &"RESET": SubResource("Animation_jl6rh"),
-&"rotate": SubResource("Animation_73nwn")
+&"flip": SubResource("Animation_73nwn")
 }
 
 [node name="Card" type="Node3D" unique_id=1719931975]
 script = ExtResource("1_73nwn")
 
-[node name="Front" type="MeshInstance3D" parent="." unique_id=518625521]
+[node name="StandingModel" type="Node3D" parent="." unique_id=1823791369]
+
+[node name="Front" type="MeshInstance3D" parent="StandingModel" unique_id=518625521]
 mesh = SubResource("QuadMesh_fo0v4")
 
-[node name="Back" type="MeshInstance3D" parent="." unique_id=1789117535]
+[node name="Back" type="MeshInstance3D" parent="StandingModel" unique_id=1789117535]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 mesh = SubResource("QuadMesh_i4s4l")
+
+[node name="LayingModel" type="Node3D" parent="." unique_id=1113489540]
+visible = false
+
+[node name="Front" type="MeshInstance3D" parent="LayingModel" unique_id=205754719]
+mesh = SubResource("PlaneMesh_mo7yc")
+
+[node name="Back" type="MeshInstance3D" parent="LayingModel" unique_id=75748866]
+transform = Transform3D(-1, 7.642742e-15, -8.742278e-08, 0, -1, -8.742278e-08, -8.742278e-08, -8.742278e-08, 1, 0, 0, 0)
+mesh = SubResource("PlaneMesh_73nwn")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=108382322]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.0003018938)
