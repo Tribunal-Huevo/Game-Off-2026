@@ -20,9 +20,6 @@ size = Vector3(0.24707031, 0.56933594, 0.013793945)
 [sub_resource type="BoxShape3D" id="BoxShape3D_h4t55"]
 size = Vector3(0.94781494, 0.8809452, 1.9882813)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_cyb3g"]
-size = Vector3(1, 0.8554754, 1.1569824)
-
 [node name="Table" type="Node3D" unique_id=1266836209]
 script = ExtResource("1_gexnd")
 

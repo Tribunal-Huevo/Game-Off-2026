@@ -1,8 +1,4 @@
 extends Node3D
-const OFSET_CENTER = 0.25			#Que tanto se distancian las cartas del centro de la mesa, aumentarlo las pone más cerca 
-const RELATIVEZ = 0.25				#A mas alto más a la izquierda se ponen las cartas, la medida es respecto al centro de la mesa
-const PADING = 1.3					#Multiplicador para hacer el pading entre las cartas situadas en la mesa
-const MAX_CARDS = 4					#Maxima cantidad de cartas jugables por lado
 
 @onready var d_8: RigidBody3D = $Dados/Dice/D8
 @onready var timer_depruebas: Timer = $TimerDEPRUEBAS # HACK SOLO PARA PROBAR
@@ -55,9 +51,6 @@ func _place_card(carta: Card, is_player: bool) -> void:
 #
 	#return false
 
-#devuelve true si hay menos de MAX_CARDS cartas en el lado de mammon
-func can_place_card_mammon() ->bool:
-	return _cardsMammon.size()<MAX_CARDS
 
 func _on_player_hand_play_card(card: Card) -> void:
 	_place_card(card, true)
