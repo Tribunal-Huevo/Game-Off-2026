@@ -1,7 +1,7 @@
 class_name CardGenerator extends Node
 
 #FIXME Placeholder
-const _TEXTURES_DIR := "res://placeholders/mazo/all_cards/"
+const _TEXTURES_DIR := "res://assets/sprites/all_cards/"
 const _CARD := preload("uid://b5yef0a0ojum1")
 
 var _texture_array := Texture2DArray.new()
