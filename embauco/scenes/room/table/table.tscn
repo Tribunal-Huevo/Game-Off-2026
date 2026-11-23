@@ -130,14 +130,9 @@ shape = SubResource("BoxShape3D_h4t55")
 wait_time = 3.0
 one_shot = true
 
-[node name="Emitter3d_Mammon" parent="." unique_id=204082 node_paths=PackedStringArray("fmod_event_node", "godot_player_3d") instance=ExtResource("8_uvntk")]
+[node name="Emitter3d_Mammon" parent="." unique_id=204082 node_paths=PackedStringArray("godot_player_3d") instance=ExtResource("8_uvntk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.883, 0)
-fmod_event_node = NodePath("RevealedEvent")
 godot_player_3d = NodePath("AudioStreamPlayer3D")
-
-[node name="RevealedEvent" type="FmodEventEmitter3D" parent="Emitter3d_Mammon" unique_id=2013362657]
-event_name = "event:/SFX/Cards/ReverseCard"
-event_guid = "{4595e996-8eef-44a1-9af9-141b7a98fb9b}"
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Emitter3d_Mammon" unique_id=982462123]
 stream = SubResource("AudioStreamRandomizer_4o2sk")
@@ -145,14 +140,9 @@ unit_size = 1.0
 max_distance = 10.0
 bus = &"SFX"
 
-[node name="Emitter3d_Player" parent="." unique_id=34616353 node_paths=PackedStringArray("fmod_event_node", "godot_player_3d") instance=ExtResource("8_uvntk")]
+[node name="Emitter3d_Player" parent="." unique_id=34616353 node_paths=PackedStringArray("godot_player_3d") instance=ExtResource("8_uvntk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.883, 0)
-fmod_event_node = NodePath("RevealedEvent")
 godot_player_3d = NodePath("AudioStreamPlayer3D")
-
-[node name="RevealedEvent" type="FmodEventEmitter3D" parent="Emitter3d_Player" unique_id=1957293696]
-event_name = "event:/SFX/Cards/ReverseCard"
-event_guid = "{4595e996-8eef-44a1-9af9-141b7a98fb9b}"
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Emitter3d_Player" unique_id=1923567832]
 stream = SubResource("AudioStreamRandomizer_xax1j")

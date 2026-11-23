@@ -25,7 +25,6 @@ buses/default_bus_layout="uid://bnxodfh0ivbrl"
 
 [autoload]
 
-FmodManager="*uid://cds10pm7hwn3p"
 SoundManager="*uid://bkjnk3w0x30xf"
 
 [display]
@@ -40,7 +39,7 @@ project/assembly_name="Embauco"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/Todo_Manager/plugin.cfg", "res://addons/fmod/plugin.cfg")
+enabled=PackedStringArray("res://addons/Todo_Manager/plugin.cfg")
 
 [input]
 

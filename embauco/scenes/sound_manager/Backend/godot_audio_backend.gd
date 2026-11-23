@@ -1,7 +1,5 @@
 extends Node
 
-const is_fmod_backend: bool = false
-
 @export var master_bus_name: String = "Master"
 @export var music_bus_name: String = "Music"
 @export var sfx_bus_name: String = "SFX"

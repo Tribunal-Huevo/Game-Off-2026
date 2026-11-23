@@ -64,8 +64,6 @@ theme_override_font_sizes/font_size = 40
 text = "EXIT"
 metadata/sound_type = "back"
 
-[node name="FmodListener2D" type="FmodListener2D" parent="." unique_id=663466259]
-
 [node name="SettingsMenu" parent="." unique_id=1133904098 instance=ExtResource("2_ljmt7")]
 visible = false
 layout_mode = 1
