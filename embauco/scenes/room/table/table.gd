@@ -4,8 +4,8 @@ extends Node3D
 @onready var timer_depruebas: Timer = $TimerDEPRUEBAS # HACK SOLO PARA PROBAR
 @onready var fila_mammon: Marker3D = $FilaMammon
 @onready var fila_jugador: Marker3D = $FilaJugador
-@onready var play_card_mammon_sound_event: FmodEventEmitter3D = $Node/PlayCardEventMammon
-@onready var play_card_player_sound_event: FmodEventEmitter3D = $Node/PlayCardEventPlayer
+@export var play_card_mammon_sound_event: Node3D
+@export  var play_card_player_sound_event: Node3D
 
 const SEPARACION_CARTAS: float = 0.08
 
@@ -42,15 +42,13 @@ func _place_card(carta: Card, is_player: bool) -> void:
 func _on_player_hand_play_card(card: Card) -> void:
 	card.state = Card.States.REVEALED
 	_place_card(card, true)
-	if play_card_player_sound_event and play_card_player_sound_event.has_method("play"):
-		play_card_player_sound_event.play()
+	play_card_player_sound_event.play()
 
 
 func _on_mammon_hand_play_card(card: Card) -> void:
 	card.state = Card.States.UNREVEALED
 	_place_card(card, false)
-	if play_card_mammon_sound_event and play_card_mammon_sound_event.has_method("play"):
-		play_card_mammon_sound_event.play()
+	play_card_mammon_sound_event.play()
 
 
 func _on_d_4_roll_finished(value: Card.Palos) -> void:

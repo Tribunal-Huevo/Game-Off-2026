@@ -77,4 +77,4 @@ func stop_2d() -> void:
 
 
 func _use_fmod() -> bool:
-	return (not OS.has_feature("web")) and Engine.has_singleton("FmodServer") and fmod_event_node != null
+	return SoundManager.is_using_fmod()

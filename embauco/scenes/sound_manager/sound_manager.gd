@@ -136,3 +136,6 @@ func set_sfx_volume(new_value: float) -> void:
 
 func set_mute(toggled_on: bool) -> void:
 	_call_backend("set_mute", [toggled_on])
+	
+func get_backend_mode() -> BackendMode:
+	return backend_mode

@@ -3,13 +3,25 @@
 [ext_resource type="Script" uid="uid://bmteugat5sols" path="res://scenes/room/radio/radio.gd" id="1_mhonf"]
 [ext_resource type="PackedScene" uid="uid://b62oq3lynuos7" path="res://assets/models/radio/vintage_retro_radio.glb" id="2_nicrr"]
 [ext_resource type="PackedScene" uid="uid://oelbq2owrwjj" path="res://scenes/sound_manager/Emitters/Emitter3D.tscn" id="3_nicrr"]
+[ext_resource type="AudioStream" uid="uid://pli6jpnyulwl" path="res://assets/audio/SFX/Radio/RadioDefault/RadioDefault-01.wav" id="4_3kw05"]
+[ext_resource type="AudioStream" uid="uid://cuq5gds2yrrnl" path="res://assets/audio/SFX/Radio/RadioDefault/RadioDefault-02.wav" id="5_x5bdb"]
+[ext_resource type="AudioStream" uid="uid://bhlf8xurumaqe" path="res://assets/audio/SFX/Radio/RadioDefault/RadioDefault-03.wav" id="6_x7ts6"]
+[ext_resource type="AudioStream" uid="uid://b4jka2nlhsl1v" path="res://assets/audio/SFX/Radio/RadioDefault/RadioDefault-04.wav" id="7_r18u1"]
+[ext_resource type="AudioStream" uid="uid://fpum82n673nr" path="res://assets/audio/SFX/Radio/old-radio-button.wav" id="8_x5bdb"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_041gf"]
+streams_count = 4
+stream_0/stream = ExtResource("4_3kw05")
+stream_1/stream = ExtResource("5_x5bdb")
+stream_2/stream = ExtResource("6_x7ts6")
+stream_3/stream = ExtResource("7_r18u1")
 
 [node name="Radio" type="Node3D" unique_id=2012020491 node_paths=PackedStringArray("radio_loop_emitter", "radio_off_emitter")]
 script = ExtResource("1_mhonf")
 radio_loop_emitter = NodePath("EmitterRadioLoop")
 radio_off_emitter = NodePath("EmitterRadioOff")
-min_wait_seconds = 10.0
-max_wait_seconds = 30.0
+min_wait_seconds = 5.0
+max_wait_seconds = 8.559000000000001
 
 [node name="Sketchfab_Scene2" parent="." unique_id=457864863 instance=ExtResource("2_nicrr")]
 transform = Transform3D(-5.4639235e-09, 0, -0.125, 0, 0.125, 0, 0.125, 0, -5.4639235e-09, 0, 0, 0)
@@ -24,13 +36,22 @@ event_name = "event:/SFX/Radio/RadioOnLoop"
 event_guid = "{c5b2253f-d19d-44d4-8772-b982d96088b0}"
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="EmitterRadioLoop" unique_id=460817992]
+stream = SubResource("AudioStreamRandomizer_041gf")
+unit_size = 1.0
+max_distance = 10.0
+bus = &"SFX"
 
-[node name="EmitterRadioOff" parent="." unique_id=2074915147 node_paths=PackedStringArray("fmod_event_node") instance=ExtResource("3_nicrr")]
+[node name="EmitterRadioOff" parent="." unique_id=2074915147 node_paths=PackedStringArray("fmod_event_node", "godot_player_3d") instance=ExtResource("3_nicrr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1003224, 0)
 fmod_event_node = NodePath("FmodEventEmitter3D")
+godot_player_3d = NodePath("AudioStreamPlayer3D")
 
 [node name="FmodEventEmitter3D" type="FmodEventEmitter3D" parent="EmitterRadioOff" unique_id=1509840224]
 event_name = "event:/SFX/Radio/RadioOff"
 event_guid = "{39ae1c45-a638-4acd-989d-629e7fd6d9fa}"
 
-[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="EmitterRadioOff" unique_id=1396596162]
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="EmitterRadioOff" unique_id=1962699844]
+stream = ExtResource("8_x5bdb")
+unit_size = 1.0
+max_distance = 10.0
+bus = &"SFX"

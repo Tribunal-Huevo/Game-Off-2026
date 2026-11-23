@@ -7,6 +7,11 @@
 [ext_resource type="PackedScene" uid="uid://bbhidheh5y2y" path="res://scenes/room/radio/radio.tscn" id="2_hqe7x"]
 [ext_resource type="PackedScene" uid="uid://bswidd7d0vgq5" path="res://placeholders/furniture/Velas/Velas.tscn" id="3_bc2ly"]
 [ext_resource type="PackedScene" uid="uid://cw003uh881bh7" path="res://assets/models/dice/dice_tray.glb" id="8_qgddj"]
+[ext_resource type="PackedScene" uid="uid://oelbq2owrwjj" path="res://scenes/sound_manager/Emitters/Emitter3D.tscn" id="8_uvntk"]
+[ext_resource type="AudioStream" uid="uid://cju0b8rwj8r3q" path="res://assets/audio/SFX/Cards/PlayCard/PlayCard-01.wav" id="9_d0v6y"]
+[ext_resource type="AudioStream" uid="uid://cifl4afsm5m6a" path="res://assets/audio/SFX/Cards/PlayCard/PlayCard-02.wav" id="10_0kvwr"]
+[ext_resource type="AudioStream" uid="uid://gvi216snnfac" path="res://assets/audio/SFX/Cards/PlayCard/PlayCard-03.wav" id="11_ux7em"]
+[ext_resource type="AudioStream" uid="uid://cp5ig0i377juu" path="res://assets/audio/SFX/Cards/PlayCard/PlayCard-04.wav" id="12_28cg8"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_s6pat"]
 bounce = 1.0
@@ -20,8 +25,26 @@ size = Vector3(0.24707031, 0.56933594, 0.013793945)
 [sub_resource type="BoxShape3D" id="BoxShape3D_h4t55"]
 size = Vector3(0.94781494, 0.8809452, 1.9882813)
 
-[node name="Table" type="Node3D" unique_id=1266836209]
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_4o2sk"]
+random_pitch = 1.122462
+streams_count = 4
+stream_0/stream = ExtResource("9_d0v6y")
+stream_1/stream = ExtResource("10_0kvwr")
+stream_2/stream = ExtResource("11_ux7em")
+stream_3/stream = ExtResource("12_28cg8")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_xax1j"]
+random_pitch = 1.122462
+streams_count = 4
+stream_0/stream = ExtResource("9_d0v6y")
+stream_1/stream = ExtResource("10_0kvwr")
+stream_2/stream = ExtResource("11_ux7em")
+stream_3/stream = ExtResource("12_28cg8")
+
+[node name="Table" type="Node3D" unique_id=1266836209 node_paths=PackedStringArray("play_card_mammon_sound_event", "play_card_player_sound_event")]
 script = ExtResource("1_gexnd")
+play_card_mammon_sound_event = NodePath("Emitter3d_Mammon")
+play_card_player_sound_event = NodePath("Emitter3d_Player")
 
 [node name="Radio" parent="." unique_id=2012020491 instance=ExtResource("2_hqe7x")]
 transform = Transform3D(0.39634362, 0, 0.9181022, 0, 1, 0, -0.9181022, 0, 0.39634362, -0.23377788, 0.8241427, -0.63445073)
@@ -107,17 +130,35 @@ shape = SubResource("BoxShape3D_h4t55")
 wait_time = 3.0
 one_shot = true
 
-[node name="Node" type="Node" parent="." unique_id=2033036250]
-
-[node name="PlayCardEventMammon" type="FmodEventEmitter3D" parent="Node" unique_id=1504671898]
-event_name = "event:/SFX/Cards/PlayCard"
-event_guid = "{bb6f05c7-a016-4e56-afc0-fbdb4b52110d}"
+[node name="Emitter3d_Mammon" parent="." unique_id=204082 node_paths=PackedStringArray("fmod_event_node", "godot_player_3d") instance=ExtResource("8_uvntk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.883, 0)
+fmod_event_node = NodePath("RevealedEvent")
+godot_player_3d = NodePath("AudioStreamPlayer3D")
 
-[node name="PlayCardEventPlayer" type="FmodEventEmitter3D" parent="Node" unique_id=1732113866]
-event_name = "event:/SFX/Cards/PlayCard"
-event_guid = "{bb6f05c7-a016-4e56-afc0-fbdb4b52110d}"
+[node name="RevealedEvent" type="FmodEventEmitter3D" parent="Emitter3d_Mammon" unique_id=2013362657]
+event_name = "event:/SFX/Cards/ReverseCard"
+event_guid = "{4595e996-8eef-44a1-9af9-141b7a98fb9b}"
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Emitter3d_Mammon" unique_id=982462123]
+stream = SubResource("AudioStreamRandomizer_4o2sk")
+unit_size = 1.0
+max_distance = 10.0
+bus = &"SFX"
+
+[node name="Emitter3d_Player" parent="." unique_id=34616353 node_paths=PackedStringArray("fmod_event_node", "godot_player_3d") instance=ExtResource("8_uvntk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.883, 0)
+fmod_event_node = NodePath("RevealedEvent")
+godot_player_3d = NodePath("AudioStreamPlayer3D")
+
+[node name="RevealedEvent" type="FmodEventEmitter3D" parent="Emitter3d_Player" unique_id=1957293696]
+event_name = "event:/SFX/Cards/ReverseCard"
+event_guid = "{4595e996-8eef-44a1-9af9-141b7a98fb9b}"
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Emitter3d_Player" unique_id=1923567832]
+stream = SubResource("AudioStreamRandomizer_xax1j")
+unit_size = 1.0
+max_distance = 10.0
+bus = &"SFX"
 
 [connection signal="roll_finished" from="Dados/Dice/D4" to="." method="_on_d_4_roll_finished"]
 [connection signal="roll_finished" from="Dados/Dice/D8" to="." method="_on_d_8_roll_finished"]

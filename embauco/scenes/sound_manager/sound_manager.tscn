@@ -3,11 +3,92 @@
 [ext_resource type="Script" uid="uid://c2nkcy8612n33" path="res://scenes/sound_manager/sound_manager.gd" id="1_k0yq5"]
 [ext_resource type="Script" uid="uid://b6atib3wsjagx" path="res://scenes/sound_manager/Backend/fmod_audio_backend.gd" id="2_7nv0a"]
 [ext_resource type="Script" uid="uid://cn407mde52a24" path="res://scenes/sound_manager/Backend/godot_audio_backend.gd" id="3_6g708"]
+[ext_resource type="AudioStream" uid="uid://d1t7o2egeiox6" path="res://assets/audio/Music/CinquilloMamon_v2.wav" id="4_3dcon"]
+[ext_resource type="AudioStream" uid="uid://b7jf0r367f6gb" path="res://assets/audio/UI/Hover/Hover-01.wav" id="5_ow30y"]
+[ext_resource type="AudioStream" uid="uid://cd321dj21eeok" path="res://assets/audio/UI/Hover/Hover-02.wav" id="6_olebw"]
+[ext_resource type="AudioStream" uid="uid://vlkccxv50vc" path="res://assets/audio/UI/Hover/Hover-03.wav" id="7_irhmo"]
+[ext_resource type="AudioStream" uid="uid://b1v335p584lyq" path="res://assets/audio/UI/Hover/Hover-04.wav" id="8_hykr3"]
+[ext_resource type="AudioStream" uid="uid://bgfr50jemm85i" path="res://assets/audio/UI/Press/Press-01.wav" id="9_3byn4"]
+[ext_resource type="AudioStream" uid="uid://c1ij3dr1ckcsk" path="res://assets/audio/UI/Press/Press-02.wav" id="10_gstwx"]
+[ext_resource type="AudioStream" uid="uid://4uc1b8ghyko8" path="res://assets/audio/UI/Press/Press-03.wav" id="11_rbi7e"]
+[ext_resource type="AudioStream" uid="uid://3tl0l5u3klsf" path="res://assets/audio/UI/Press/Press-04.wav" id="12_ro2hq"]
+[ext_resource type="AudioStream" uid="uid://b6b6w8aa5lh74" path="res://assets/audio/UI/Back/Back-01.wav" id="13_1v50w"]
+[ext_resource type="AudioStream" uid="uid://ngw3jp5p6lmd" path="res://assets/audio/UI/Back/Back-02.wav" id="14_yeesb"]
+[ext_resource type="AudioStream" uid="uid://b210p76p45as7" path="res://assets/audio/UI/Back/Back-03.wav" id="15_3jqag"]
+[ext_resource type="AudioStream" uid="uid://bhvcc47vytc8e" path="res://assets/audio/UI/Back/Back-04.wav" id="16_o2bbe"]
+[ext_resource type="AudioStream" uid="uid://c27ba23ir88ev" path="res://assets/audio/Ambient/lluvia/lluvia_00.wav" id="17_ub57n"]
+[ext_resource type="AudioStream" uid="uid://bii0ru5h4lcy2" path="res://assets/audio/Ambient/lluvia/lluvia_01.wav" id="18_y0l1g"]
+[ext_resource type="AudioStream" uid="uid://w5wurabumqe" path="res://assets/audio/Ambient/lluvia/lluvia_02.wav" id="19_kb5ij"]
+[ext_resource type="AudioStream" uid="uid://by5rkde0vc082" path="res://assets/audio/Ambient/lluvia/lluvia_04.wav" id="20_i4n0m"]
+[ext_resource type="AudioStream" uid="uid://dememxy5g871y" path="res://assets/audio/Ambient/Crujidos/Crujidos-01.wav" id="21_ao4qw"]
+[ext_resource type="AudioStream" uid="uid://qi472e7y7gik" path="res://assets/audio/Ambient/Crujidos/Crujidos-02.wav" id="22_epcl7"]
+[ext_resource type="AudioStream" uid="uid://b6gwb8ou4r0wb" path="res://assets/audio/Ambient/Crujidos/Crujidos-03.wav" id="23_3k62k"]
+[ext_resource type="AudioStream" uid="uid://cfo6e1r0ph880" path="res://assets/audio/Ambient/Crujidos/Crujidos-04.wav" id="24_f4vb5"]
+[ext_resource type="AudioStream" uid="uid://bjehtqhgkpwoe" path="res://assets/audio/Ambient/Stinger/StingerMammonAmbiente-01.wav" id="25_26myg"]
+[ext_resource type="AudioStream" uid="uid://cqrxlonrjqbbt" path="res://assets/audio/Ambient/Stinger/StingerMammonAmbiente-02.wav" id="26_78clo"]
+[ext_resource type="AudioStream" uid="uid://u38adayw130g" path="res://assets/audio/Ambient/Stinger/StingerMammonAmbiente-03.wav" id="27_ip43o"]
+[ext_resource type="AudioStream" uid="uid://37oelkxem06t" path="res://assets/audio/Ambient/Stinger/StingerMammonAmbiente-04.wav" id="28_w4y54"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_qgq5b"]
+streams_count = 4
+stream_0/stream = ExtResource("5_ow30y")
+stream_1/stream = ExtResource("6_olebw")
+stream_2/stream = ExtResource("7_irhmo")
+stream_3/stream = ExtResource("8_hykr3")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ow30y"]
+streams_count = 4
+stream_0/stream = ExtResource("9_3byn4")
+stream_1/stream = ExtResource("10_gstwx")
+stream_2/stream = ExtResource("11_rbi7e")
+stream_3/stream = ExtResource("12_ro2hq")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_3byn4"]
+streams_count = 4
+stream_0/stream = ExtResource("13_1v50w")
+stream_1/stream = ExtResource("14_yeesb")
+stream_2/stream = ExtResource("15_3jqag")
+stream_3/stream = ExtResource("16_o2bbe")
+
+[sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_1v50w"]
+clip_count = 4
+clip_0/name = &"Lluvia 00"
+clip_0/stream = ExtResource("17_ub57n")
+clip_0/auto_advance = 0
+clip_1/name = &"Lluvia 01"
+clip_1/stream = ExtResource("18_y0l1g")
+clip_1/auto_advance = 0
+clip_2/name = &"Lluvia 02"
+clip_2/stream = ExtResource("19_kb5ij")
+clip_2/auto_advance = 0
+clip_3/name = &"Lluvia 04"
+clip_3/stream = ExtResource("20_i4n0m")
+clip_3/auto_advance = 0
+initial_clip = 2
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_y0l1g"]
+streams_count = 4
+stream_0/stream = ExtResource("21_ao4qw")
+stream_1/stream = ExtResource("22_epcl7")
+stream_2/stream = ExtResource("23_3k62k")
+stream_3/stream = ExtResource("24_f4vb5")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_kb5ij"]
+streams_count = 4
+stream_0/stream = ExtResource("25_26myg")
+stream_1/stream = ExtResource("26_78clo")
+stream_2/stream = ExtResource("27_ip43o")
+stream_3/stream = ExtResource("28_w4y54")
+
+[sub_resource type="AudioStreamPlaylist" id="AudioStreamPlaylist_ub57n"]
+stream_count = 2
+stream_0 = SubResource("AudioStreamRandomizer_y0l1g")
+stream_1 = SubResource("AudioStreamRandomizer_kb5ij")
 
 [node name="SoundManager" type="Node" unique_id=1285068633]
 process_mode = 3
 script = ExtResource("1_k0yq5")
-backend_mode = 1
+backend_mode = 2
 fmod_backend_path = NodePath("FMOD_Audio_Backend")
 godot_backend_path = NodePath("Godot_Audio_Backend")
 
@@ -67,5 +148,29 @@ event_guid = "{2411c408-9d44-4f05-adec-8c7cdc1e14b8}"
 event_name = "snapshot:/PauseDialogue"
 event_guid = "{3c82811d-8b51-4f67-8216-097ce53ddfb1}"
 
-[node name="Godot_Audio_Backend" type="Node" parent="." unique_id=709821632]
+[node name="Godot_Audio_Backend" type="Node" parent="." unique_id=709821632 node_paths=PackedStringArray("music_menu_player", "hover_player", "accept_player", "back_player", "ambiente_lluvia_player", "ambiente_interior_player")]
 script = ExtResource("3_6g708")
+music_menu_player = NodePath("MusicMenu")
+hover_player = NodePath("Hover")
+accept_player = NodePath("Press")
+back_player = NodePath("Back")
+ambiente_lluvia_player = NodePath("AmbienteLluvia")
+ambiente_interior_player = NodePath("AmbienteInterior")
+
+[node name="MusicMenu" type="AudioStreamPlayer" parent="Godot_Audio_Backend" unique_id=1619301259]
+stream = ExtResource("4_3dcon")
+
+[node name="Hover" type="AudioStreamPlayer" parent="Godot_Audio_Backend" unique_id=202252770]
+stream = SubResource("AudioStreamRandomizer_qgq5b")
+
+[node name="Press" type="AudioStreamPlayer" parent="Godot_Audio_Backend" unique_id=29132250]
+stream = SubResource("AudioStreamRandomizer_ow30y")
+
+[node name="Back" type="AudioStreamPlayer" parent="Godot_Audio_Backend" unique_id=1023450430]
+stream = SubResource("AudioStreamRandomizer_3byn4")
+
+[node name="AmbienteLluvia" type="AudioStreamPlayer" parent="Godot_Audio_Backend" unique_id=1851063933]
+stream = SubResource("AudioStreamInteractive_1v50w")
+
+[node name="AmbienteInterior" type="AudioStreamPlayer" parent="Godot_Audio_Backend" unique_id=1219068675]
+stream = SubResource("AudioStreamPlaylist_ub57n")

@@ -3,6 +3,11 @@
 [ext_resource type="Script" uid="uid://busqpmuhmultw" path="res://scenes/dice/die.gd" id="1_oqqct"]
 [ext_resource type="PackedScene" uid="uid://c51ww337vccl7" path="res://assets/models/dice/D8/D8_Mammon.glb" id="2_42lvb"]
 [ext_resource type="PackedScene" uid="uid://bhcoavjcdfpra" path="res://scenes/dice/die_raycast.tscn" id="3_42lvb"]
+[ext_resource type="PackedScene" uid="uid://oelbq2owrwjj" path="res://scenes/sound_manager/Emitters/Emitter3D.tscn" id="4_b58aw"]
+[ext_resource type="AudioStream" uid="uid://dj1wcdmuxsm7o" path="res://assets/audio/SFX/Dice/Roll/Roll-01.wav" id="5_4o2sk"]
+[ext_resource type="AudioStream" uid="uid://b8eynsrn3dru8" path="res://assets/audio/SFX/Dice/Roll/Roll-02.wav" id="6_xax1j"]
+[ext_resource type="AudioStream" uid="uid://bmifkt0bi205j" path="res://assets/audio/SFX/Dice/Roll/Roll-03.wav" id="7_63lp8"]
+[ext_resource type="AudioStream" uid="uid://ddi3gi4vvupd7" path="res://assets/audio/SFX/Dice/Roll/Roll-04.wav" id="8_f1osy"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_g2rjw"]
 friction = 0.55
@@ -11,7 +16,14 @@ bounce = 0.17
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ydnqi"]
 points = PackedVector3Array(0, -1.31, 0, 0.926, 0, 0.926, -0.926, 0, -0.926, -0.926, 0, 0.926, 0.926, 0, -0.926, 0, 1.31, 0)
 
-[node name="D8" type="RigidBody3D" unique_id=301408323 node_paths=PackedStringArray("raycasts_parent")]
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_gul5g"]
+streams_count = 4
+stream_0/stream = ExtResource("5_4o2sk")
+stream_1/stream = ExtResource("6_xax1j")
+stream_2/stream = ExtResource("7_63lp8")
+stream_3/stream = ExtResource("8_f1osy")
+
+[node name="D8" type="RigidBody3D" unique_id=301408323 node_paths=PackedStringArray("raycasts_parent", "roll_sound_emitter")]
 collision_layer = 4
 collision_mask = 4
 mass = 2.0
@@ -19,6 +31,7 @@ physics_material_override = SubResource("PhysicsMaterial_g2rjw")
 freeze = true
 script = ExtResource("1_oqqct")
 raycasts_parent = NodePath("RaycastsD8")
+roll_sound_emitter = NodePath("EmitterRollEvent")
 
 [node name="D8_Mammon" parent="." unique_id=514837286 instance=ExtResource("2_42lvb")]
 transform = Transform3D(0.025, 0, 0, 0, 0.025, 0, 0, 0, 0.025, 0, 0, 0)
@@ -60,8 +73,21 @@ transform = Transform3D(-5.3385083e-09, 1.1520231e-07, 0.1, 0.07071069, -0.70710
 transform = Transform3D(0.07071067, 0.7071067, -8.742278e-09, 0.0707107, -0.7071067, 8.290449e-17, 4.3549897e-09, -1.6718437e-07, -0.10000002, -0.005, 0.005, 0)
 target_value = 3
 
-[node name="RollEvent" type="FmodEventEmitter3D" parent="." unique_id=1574412671]
+[node name="EmitterRollEvent" parent="." unique_id=204082 node_paths=PackedStringArray("fmod_event_node", "godot_player_3d") instance=ExtResource("4_b58aw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1003224, 0)
+fmod_event_node = NodePath("RollEvent")
+godot_player_3d = NodePath("AudioStreamPlayer3D")
+
+[node name="RollEvent" type="FmodEventEmitter3D" parent="EmitterRollEvent" unique_id=1574412671]
 event_name = "event:/SFX/Dice/Roll"
 event_guid = "{210e7df1-2a78-4cf1-8f96-61a1de76da20}"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1003224, 0)
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="EmitterRollEvent" unique_id=1311165000]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1003224, 0)
+stream = SubResource("AudioStreamRandomizer_gul5g")
+unit_size = 1.0
+max_distance = 10.0
+bus = &"SFX"
 
 [connection signal="sleeping_state_changed" from="." to="." method="_on_sleeping_state_changed"]
