@@ -2,6 +2,10 @@
 
 [ext_resource type="Script" uid="uid://cnt4nhqd4vee4" path="res://scenes/user_interface/settings_menu.gd" id="1_1k1fc"]
 [ext_resource type="Shader" uid="uid://coir4owci5ra5" path="res://assets/shaders/blur.gdshader" id="2_du6ki"]
+[ext_resource type="FontFile" uid="uid://dsl1po38akuxi" path="res://assets/fonts/Kings-Regular.ttf" id="3_du6ki"]
+[ext_resource type="Texture2D" uid="uid://c6k3vb6lmshqi" path="res://assets/sprites/buttons/BotonBasico.png" id="4_abfwg"]
+[ext_resource type="Texture2D" uid="uid://6dbkgyh8j0ct" path="res://assets/sprites/buttons/BotonPresionado.png" id="5_icl4e"]
+[ext_resource type="Texture2D" uid="uid://dlf10tdd11m6j" path="res://assets/sprites/buttons/BotonSeleccionado.png" id="6_4nf6d"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_8tyc6"]
 shader = ExtResource("2_du6ki")
@@ -12,6 +16,21 @@ font_size = 100
 
 [sub_resource type="LabelSettings" id="LabelSettings_8w0r3"]
 font_size = 30
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_abfwg"]
+texture = ExtResource("4_abfwg")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l3rc7"]
+texture = ExtResource("5_icl4e")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_icl4e"]
+texture = ExtResource("6_4nf6d")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4nf6d"]
+texture = ExtResource("4_abfwg")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mbrct"]
+texture = ExtResource("6_4nf6d")
 
 [node name="SettingsMenu" type="Control" unique_id=1937535549 node_paths=PackedStringArray("masterValueLabel", "musicValueLabel", "sfxValueLabel", "masterSlider", "musicSlider", "sfxSlider", "muteCheckBox", "fullScreenCheckBox", "resolutionOption")]
 process_mode = 3
@@ -38,7 +57,7 @@ offset_left = -28.0
 offset_top = -21.0
 offset_right = 1177.0
 offset_bottom = 666.0
-color = Color(0.46501076, 0.120821334, 0.20316762, 0.8156863)
+color = Color(0, 0, 0, 0.8156863)
 
 [node name="Background" type="ColorRect" parent="." unique_id=1322645007]
 material = SubResource("ShaderMaterial_8tyc6")
@@ -54,6 +73,7 @@ offset_left = 370.0
 offset_top = 70.0
 offset_right = 802.0
 offset_bottom = 207.0
+theme_override_fonts/font = ExtResource("3_du6ki")
 text = "Settings"
 label_settings = SubResource("LabelSettings_fkk0x")
 horizontal_alignment = 1
@@ -82,6 +102,7 @@ layout_mode = 2
 
 [node name="Mute" type="Label" parent="VBoxContainer/MuteSettings" unique_id=1858052759]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_du6ki")
 text = "Mute"
 label_settings = SubResource("LabelSettings_8w0r3")
 horizontal_alignment = 1
@@ -120,6 +141,7 @@ offset_right = -289.5
 offset_bottom = 11.880165
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_du6ki")
 text = "Master"
 label_settings = SubResource("LabelSettings_8w0r3")
 horizontal_alignment = 1
@@ -138,6 +160,7 @@ offset_right = 353.5
 offset_bottom = 21.190083
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_du6ki")
 text = "100"
 label_settings = SubResource("LabelSettings_8w0r3")
 horizontal_alignment = 1
@@ -163,6 +186,7 @@ offset_right = -289.5
 offset_bottom = 11.880165
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_du6ki")
 text = "Music"
 label_settings = SubResource("LabelSettings_8w0r3")
 horizontal_alignment = 1
@@ -181,6 +205,7 @@ offset_right = 353.5
 offset_bottom = 21.190083
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_du6ki")
 text = "100"
 label_settings = SubResource("LabelSettings_8w0r3")
 horizontal_alignment = 1
@@ -206,6 +231,7 @@ offset_right = -289.5
 offset_bottom = 11.880165
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_du6ki")
 text = "SFX"
 label_settings = SubResource("LabelSettings_8w0r3")
 horizontal_alignment = 1
@@ -224,6 +250,7 @@ offset_right = 353.5
 offset_bottom = 21.190083
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_du6ki")
 text = "100"
 label_settings = SubResource("LabelSettings_8w0r3")
 horizontal_alignment = 1
@@ -241,6 +268,7 @@ size_flags_horizontal = 4
 
 [node name="FullScreen" type="Label" parent="VBoxContainer/GraficSettings" unique_id=923630776]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_du6ki")
 text = "Fullscreen"
 label_settings = SubResource("LabelSettings_8w0r3")
 horizontal_alignment = 1
@@ -267,6 +295,7 @@ layout_mode = 2
 
 [node name="Resolution" type="Label" parent="VBoxContainer/GraficSettings" unique_id=1862202157]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_du6ki")
 text = "Resolution"
 label_settings = SubResource("LabelSettings_8w0r3")
 horizontal_alignment = 1
@@ -283,6 +312,7 @@ custom_minimum_size = Vector2(160, 30)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("3_du6ki")
 item_count = 3
 popup/item_0/text = "1920x1080"
 popup/item_0/id = 0
@@ -306,7 +336,17 @@ size_flags_vertical = 4
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 6
+theme_override_colors/font_focus_color = Color(1, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(1, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(1, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_du6ki")
 theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxTexture_abfwg")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_l3rc7")
+theme_override_styles/hover = SubResource("StyleBoxTexture_icl4e")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_4nf6d")
+theme_override_styles/focus = SubResource("StyleBoxTexture_mbrct")
 text = "BACK"
 
 [node name="VSeparator" type="VSeparator" parent="VBoxContainer/Buttons" unique_id=414543704]
@@ -320,7 +360,17 @@ custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 4
+theme_override_colors/font_focus_color = Color(1, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(1, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(1, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_du6ki")
 theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxTexture_abfwg")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_l3rc7")
+theme_override_styles/hover = SubResource("StyleBoxTexture_icl4e")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_4nf6d")
+theme_override_styles/focus = SubResource("StyleBoxTexture_mbrct")
 text = "SAVE"
 
 [connection signal="toggled" from="VBoxContainer/MuteSettings/MuteCheckBox" to="." method="_on_mute_check_box_toggled"]

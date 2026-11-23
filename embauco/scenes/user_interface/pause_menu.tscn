@@ -2,7 +2,11 @@
 
 [ext_resource type="Script" uid="uid://crj87k6w5ayij" path="res://scenes/user_interface/pause_menu.gd" id="1_yasr7"]
 [ext_resource type="Shader" uid="uid://coir4owci5ra5" path="res://assets/shaders/blur.gdshader" id="2_n0dx3"]
+[ext_resource type="FontFile" uid="uid://dsl1po38akuxi" path="res://assets/fonts/Kings-Regular.ttf" id="3_byjwm"]
 [ext_resource type="PackedScene" uid="uid://d3xvuuust0a5r" path="res://scenes/user_interface/settings_menu.tscn" id="3_jd7q4"]
+[ext_resource type="Texture2D" uid="uid://c6k3vb6lmshqi" path="res://assets/sprites/buttons/BotonBasico.png" id="4_irus0"]
+[ext_resource type="Texture2D" uid="uid://6dbkgyh8j0ct" path="res://assets/sprites/buttons/BotonPresionado.png" id="5_w0kvp"]
+[ext_resource type="Texture2D" uid="uid://dlf10tdd11m6j" path="res://assets/sprites/buttons/BotonSeleccionado.png" id="6_bcmvr"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_8tyc6"]
 shader = ExtResource("2_n0dx3")
@@ -10,6 +14,21 @@ shader_parameter/lod = 1.50000007125
 
 [sub_resource type="LabelSettings" id="LabelSettings_fkk0x"]
 font_size = 100
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_byjwm"]
+texture = ExtResource("4_irus0")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4okxu"]
+texture = ExtResource("5_w0kvp")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_irus0"]
+texture = ExtResource("6_bcmvr")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_w0kvp"]
+texture = ExtResource("4_irus0")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bcmvr"]
+texture = ExtResource("6_bcmvr")
 
 [node name="PauseMenu" type="Control" unique_id=1937535549 node_paths=PackedStringArray("settings_menu")]
 process_mode = 3
@@ -36,35 +55,72 @@ offset_left = 370.0
 offset_top = 70.0
 offset_right = 802.0
 offset_bottom = 207.0
+theme_override_fonts/font = ExtResource("3_byjwm")
 text = "PAUSE"
 label_settings = SubResource("LabelSettings_fkk0x")
 horizontal_alignment = 1
 uppercase = true
 
-[node name="Buttons" type="Node2D" parent="." unique_id=1290456299]
+[node name="Buttons" type="Control" parent="." unique_id=165681224]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
 [node name="ResumeButton" type="Button" parent="Buttons" unique_id=1948754801]
+layout_mode = 0
 offset_left = 459.0
 offset_top = 271.0
 offset_right = 706.0
 offset_bottom = 334.0
+theme_override_colors/font_focus_color = Color(1, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(1, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(1, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_byjwm")
 theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxTexture_byjwm")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_4okxu")
+theme_override_styles/hover = SubResource("StyleBoxTexture_irus0")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_w0kvp")
+theme_override_styles/focus = SubResource("StyleBoxTexture_bcmvr")
 text = "RESUME"
 
 [node name="SettingsButton" type="Button" parent="Buttons" unique_id=1893171361]
+layout_mode = 0
 offset_left = 459.0
 offset_top = 344.0
 offset_right = 707.0
 offset_bottom = 407.0
+theme_override_colors/font_focus_color = Color(1, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(1, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(1, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_byjwm")
 theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxTexture_byjwm")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_4okxu")
+theme_override_styles/hover = SubResource("StyleBoxTexture_irus0")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_w0kvp")
+theme_override_styles/focus = SubResource("StyleBoxTexture_bcmvr")
 text = "SETTINGS"
 
 [node name="ExitButton" type="Button" parent="Buttons" unique_id=174650268]
+layout_mode = 0
 offset_left = 456.0
 offset_top = 414.0
 offset_right = 707.0
 offset_bottom = 477.0
+theme_override_colors/font_focus_color = Color(1, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(1, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(1, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_byjwm")
 theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxTexture_byjwm")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_4okxu")
+theme_override_styles/hover = SubResource("StyleBoxTexture_irus0")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_w0kvp")
+theme_override_styles/focus = SubResource("StyleBoxTexture_bcmvr")
 text = "EXIT"
 
 [node name="SettingsMenu" parent="." unique_id=1192057894 instance=ExtResource("3_jd7q4")]
