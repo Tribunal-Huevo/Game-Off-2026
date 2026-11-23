@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bimrkwqqh5xev"]
+
+[ext_resource type="Script" uid="uid://c1movbbco5wha" path="res://scenes/sound_manager/Emitters/sound_emitter.gd" id="1_jww61"]
+
+[node name="Emitter2d" type="Node2D" unique_id=480644613]
+script = ExtResource("1_jww61")

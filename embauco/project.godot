@@ -19,6 +19,10 @@ run/main_scene="uid://lblen380snyu"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[audio]
+
+buses/default_bus_layout="uid://bnxodfh0ivbrl"
+
 [autoload]
 
 FmodManager="*uid://cds10pm7hwn3p"

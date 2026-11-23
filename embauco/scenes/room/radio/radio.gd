@@ -1,39 +1,56 @@
 extends Node3D
 
-@export var radio_event: Node 
-@export var radio_loop_event: Node 
-@export var radio_off_event: Node 
+@export var radio_loop_emitter: SoundEmitter
+@export var radio_off_emitter: SoundEmitter
+#@export var radio_event: Node 
+#@export var radio_loop_event: Node 
+#@export var radio_off_event: Node 
 
-@export var _is_radio_active: bool = false 
+@export var radio_loop_duration: float = 5.0
+var _radio_timer: Timer
+
 # Provisional: borrar después
 @export_range(5.0, 60.0) var min_wait_seconds: float 
 @export_range(5.0, 120.0) var max_wait_seconds: float 
-var random_wait : float
+var _random_wait : float
+
+var _is_radio_active: bool = false 
 
 # Provisional: la idea es que sea una IA de eventos lo que haga ue se dispare la radio y luego mammon la apague
 # play_radio_loop() y stop_radio_loop()
 func _ready() -> void:
-	random_wait = randf_range(min_wait_seconds, max_wait_seconds)
+	_random_wait = randf_range(min_wait_seconds, max_wait_seconds)
+	_radio_timer = Timer.new()
+	_radio_timer.one_shot = true
+	_radio_timer.wait_time = radio_loop_duration
+	_radio_timer.timeout.connect(_on_radio_timer_timeout)
+	add_child(_radio_timer)
 
 func _process(delta: float) -> void:
-	random_wait -= delta
-	if (random_wait <= 0) :
-		play_radio()
-		random_wait = randf_range(min_wait_seconds, max_wait_seconds)
+	_random_wait -= delta
+	if (_random_wait <= 0) :
+		play_radio_default()
+		_random_wait = randf_range(min_wait_seconds, max_wait_seconds)
 
 # Eventos 3D
-func play_radio() -> void:
-	if radio_event and radio_event.has_method("play"):
-		radio_event.play()
+func play_radio_default() -> void:
+	# Este evento en FMOD durante 5 segundos y luego se para simulando el loop y el off
+	encender_radio(5.0)
 
-func play_radio_loop() -> void:
-	if radio_loop_event and radio_loop_event.has_method("play"):
-		radio_loop_event.play()
-		_is_radio_active = true
-		
-func stop_radio_loop() -> void:
-	if radio_off_event and radio_off_event.has_method("play"):
-		radio_off_event.play()
-	if radio_loop_event and radio_loop_event.has_method("stop"):
-		radio_loop_event.stop()
+func encender_radio(duracion : float = radio_loop_duration) -> void:
+	SoundManager.play_emitter3D(radio_loop_emitter)
+	_is_radio_active = true
+	_radio_timer.start(duracion)
+
+
+func apagar_radio() -> void:
+	SoundManager.play_emitter3D(radio_off_emitter)
+	SoundManager.stop_emitter3D(radio_loop_emitter)
 	_is_radio_active = false
+
+func _on_radio_timer_timeout() -> void:
+	_is_radio_active = false
+	apagar_radio()
+
+func get_is_radio_active() -> bool:
+	return _is_radio_active

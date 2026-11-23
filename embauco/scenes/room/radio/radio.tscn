@@ -2,26 +2,35 @@
 
 [ext_resource type="Script" uid="uid://bmteugat5sols" path="res://scenes/room/radio/radio.gd" id="1_mhonf"]
 [ext_resource type="PackedScene" uid="uid://b62oq3lynuos7" path="res://assets/models/radio/vintage_retro_radio.glb" id="2_nicrr"]
+[ext_resource type="PackedScene" uid="uid://oelbq2owrwjj" path="res://scenes/sound_manager/Emitters/Emitter3D.tscn" id="3_nicrr"]
 
-[node name="Radio" type="Node3D" unique_id=2012020491 node_paths=PackedStringArray("radio_event", "radio_loop_event", "radio_off_event")]
+[node name="Radio" type="Node3D" unique_id=2012020491 node_paths=PackedStringArray("radio_loop_emitter", "radio_off_emitter")]
 script = ExtResource("1_mhonf")
-radio_event = NodePath("RadioEvent")
-radio_loop_event = NodePath("RadioLoopEvent")
-radio_off_event = NodePath("RadioOffEvent")
+radio_loop_emitter = NodePath("EmitterRadioLoop")
+radio_off_emitter = NodePath("EmitterRadioOff")
 min_wait_seconds = 10.0
 max_wait_seconds = 30.0
 
 [node name="Sketchfab_Scene2" parent="." unique_id=457864863 instance=ExtResource("2_nicrr")]
 transform = Transform3D(-5.4639235e-09, 0, -0.125, 0, 0.125, 0, 0.125, 0, -5.4639235e-09, 0, 0, 0)
 
-[node name="RadioEvent" type="FmodEventEmitter3D" parent="." unique_id=1568690946]
-event_name = "event:/SFX/Radio/Radio"
-event_guid = "{ffeccaac-788f-455c-854a-c804ab62b554}"
+[node name="EmitterRadioLoop" parent="." unique_id=204082 node_paths=PackedStringArray("fmod_event_node", "godot_player_3d") instance=ExtResource("3_nicrr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1003224, 0)
+fmod_event_node = NodePath("FmodEventEmitter3D")
+godot_player_3d = NodePath("AudioStreamPlayer3D")
 
-[node name="RadioLoopEvent" type="FmodEventEmitter3D" parent="." unique_id=1871390519]
+[node name="FmodEventEmitter3D" type="FmodEventEmitter3D" parent="EmitterRadioLoop" unique_id=1035987123]
 event_name = "event:/SFX/Radio/RadioOnLoop"
 event_guid = "{c5b2253f-d19d-44d4-8772-b982d96088b0}"
 
-[node name="RadioOffEvent" type="FmodEventEmitter3D" parent="." unique_id=182890004]
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="EmitterRadioLoop" unique_id=460817992]
+
+[node name="EmitterRadioOff" parent="." unique_id=2074915147 node_paths=PackedStringArray("fmod_event_node") instance=ExtResource("3_nicrr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1003224, 0)
+fmod_event_node = NodePath("FmodEventEmitter3D")
+
+[node name="FmodEventEmitter3D" type="FmodEventEmitter3D" parent="EmitterRadioOff" unique_id=1509840224]
 event_name = "event:/SFX/Radio/RadioOff"
 event_guid = "{39ae1c45-a638-4acd-989d-629e7fd6d9fa}"
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="EmitterRadioOff" unique_id=1396596162]

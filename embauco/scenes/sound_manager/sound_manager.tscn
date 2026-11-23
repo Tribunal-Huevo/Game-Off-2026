@@ -1,61 +1,71 @@
 [gd_scene format=3 uid="uid://bkjnk3w0x30xf"]
 
 [ext_resource type="Script" uid="uid://c2nkcy8612n33" path="res://scenes/sound_manager/sound_manager.gd" id="1_k0yq5"]
+[ext_resource type="Script" uid="uid://b6atib3wsjagx" path="res://scenes/sound_manager/Backend/fmod_audio_backend.gd" id="2_7nv0a"]
+[ext_resource type="Script" uid="uid://cn407mde52a24" path="res://scenes/sound_manager/Backend/godot_audio_backend.gd" id="3_6g708"]
 
-[node name="SoundManager" type="Node" unique_id=1285068633 node_paths=PackedStringArray("music_menu_event", "hover_event", "accept_event", "back_event", "ambienteLluvia_event", "ambienteInterior_event", "pasuse_snapshot")]
+[node name="SoundManager" type="Node" unique_id=1285068633]
 process_mode = 3
 script = ExtResource("1_k0yq5")
+backend_mode = 1
+fmod_backend_path = NodePath("FMOD_Audio_Backend")
+godot_backend_path = NodePath("Godot_Audio_Backend")
+
+[node name="FMOD_Audio_Backend" type="Node" parent="." unique_id=1952189636 node_paths=PackedStringArray("music_menu_event", "hover_event", "accept_event", "back_event", "ambienteLluvia_event", "ambienteInterior_event", "pasuse_snapshot")]
+script = ExtResource("2_7nv0a")
 music_menu_event = NodePath("EventosGenerales/2D/MainMenuEvent")
 hover_event = NodePath("EventosGenerales/2D/HoverEvent")
 accept_event = NodePath("EventosGenerales/2D/AcceptEvent")
 back_event = NodePath("EventosGenerales/2D/BackEvent")
 ambienteLluvia_event = NodePath("EventosGenerales/3D (MusicaAmbientes)/AmbienteLluviaEvent")
 ambienteInterior_event = NodePath("EventosGenerales/3D (MusicaAmbientes)/AmbienteInterior")
-tormenta = 3.0
-cobertura = 1.0
+tormenta = 2.0
 pasuse_snapshot = NodePath("Snapshots/PauseSnapshot")
 
-[node name="FmodBankLoader" type="FmodBankLoader" parent="." unique_id=1673173762]
+[node name="FmodBankLoader" type="FmodBankLoader" parent="FMOD_Audio_Backend" unique_id=1673173762]
 bank_paths = ["res://assets/FMOD_Banks/Desktop/Master.strings.bank", "res://assets/FMOD_Banks/Desktop/Master.bank", "res://assets/FMOD_Banks/Desktop/Menus.bank", "res://assets/FMOD_Banks/Desktop/Gameplay.bank"]
 
-[node name="EventosGenerales" type="Node" parent="." unique_id=312438786]
+[node name="EventosGenerales" type="Node" parent="FMOD_Audio_Backend" unique_id=312438786]
 
-[node name="2D" type="Node" parent="EventosGenerales" unique_id=191395275]
+[node name="2D" type="Node" parent="FMOD_Audio_Backend/EventosGenerales" unique_id=191395275]
 
-[node name="MainMenuEvent" type="FmodEventEmitter2D" parent="EventosGenerales/2D" unique_id=2020855492]
+[node name="MainMenuEvent" type="FmodEventEmitter2D" parent="FMOD_Audio_Backend/EventosGenerales/2D" unique_id=2020855492]
 event_name = "event:/Music/Background/MainMenu"
 event_guid = "{1cc95194-b758-4f76-aa97-0fc6c70345fc}"
 
-[node name="AcceptEvent" type="FmodEventEmitter2D" parent="EventosGenerales/2D" unique_id=750842231]
+[node name="AcceptEvent" type="FmodEventEmitter2D" parent="FMOD_Audio_Backend/EventosGenerales/2D" unique_id=750842231]
 event_name = "event:/UI/Accept_In"
 event_guid = "{41e0ed41-c203-4b8e-97aa-4258a8266d63}"
 allow_fadeout = false
 preload_event = false
 
-[node name="HoverEvent" type="FmodEventEmitter2D" parent="EventosGenerales/2D" unique_id=1561510000]
+[node name="HoverEvent" type="FmodEventEmitter2D" parent="FMOD_Audio_Backend/EventosGenerales/2D" unique_id=1561510000]
 event_name = "event:/UI/Hover_Move"
 event_guid = "{b4400f73-9812-4841-bd2e-50886f66a85a}"
 allow_fadeout = false
 preload_event = false
 
-[node name="BackEvent" type="FmodEventEmitter2D" parent="EventosGenerales/2D" unique_id=608315862]
+[node name="BackEvent" type="FmodEventEmitter2D" parent="FMOD_Audio_Backend/EventosGenerales/2D" unique_id=608315862]
 event_name = "event:/UI/Decline_Back"
 event_guid = "{a1028beb-a3f8-48eb-bcba-5c48d55263be}"
 allow_fadeout = false
 preload_event = false
 
-[node name="3D (MusicaAmbientes)" type="Node" parent="EventosGenerales" unique_id=140279174]
+[node name="3D (MusicaAmbientes)" type="Node" parent="FMOD_Audio_Backend/EventosGenerales" unique_id=140279174]
 
-[node name="AmbienteLluviaEvent" type="FmodEventEmitter3D" parent="EventosGenerales/3D (MusicaAmbientes)" unique_id=1725615276]
+[node name="AmbienteLluviaEvent" type="FmodEventEmitter3D" parent="FMOD_Audio_Backend/EventosGenerales/3D (MusicaAmbientes)" unique_id=1725615276]
 event_name = "event:/Ambient/Lluvia"
 event_guid = "{820c024d-d367-4fc1-bbfc-64eaf59e118f}"
 
-[node name="AmbienteInterior" type="FmodEventEmitter3D" parent="EventosGenerales/3D (MusicaAmbientes)" unique_id=928634812]
+[node name="AmbienteInterior" type="FmodEventEmitter3D" parent="FMOD_Audio_Backend/EventosGenerales/3D (MusicaAmbientes)" unique_id=928634812]
 event_name = "event:/Ambient/Interior"
 event_guid = "{2411c408-9d44-4f05-adec-8c7cdc1e14b8}"
 
-[node name="Snapshots" type="Node" parent="." unique_id=1518634316]
+[node name="Snapshots" type="Node" parent="FMOD_Audio_Backend" unique_id=1518634316]
 
-[node name="PauseSnapshot" type="FmodEventEmitter2D" parent="Snapshots" unique_id=1811923486]
+[node name="PauseSnapshot" type="FmodEventEmitter2D" parent="FMOD_Audio_Backend/Snapshots" unique_id=1811923486]
 event_name = "snapshot:/PauseDialogue"
 event_guid = "{3c82811d-8b51-4f67-8216-097ce53ddfb1}"
+
+[node name="Godot_Audio_Backend" type="Node" parent="." unique_id=709821632]
+script = ExtResource("3_6g708")
