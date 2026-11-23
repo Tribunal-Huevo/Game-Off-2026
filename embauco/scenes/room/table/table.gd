@@ -39,6 +39,7 @@ func _place_card(card: Card, row: Marker3D, card_state: Card.States) -> bool:
 
 	card.state = card_state
 	card.scale = Vector3.ONE * 2.0
+	# Recentramos la fila cada vez que entra una carta.
 	var center := (row.get_child_count() - 1) / 2.0
 	for index in row.get_child_count():
 		var placed_card := row.get_child(index) as Card
@@ -74,6 +75,7 @@ func _on_game_manager_die_step() -> void:
 func _on_game_manager_table_step(_die_result: Card.Palos, _mammon_revealed_palo: Card.Palos) -> void:
 	if _state != State.PLAYING or fila_jugador.get_child_count() == 0 or fila_mammon.get_child_count() == 0:
 		return
+	# Cerramos la jugada mientras giran las cartas.
 	_state = State.REVEALING
 
 	var reveals: Array[AnimationPlayer] = []
@@ -82,6 +84,7 @@ func _on_game_manager_table_step(_die_result: Card.Palos, _mammon_revealed_palo:
 			card.flip_card()
 			reveals.append(card.animation_player)
 
+	# Giran a la vez. Esperamos a las que sigan animándose.
 	for reveal in reveals:
 		if reveal.is_playing():
 			await reveal.animation_finished
@@ -92,6 +95,7 @@ func _on_game_manager_table_step(_die_result: Card.Palos, _mammon_revealed_palo:
 func _resolve_turn() -> void:
 	var player_score := _sum_row(fila_jugador)
 	var mammon_score := _sum_row(fila_mammon)
+	# Si hay empate, Mammon se lleva el turno.
 	var player_won := player_score > mammon_score
 	if player_won:
 		mammon_lives -= 1
@@ -112,17 +116,21 @@ func _resolve_turn() -> void:
 		round_finished.emit(player_won)
 	if match_ended:
 		match_finished.emit(player_won)
+	else:
+		next_turn()
 
 
 func next_turn() -> void:
 	if _state != State.TURN_FINISHED:
 		return
 
+	# Limpiamos las filas antes de que el gestor empiece el siguiente robo.
 	for row in [fila_mammon, fila_jugador]:
 		for card in row.get_children():
 			row.remove_child(card)
 			card.queue_free()
 
+	# Solo recuperamos las vidas cuando empieza otra ronda.
 	if player_lives == 0 or mammon_lives == 0:
 		player_lives = VIDAS_INICIALES
 		mammon_lives = VIDAS_INICIALES
