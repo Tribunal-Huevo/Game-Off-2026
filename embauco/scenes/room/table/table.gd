@@ -1,6 +1,6 @@
 extends Node3D
 
-const SEPARACION_CARTAS := 0.14
+const SEPARACION_CARTAS := 0.14 #0.14
 const MAX_CARTAS_POR_JUGADA := 4
 const VIDAS_INICIALES := 3
 const RONDAS_PARA_GANAR := 2
@@ -13,7 +13,7 @@ enum State { PLAYING, REVEALING, TURN_FINISHED, MATCH_FINISHED }
 @export var play_card_mammon_sound_event: Node3D
 @export  var play_card_player_sound_event: Node3D
 
-const SEPARACION_CARTAS: float = 0.08
+#const SEPARACION_CARTAS: float = 0.08
 
 signal die_step_ended(die_result: Card.Palos)
 signal table_step_ended
