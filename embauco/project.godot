@@ -26,6 +26,8 @@ buses/default_bus_layout="uid://bnxodfh0ivbrl"
 [autoload]
 
 SoundManager="*uid://bkjnk3w0x30xf"
+BeehaveGlobalMetrics="*uid://c3ktl6ontsdt7"
+BeehaveGlobalDebugger="*uid://bl3ma400hpvsh"
 
 [display]
 
@@ -39,7 +41,7 @@ project/assembly_name="Embauco"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/Todo_Manager/plugin.cfg")
+enabled=PackedStringArray("res://addons/Todo_Manager/plugin.cfg", "res://addons/beehave/plugin.cfg", "res://addons/fmod/plugin.cfg")
 
 [input]
 

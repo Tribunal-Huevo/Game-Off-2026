@@ -148,4 +148,3 @@ bus = &"SFX_Gameplay"
 
 [connection signal="radio_start" from="Radio" to="." method="_on_radio_radio_start"]
 [connection signal="roll_finished" from="Dados/Dice/D8" to="." method="_on_d_8_roll_finished"]
-[connection signal="timeout" from="TimerDEPRUEBAS" to="." method="_on_timer_depruebas_timeout"]

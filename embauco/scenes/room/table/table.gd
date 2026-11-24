@@ -1,7 +1,13 @@
 extends Node3D
 
+const SEPARACION_CARTAS := 0.14
+const MAX_CARTAS_POR_JUGADA := 4
+const VIDAS_INICIALES := 3
+const RONDAS_PARA_GANAR := 2
+
+enum State { PLAYING, REVEALING, TURN_FINISHED, MATCH_FINISHED }
+
 @onready var d_8: RigidBody3D = $Dados/Dice/D8
-@onready var timer_depruebas: Timer = $TimerDEPRUEBAS # HACK SOLO PARA PROBAR
 @onready var fila_mammon: Marker3D = $FilaMammon
 @onready var fila_jugador: Marker3D = $FilaJugador
 @export var play_card_mammon_sound_event: Node3D
@@ -12,44 +18,56 @@ const SEPARACION_CARTAS: float = 0.08
 signal die_step_ended(die_result: Card.Palos)
 signal table_step_ended
 signal radio_start
+signal turn_resolved(player_score: int, mammon_score: int, player_won: bool)
+signal round_finished(player_won: bool)
+signal match_finished(player_won: bool)
 
-# HACK SOLO PARA PROBAR
-func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("test_card_rotation"):
-		for card: Card in fila_mammon.get_children():
-			card.flip_card()
+var player_lives := VIDAS_INICIALES
+var mammon_lives := VIDAS_INICIALES
+var player_rounds := 0
+var mammon_rounds := 0
+var _state := State.PLAYING
 
 
-func _place_card(carta: Card, is_player: bool) -> void:
-	# Por tema de debugging esto se mantiene comentado ESTO SE TIENE QUE IR FUERA DE AQUI NO TIENE SENTIDO SI EL MALO O EL PLAYER COMPRUEBAN ANTES DE LANZAR
-	# HABLAR A NONI POR SI NO LO HAS ENTENDIDO
-	#if(!_rules_check(carta)): 
-	#	return
-	
-	var marcador: Marker3D = fila_jugador if is_player else fila_mammon
-	
-	# La carta pasa a ser hija de la mesa.
-	if carta.get_parent() != null:
-		carta.reparent(marcador)
-	else: # Si una carta no viene de una mano (si más adelante se nos ocurre alguna trampa o algo por parte del demonio pues eso)
-		marcador.add_child(carta)
-	
-	carta.position = Vector3(0, 0, 0)
-	# Dejamos la carta tumbada sobre la mesa, con el anverso hacia arriba.
-	#carta.rotation_degrees = Vector3(-90, 90, 0)
-	carta.scale = Vector3.ONE * 2.0
+func _place_card(card: Card, row: Marker3D, card_state: Card.States) -> bool:
+	if _state != State.PLAYING or row.get_child_count() >= MAX_CARTAS_POR_JUGADA:
+		return false
+	if card.get_parent() == fila_jugador or card.get_parent() == fila_mammon:
+		return false
+
+	if card.get_parent() != null:
+		card.reparent(row)
+	else:
+		row.add_child(card)
+
+	card.state = card_state
+	card.scale = Vector3.ONE * 2.0
+	# Recentramos la fila cada vez que entra una carta.
+	var center := (row.get_child_count() - 1) / 2.0
+	for index in row.get_child_count():
+		var placed_card := row.get_child(index) as Card
+		placed_card.position = Vector3(0, 0, (index - center) * SEPARACION_CARTAS)
+	return true
 
 
 func _on_player_hand_play_card(card: Card) -> void:
-	card.state = Card.States.REVEALED
-	_place_card(card, true)
-	play_card_player_sound_event.play()
+	if _place_card(card, fila_jugador, Card.States.REVEALED):
+			play_card_player_sound_event.play()
 
 
-func _on_mammon_hand_play_card(card: Card) -> void:
-	card.state = Card.States.UNREVEALED
-	_place_card(card, false)
-	play_card_mammon_sound_event.play()
+func _on_mammon_hand_play_card(card: Card, rev: bool = true) -> void:
+	if rev:
+		if _place_card(card, fila_mammon, Card.States.REVEALED):
+			if play_card_mammon_sound_event and play_card_mammon_sound_event.has_method("play"):
+				play_card_mammon_sound_event.play()
+	else:
+		if _place_card(card, fila_mammon, Card.States.UNREVEALED):
+					play_card_mammon_sound_event.play()
+
+
+func _on_d_4_roll_finished(value: Card.Palos) -> void:
+	print("Cara D4: ", str(value))
+
 
 func _on_d_8_roll_finished(value: Card.Palos) -> void:
 	var nombre_palo: Variant = Card.Palos.find_key(value)
@@ -61,16 +79,79 @@ func _on_game_manager_die_step() -> void:
 	d_8.roll()
 
 
-func _on_game_manager_table_step(die_result: Card.Palos, mammon_revealed_palo: Card.Palos) -> void:
-	timer_depruebas.start()
+func _on_game_manager_table_step(_die_result: Card.Palos, _mammon_revealed_palo: Card.Palos) -> void:
+	if _state != State.PLAYING or fila_jugador.get_child_count() == 0 or fila_mammon.get_child_count() == 0:
+		return
+	# Cerramos la jugada mientras giran las cartas.
+	_state = State.REVEALING
+
+	var reveals: Array[AnimationPlayer] = []
+	for card: Card in fila_mammon.get_children():
+		if card.state == Card.States.UNREVEALED:
+			card.flip_card()
+			reveals.append(card.animation_player)
+
+	# Giran a la vez. Esperamos a las que sigan animándose.
+	for reveal in reveals:
+		if reveal.is_playing():
+			await reveal.animation_finished
+
+	_resolve_turn()
 
 
-func _on_timer_depruebas_timeout() -> void:
-	fila_mammon.get_child(0).queue_free()
-	fila_jugador.get_child(0).queue_free()
-	print("LOOPEAR")
+func _resolve_turn() -> void:
+	var player_score := _sum_row(fila_jugador)
+	var mammon_score := _sum_row(fila_mammon)
+	# Si hay empate, Mammon se lleva el turno.
+	var player_won := player_score > mammon_score
+	if player_won:
+		mammon_lives -= 1
+	else:
+		player_lives -= 1
+
+	var round_ended := player_lives == 0 or mammon_lives == 0
+	if round_ended:
+		if player_won:
+			player_rounds += 1
+		else:
+			mammon_rounds += 1
+
+	var match_ended := player_rounds == RONDAS_PARA_GANAR or mammon_rounds == RONDAS_PARA_GANAR
+	_state = State.MATCH_FINISHED if match_ended else State.TURN_FINISHED
+	turn_resolved.emit(player_score, mammon_score, player_won)
+	if round_ended:
+		round_finished.emit(player_won)
+	if match_ended:
+		match_finished.emit(player_won)
+	else:
+		next_turn()
+
+
+func next_turn() -> void:
+	if _state != State.TURN_FINISHED:
+		return
+
+	# Limpiamos las filas antes de que el gestor empiece el siguiente robo.
+	for row in [fila_mammon, fila_jugador]:
+		for card in row.get_children():
+			row.remove_child(card)
+			card.queue_free()
+
+	# Solo recuperamos las vidas cuando empieza otra ronda.
+	if player_lives == 0 or mammon_lives == 0:
+		player_lives = VIDAS_INICIALES
+		mammon_lives = VIDAS_INICIALES
+
+	_state = State.PLAYING
 	table_step_ended.emit()
 
 
 func _on_radio_radio_start() -> void:
 	emit_signal("radio_start")
+
+
+func _sum_row(row: Marker3D) -> int:
+	var score := 0
+	for card: Card in row.get_children():
+		score += card.value
+	return score
