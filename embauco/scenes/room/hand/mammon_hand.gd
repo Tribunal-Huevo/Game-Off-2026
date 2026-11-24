@@ -6,11 +6,9 @@ extends Hand
 signal play_card(card: Card, rev: bool)
 
 
-func play_card_mammon(card: Card) -> void:
-	play_card.emit(card,true)
+func play_card_mammon(card: Card, rev:bool) -> void:
+	play_card.emit(card,rev)
 	
-func play_card_mammon_rev(card: Card) -> void:
-	play_card.emit(card,false)
 
 func _on_deck_card_drawn(card: Card, requester: Node) -> void:
 	if requester == self and card != null:

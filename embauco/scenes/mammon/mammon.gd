@@ -70,7 +70,7 @@ func activate_ai() -> void:
 func deactivate_ai() -> void:
 	behaviour_tree.enabled = false
 	
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if acction != Action.waiting || acction != Action.clueless:
 		match acction:
 			Action.Action_bluf_play_bf:
@@ -125,9 +125,10 @@ func play_bluf_reveal() -> void:
 		if count[i] > maxCount:
 			maxCount = count[i]
 			maxPalo = i
+	#error o todas las cartaas ya son del palo potenciado
 	if maxPalo == _referecePalo || maxPalo == -1:
 		for i in range(index.size()):
-			hand.play_card_mammon(children[index[i]])
+			hand.play_card_mammon(children[index[i]],false)
 	else:
 		var minCard = -1
 		var minCardValue = 100
@@ -137,11 +138,11 @@ func play_bluf_reveal() -> void:
 				minCard = i
 				minCardValue = children[index[i]].value
 		
-		hand.play_card_mammon_rev(children[index[minCard]])
+		hand.play_card_mammon(children[index[minCard]], true)
 		index.remove_at(minCard)
 		
 		for i in range(index.size()):
-			hand.play_card_mammon(children[index[i]])
+			hand.play_card_mammon(children[index[i]],false)
 
 	acction = Action.waiting
 	deactivate_ai()
@@ -162,7 +163,7 @@ func play_bluf_not_reveal() -> void:
 				
 	
 	for i in range(index.size()):
-		hand.play_card_mammon(children[index[i]])
+		hand.play_card_mammon(children[index[i]],false)
 	
 	acction = Action.waiting
 	deactivate_ai()
@@ -202,7 +203,7 @@ func play_reveal_all_in() -> void:
 			maxPalo = i
 	if maxPalo == _referecePalo || maxPalo == -1:
 		for i in range(index.size()):
-			hand.play_card_mammon(children[index[i]])
+			hand.play_card_mammon(children[index[i]],false)
 	else:
 		var minCard = -1
 		var minCardValue = 100
@@ -211,12 +212,12 @@ func play_reveal_all_in() -> void:
 			if children[index[i]].palo == maxPalo && children[index[i]].value < minCardValue:
 				minCard = i
 				minCardValue = children[index[i]].value
-		
-		hand.play_card_mammon_rev(children[index[minCard]])
+		#juega la carta revelada y la quita de la lista de indices a jugar
+		hand.play_card_mammon(children[index[minCard]], true)
 		index.remove_at(minCard)
 		
 		for i in range(index.size()):
-			hand.play_card_mammon(children[index[i]])
+			hand.play_card_mammon(children[index[i]],false)
 	
 	acction = Action.waiting
 	deactivate_ai()
@@ -250,7 +251,7 @@ func play_reveal_conservative() -> void:
 					maxDif = x
 			if difIndex[maxDif] < diference:
 				difIndex[maxDif] = diference
-				index = maxDif
+				index[maxDif] = i
 				
 	var count = [0, 0, 0 ,0]
 	for i in range(index.size()):
@@ -272,7 +273,7 @@ func play_reveal_conservative() -> void:
 			maxPalo = i
 	if maxPalo == _referecePalo || maxPalo == -1:
 		for i in range(index.size()):
-			hand.play_card_mammon(children[index[i]])
+			hand.play_card_mammon(children[index[i]], false)
 	else:
 		var minCard = -1
 		var minCardValue = 100
@@ -281,12 +282,12 @@ func play_reveal_conservative() -> void:
 			if children[index[i]].palo == maxPalo && children[index[i]].value < minCardValue:
 				minCard = i
 				minCardValue = children[index[i]].value
-		
-		hand.play_card_mammon_rev(children[index[minCard]])
+		#juega la carta revelada y la quita de la lista de indices a jugar
+		hand.play_card_mammon(children[index[minCard]], true)
 		index.remove_at(minCard)
 		
 		for i in range(index.size()):
-			hand.play_card_mammon(children[index[i]])
+			hand.play_card_mammon(children[index[i]],false)
 	
 	acction = Action.waiting
 	deactivate_ai()
@@ -307,7 +308,7 @@ func play_not_reveal_all_in() -> void:
 				index[minIndex] = i
 	
 	for i in range(index.size()):
-		hand.play_card_mammon(children[index[i]])
+		hand.play_card_mammon(children[index[i]],false)
 	
 	acction = Action.waiting
 	deactivate_ai()
@@ -341,10 +342,10 @@ func play_not_Reveal_conservative() -> void:
 					maxDif = x
 			if difIndex[maxDif] < diference:
 				difIndex[maxDif] = diference
-				index = maxDif
+				index[maxDif] = i
 				
 	for i in range(index.size()):
-		hand.play_card_mammon(children[index[i]])
+		hand.play_card_mammon(children[index[i]], false)
 		
 	acction = Action.waiting
 	deactivate_ai()

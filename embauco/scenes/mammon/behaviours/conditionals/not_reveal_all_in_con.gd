@@ -1,7 +1,8 @@
+@tool
 extends ConditionLeaf
 
 
-func tick(actor: Node, blackboard: Blackboard) -> int:
+func tick(actor: Node, _blackboard: Blackboard) -> int:
 	#Igual que el bluff pero las con la condición invertyida y las probabilidades ponderadas invertidas
 	if actor.mammon_life <= 1:
 		return SUCCESS

@@ -1,7 +1,8 @@
+@tool
 extends ConditionLeaf
 
 
-func tick(actor: Node, blackboard: Blackboard) -> int:
+func tick(actor: Node, _blackboard: Blackboard) -> int:
 	#Si tiene uno de vida deberia ir con todo
 	if actor.mammon_life <= 1:
 		return FAILURE

@@ -1,6 +1,7 @@
+@tool
 extends ActionLeaf
 
 
-func tick(actor: Node, blackboard: Blackboard) -> int:
+func tick(actor: Node, _blackboard: Blackboard) -> int:
 	actor.acction = actor.Action.Action_Not_Reveal_conservative
 	return SUCCESS
