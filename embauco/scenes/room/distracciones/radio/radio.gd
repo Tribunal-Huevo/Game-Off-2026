@@ -16,6 +16,8 @@ var _random_wait : float
 
 var _is_radio_active: bool = false 
 
+signal radio_start
+
 # Provisional: la idea es que sea una IA de eventos lo que haga ue se dispare la radio y luego mammon la apague
 # play_radio_loop() y stop_radio_loop()
 func _ready() -> void:
@@ -41,6 +43,7 @@ func encender_radio(duracion : float = radio_loop_duration) -> void:
 	SoundManager.play_emitter3D(radio_loop_emitter)
 	_is_radio_active = true
 	_radio_timer.start(duracion)
+	emit_signal("radio_start")
 
 
 func apagar_radio() -> void:

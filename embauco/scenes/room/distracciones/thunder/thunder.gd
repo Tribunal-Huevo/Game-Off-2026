@@ -1,8 +1,13 @@
 extends Node3D
 
 @export var rayo_emitter: Node 
-@export var is_rayo_active: bool = false 
-# Provisional: borrar después
+@export var rayo_animation: AnimationPlayer 
+const THUNDER_ANIMATIONS: Array[StringName] = [
+	&"thunder_animation",
+	&"thunder_animation_2",
+	&"thunder_animation_3",
+]
+
 @export_range(5.0, 60.0) var min_wait_seconds: float 
 @export_range(5.0, 120.0) var max_wait_seconds: float 
 # Distancia mínima absoluta desde 0 (ej. 50 -> excluye entre -50 y 50)
@@ -14,8 +19,8 @@ extends Node3D
 var random_wait: float
 var random_position: Vector3 
 
-# Provisional: la idea es que sea una IA de eventos lo que haga ue se dispare la radio y luego mammon la apague
-# play_radio_loop() y stop_radio_loop()
+signal thunder_start
+
 func _ready() -> void:
 	random_wait = randf_range(min_wait_seconds, max_wait_seconds)
 
@@ -31,7 +36,9 @@ func _process(delta: float) -> void:
 		
 		global_position = random_position
 		play_rayo()
+		play_animation_rayo()
 		random_wait = randf_range(min_wait_seconds, max_wait_seconds)
+		emit_signal("thunder_start")
 
 func _random_signed_range(min_abs: float, max_abs: float) -> float:
 	# Asegura que min_abs no supere a max_abs
@@ -43,4 +50,9 @@ func _random_signed_range(min_abs: float, max_abs: float) -> float:
 # Emitter 3D
 func play_rayo() -> void:
 	SoundManager.play_emitter3D(rayo_emitter)
-	is_rayo_active = true
+
+func play_animation_rayo() -> void:
+	if rayo_animation == null:
+		return
+	var anim_name: StringName = THUNDER_ANIMATIONS.pick_random()
+	rayo_animation.play(anim_name)

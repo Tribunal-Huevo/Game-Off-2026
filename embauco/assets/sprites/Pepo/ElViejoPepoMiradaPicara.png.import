@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ceynls6auyrl8"
-path.s3tc="res://.godot/imported/ElViejoPepo.png-bc7d2aa172ed9943dd739e3ea09472fd.s3tc.ctex"
+uid="uid://hx83b06yqp64"
+path.s3tc="res://.godot/imported/ElViejoPepoMiradaPicara.png-955ded325625f7b7ed6ec38092d8d95e.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/sprites/ElViejoPepo.png"
-dest_files=["res://.godot/imported/ElViejoPepo.png-bc7d2aa172ed9943dd739e3ea09472fd.s3tc.ctex"]
+source_file="res://assets/sprites/Pepo/ElViejoPepoMiradaPicara.png"
+dest_files=["res://.godot/imported/ElViejoPepoMiradaPicara.png-955ded325625f7b7ed6ec38092d8d95e.s3tc.ctex"]
 
 [params]
 

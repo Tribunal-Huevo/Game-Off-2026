@@ -34,3 +34,15 @@ func _metodo_provisional():
 func mammon_ya_ha_jugado_temp():
 	var revealed_palo := Card.Palos.OROS
 	step_ended.emit(revealed_palo)
+
+
+func _on_thunder_thunder_start() -> void:
+	# Se distrae solo si no está en proceso de colocar una carta
+	# Deja de estar distraido al terminar su animación
+	animationPlayerPepo.play("Looking_Thunder")
+
+
+func _on_table_radio_start() -> void:
+	# Se distrae solo si no está en proceso de colocar una carta y comienza su animación.
+	# Deja de estar distraido al terminar su animación
+	animationPlayerPepo.play("Looking_Radio")

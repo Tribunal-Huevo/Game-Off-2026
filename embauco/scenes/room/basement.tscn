@@ -17,16 +17,14 @@
 [ext_resource type="Script" uid="uid://dnqgggndfpk5" path="res://scenes/room/distracciones/thunder/thunder.gd" id="15_vf4r2"]
 [ext_resource type="PackedScene" uid="uid://oelbq2owrwjj" path="res://scenes/sound_manager/Emitters/Emitter3D.tscn" id="16_1d7ul"]
 [ext_resource type="AudioStream" uid="uid://c10vc84ocsf44" path="res://assets/audio/SFX/Rayos/ThunderOutdoor/ThunderOutdoor-01.wav" id="17_ycsbn"]
-[ext_resource type="AudioStream" uid="uid://eu7goxirfx3h" path="res://assets/audio/SFX/Rayos/ThunderOutdoor/ThunderOutdoor-02.wav" id="18_ysb3j"]
 [ext_resource type="AudioStream" uid="uid://cxl43symlfoe" path="res://assets/audio/SFX/Rayos/ThunderOutdoor/ThunderOutdoor-03.wav" id="19_ikwwy"]
-[ext_resource type="AudioStream" uid="uid://bdj4whxd1hce8" path="res://assets/audio/SFX/Rayos/ThunderOutdoor/ThunderOutdoor-04.wav" id="20_k55fi"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8w0r3"]
 size = Vector3(6.791603, 11.766892, 6.356016)
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xlnlo"]
-sky_top_color = Color(0.115362234, 0.17976245, 0.4996149, 1)
-sky_horizon_color = Color(0.37466908, 0.5208503, 0.6645234, 1)
+sky_top_color = Color(0.13402653, 0.20866132, 0.56224793, 1)
+sky_horizon_color = Color(0.11949024, 0.19083086, 0.2590184, 1)
 sky_curve = 0.2522688
 ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 
@@ -39,6 +37,125 @@ background_color = Color(0.00011382803, 0.00011382803, 0.00011382803, 1)
 background_energy_multiplier = 0.4
 sky = SubResource("Sky_iym5g")
 glow_intensity = 0.35
+
+[sub_resource type="Animation" id="Animation_ycsbn"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:light_energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:light_angular_distance")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_ysb3j"]
+resource_name = "thunder_animation"
+length = 0.6666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:light_energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.16666667, 0.26666668, 0.4, 0.5, 0.5666667, 0.6666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 1.905, 0.381, 3.683, 0.0, 0.381, 1.397, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:light_angular_distance")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.4, 0.5, 0.5666667, 0.6666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 30.0, 0.0, 30.0, 0.0, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_ikwwy"]
+resource_name = "thunder_animation_2"
+length = 0.7
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:light_energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.10000001, 0.16666667, 0.26666668, 0.36666667, 0.4666667, 0.5333333, 0.6333333, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 1.143, 0.0, 1.143, 0.635, 3.937, 0.0, 1.143, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:light_angular_distance")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_k55fi"]
+resource_name = "thunder_animation_3"
+length = 0.6666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:light_energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06666666, 0.16666667, 0.26666668, 0.33333334, 0.4, 0.4666667, 0.6666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 3.937, 0.635, 0.0, 3.937, 0.635, 3.937, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:light_angular_distance")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gu5c1"]
+_data = {
+&"RESET": SubResource("Animation_ycsbn"),
+&"thunder_animation": SubResource("Animation_ysb3j"),
+&"thunder_animation_2": SubResource("Animation_ikwwy"),
+&"thunder_animation_3": SubResource("Animation_k55fi")
+}
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_roefk"]
 albedo_color = Color(0.27839726, 0.073209606, 0.09352485, 1)
@@ -54,11 +171,10 @@ _data = [Vector2(0, -1), 0.0, 2.0, 0, 1, Vector2(1, 1), 2.0, 0.0, 1, 0]
 point_count = 2
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_0k7eq"]
-streams_count = 4
+random_pitch = 1.122462
+streams_count = 2
 stream_0/stream = ExtResource("17_ycsbn")
-stream_1/stream = ExtResource("18_ysb3j")
-stream_2/stream = ExtResource("19_ikwwy")
-stream_3/stream = ExtResource("20_k55fi")
+stream_1/stream = ExtResource("19_ikwwy")
 
 [node name="Basement" type="Node3D" unique_id=89953794]
 script = ExtResource("1_ncac1")
@@ -85,9 +201,13 @@ environment = SubResource("Environment_62ufc")
 
 [node name="Luces" type="Node" parent="Environment" unique_id=1181045371]
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment/Luces" unique_id=366854768]
+[node name="ThunderLight" type="DirectionalLight3D" parent="Environment/Luces" unique_id=366854768]
 transform = Transform3D(0.99123853, 0.106481686, 0.07815303, -0.1267269, 0.9334954, 0.33544973, -0.037236236, -0.34241483, 0.9388107, 0, 0, 0)
+light_energy = 0.0
 shadow_enabled = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Environment/Luces/ThunderLight" unique_id=381700425]
+libraries/ = SubResource("AnimationLibrary_gu5c1")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Environment/Luces" unique_id=340695089]
 transform = Transform3D(-0.5820525, -0.63371974, 0.50952345, -2.424853e-08, 0.6266036, 0.7793381, -0.8131512, 0.45361573, -0.36471623, -0.119538724, 1.5080168, 0.6966997)
@@ -326,11 +446,12 @@ _card_generator = NodePath("../CardGenerator")
 [node name="Card" parent="." unique_id=1719931975 instance=ExtResource("6_xj15e")]
 transform = Transform3D(15.880002, 0, 0, 0, 15.88, 0, 0, 0, 15.880002, -5.086941, 1.5425136, 2.0921297)
 
-[node name="Thunder" type="Node3D" parent="." unique_id=166475269 node_paths=PackedStringArray("rayo_emitter")]
+[node name="Thunder" type="Node3D" parent="." unique_id=166475269 node_paths=PackedStringArray("rayo_emitter", "rayo_animation")]
 script = ExtResource("15_vf4r2")
 rayo_emitter = NodePath("EmitterThunder")
-min_wait_seconds = 10.0
-max_wait_seconds = 60.0
+rayo_animation = NodePath("../Environment/Luces/ThunderLight/AnimationPlayer")
+min_wait_seconds = 5.0
+max_wait_seconds = 10.915
 min_abs_x_position = 100.0
 min_abs_z_position = 100.0
 
@@ -351,6 +472,7 @@ bus = &"SFX_Ambient"
 [connection signal="body_entered" from="Environment/SotanoMejor/Area3D" to="Environment/SotanoMejor/Area3D" method="_on_body_entered"]
 [connection signal="body_exited" from="Environment/SotanoMejor/Area3D" to="Environment/SotanoMejor/Area3D" method="_on_body_exited"]
 [connection signal="die_step_ended" from="Environment/Table" to="GameManager" method="_on_table_die_step_ended"]
+[connection signal="radio_start" from="Environment/Table" to="Mammon" method="_on_table_radio_start"]
 [connection signal="table_step_ended" from="Environment/Table" to="GameManager" method="_on_table_table_step_ended"]
 [connection signal="step_ended" from="Player" to="GameManager" method="_on_player_step_ended"]
 [connection signal="play_card" from="PlayerHand" to="Environment/Table" method="_on_player_hand_play_card"]
@@ -359,3 +481,4 @@ bus = &"SFX_Ambient"
 [connection signal="card_drawn" from="Deck" to="PlayerHand" method="_on_deck_card_drawn"]
 [connection signal="card_drawn" from="Deck" to="MammonHand" method="_on_deck_card_drawn"]
 [connection signal="draw_step_ended" from="Deck" to="GameManager" method="_on_deck_draw_step_ended"]
+[connection signal="thunder_start" from="Thunder" to="Mammon" method="_on_thunder_thunder_start"]

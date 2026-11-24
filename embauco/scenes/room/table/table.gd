@@ -1,6 +1,6 @@
 extends Node3D
 
-@onready var d_8: RigidBody3D = $Dados/Dice/D8_Palos
+@onready var d_8: RigidBody3D = $Dados/Dice/D8
 @onready var timer_depruebas: Timer = $TimerDEPRUEBAS # HACK SOLO PARA PROBAR
 @onready var fila_mammon: Marker3D = $FilaMammon
 @onready var fila_jugador: Marker3D = $FilaJugador
@@ -11,6 +11,7 @@ const SEPARACION_CARTAS: float = 0.08
 
 signal die_step_ended(die_result: Card.Palos)
 signal table_step_ended
+signal radio_start
 
 # HACK SOLO PARA PROBAR
 func _input(event: InputEvent) -> void:
@@ -50,15 +51,11 @@ func _on_mammon_hand_play_card(card: Card) -> void:
 	_place_card(card, false)
 	play_card_mammon_sound_event.play()
 
-
-func _on_d_4_roll_finished(value: Card.Palos) -> void:
-	print("Cara D4: ", str(value))
-	
-
 func _on_d_8_roll_finished(value: Card.Palos) -> void:
-	print("Cara D8: ", str(value))
+	var nombre_palo: Variant = Card.Palos.find_key(value)
+	var texto_palo: String = str(nombre_palo) if nombre_palo != null else "DESCONOCIDO"
+	print("Cara D8: %s (%d)" % [texto_palo, value])
 	die_step_ended.emit(value)
-
 
 func _on_game_manager_die_step() -> void:
 	d_8.roll()
@@ -73,3 +70,7 @@ func _on_timer_depruebas_timeout() -> void:
 	fila_jugador.get_child(0).queue_free()
 	print("LOOPEAR")
 	table_step_ended.emit()
+
+
+func _on_radio_radio_start() -> void:
+	emit_signal("radio_start")
