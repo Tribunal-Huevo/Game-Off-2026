@@ -37,8 +37,8 @@ func _random_signed_range(min_abs: float, max_abs: float) -> float:
 	# Asegura que min_abs no supere a max_abs
 	var low := minf(min_abs, max_abs)
 	var high := maxf(min_abs, max_abs)
-	var sign := -1.0 if randf() < 0.5 else 1.0
-	return sign * randf_range(low, high)
+	var sign_ := -1.0 if randf() < 0.5 else 1.0
+	return sign_ * randf_range(low, high)
 
 # Emitter 3D
 func play_rayo() -> void:

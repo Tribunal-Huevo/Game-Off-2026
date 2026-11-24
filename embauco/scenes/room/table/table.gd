@@ -1,6 +1,6 @@
 extends Node3D
 
-@onready var d_8: RigidBody3D = $Dados/Dice/D8
+@onready var d_8: RigidBody3D = $Dados/Dice/D8_Palos
 @onready var timer_depruebas: Timer = $TimerDEPRUEBAS # HACK SOLO PARA PROBAR
 @onready var fila_mammon: Marker3D = $FilaMammon
 @onready var fila_jugador: Marker3D = $FilaJugador
