@@ -65,24 +65,22 @@ clip_3/stream = ExtResource("20_i4n0m")
 clip_3/auto_advance = 0
 initial_clip = 2
 
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_y0l1g"]
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_t06y3"]
+random_pitch = 1.122462
 streams_count = 4
 stream_0/stream = ExtResource("21_ao4qw")
 stream_1/stream = ExtResource("22_epcl7")
 stream_2/stream = ExtResource("23_3k62k")
 stream_3/stream = ExtResource("24_f4vb5")
 
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_kb5ij"]
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_exgsr"]
+random_pitch = 1.122462
+random_volume_offset_db = 5.0
 streams_count = 4
 stream_0/stream = ExtResource("25_26myg")
 stream_1/stream = ExtResource("26_78clo")
 stream_2/stream = ExtResource("27_ip43o")
 stream_3/stream = ExtResource("28_w4y54")
-
-[sub_resource type="AudioStreamPlaylist" id="AudioStreamPlaylist_ub57n"]
-stream_count = 2
-stream_0 = SubResource("AudioStreamRandomizer_y0l1g")
-stream_1 = SubResource("AudioStreamRandomizer_kb5ij")
 
 [node name="SoundManager" type="Node" unique_id=1285068633]
 process_mode = 3
@@ -90,14 +88,15 @@ script = ExtResource("1_k0yq5")
 backend_mode = 2
 godot_backend_path = NodePath("Godot_Audio_Backend")
 
-[node name="Godot_Audio_Backend" type="Node" parent="." unique_id=709821632 node_paths=PackedStringArray("music_menu_player", "hover_player", "accept_player", "back_player", "ambiente_lluvia_player", "ambiente_interior_player")]
+[node name="Godot_Audio_Backend" type="Node" parent="." unique_id=709821632 node_paths=PackedStringArray("music_menu_player", "hover_player", "accept_player", "back_player", "ambiente_lluvia_player", "ambiente_crujidos_player", "ambiente_stingers_player")]
 script = ExtResource("3_6g708")
 music_menu_player = NodePath("MusicMenu")
 hover_player = NodePath("Hover")
 accept_player = NodePath("Press")
 back_player = NodePath("Back")
 ambiente_lluvia_player = NodePath("AmbienteLluvia")
-ambiente_interior_player = NodePath("AmbienteInterior")
+ambiente_crujidos_player = NodePath("AmbienteCrujidos")
+ambiente_stingers_player = NodePath("AmbienteStingers")
 
 [node name="MusicMenu" type="AudioStreamPlayer" parent="Godot_Audio_Backend" unique_id=1619301259]
 stream = ExtResource("4_3dcon")
@@ -105,20 +104,26 @@ bus = &"Music"
 
 [node name="Hover" type="AudioStreamPlayer" parent="Godot_Audio_Backend" unique_id=202252770]
 stream = SubResource("AudioStreamRandomizer_qgq5b")
-bus = &"SFX"
+bus = &"SFX_UI"
 
 [node name="Press" type="AudioStreamPlayer" parent="Godot_Audio_Backend" unique_id=29132250]
 stream = SubResource("AudioStreamRandomizer_ow30y")
-bus = &"SFX"
+bus = &"SFX_UI"
 
 [node name="Back" type="AudioStreamPlayer" parent="Godot_Audio_Backend" unique_id=1023450430]
 stream = SubResource("AudioStreamRandomizer_3byn4")
-bus = &"SFX"
+bus = &"SFX_UI"
 
 [node name="AmbienteLluvia" type="AudioStreamPlayer" parent="Godot_Audio_Backend" unique_id=1851063933]
 stream = SubResource("AudioStreamInteractive_1v50w")
-bus = &"SFX"
+bus = &"SFX_Ambient"
 
-[node name="AmbienteInterior" type="AudioStreamPlayer" parent="Godot_Audio_Backend" unique_id=1219068675]
-stream = SubResource("AudioStreamPlaylist_ub57n")
-bus = &"SFX"
+[node name="AmbienteCrujidos" type="AudioStreamPlayer" parent="Godot_Audio_Backend" unique_id=2102129747]
+stream = SubResource("AudioStreamRandomizer_t06y3")
+max_polyphony = 2
+bus = &"SFX_Ambient"
+
+[node name="AmbienteStingers" type="AudioStreamPlayer" parent="Godot_Audio_Backend" unique_id=478770955]
+stream = SubResource("AudioStreamRandomizer_exgsr")
+max_polyphony = 2
+bus = &"SFX_Ambient"

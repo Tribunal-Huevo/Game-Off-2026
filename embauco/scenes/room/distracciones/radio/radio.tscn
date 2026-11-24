@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bbhidheh5y2y"]
 
-[ext_resource type="Script" uid="uid://bmteugat5sols" path="res://scenes/room/radio/radio.gd" id="1_mhonf"]
+[ext_resource type="Script" uid="uid://bmteugat5sols" path="res://scenes/room/distracciones/radio/radio.gd" id="1_mhonf"]
 [ext_resource type="PackedScene" uid="uid://b62oq3lynuos7" path="res://assets/models/radio/vintage_retro_radio.glb" id="2_nicrr"]
 [ext_resource type="PackedScene" uid="uid://oelbq2owrwjj" path="res://scenes/sound_manager/Emitters/Emitter3D.tscn" id="3_nicrr"]
 [ext_resource type="AudioStream" uid="uid://pli6jpnyulwl" path="res://assets/audio/SFX/Radio/RadioDefault/RadioDefault-01.wav" id="4_3kw05"]
@@ -21,7 +21,7 @@ script = ExtResource("1_mhonf")
 radio_loop_emitter = NodePath("EmitterRadioLoop")
 radio_off_emitter = NodePath("EmitterRadioOff")
 min_wait_seconds = 5.0
-max_wait_seconds = 8.559000000000001
+max_wait_seconds = 30.0
 
 [node name="Sketchfab_Scene2" parent="." unique_id=457864863 instance=ExtResource("2_nicrr")]
 transform = Transform3D(-5.4639235e-09, 0, -0.125, 0, 0.125, 0, 0.125, 0, -5.4639235e-09, 0, 0, 0)
@@ -34,7 +34,7 @@ godot_player_3d = NodePath("AudioStreamPlayer3D")
 stream = SubResource("AudioStreamRandomizer_041gf")
 unit_size = 1.0
 max_distance = 10.0
-bus = &"SFX"
+bus = &"SFX_Gameplay"
 
 [node name="EmitterRadioOff" parent="." unique_id=2074915147 node_paths=PackedStringArray("godot_player_3d") instance=ExtResource("3_nicrr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1003224, 0)
@@ -44,4 +44,4 @@ godot_player_3d = NodePath("AudioStreamPlayer3D")
 stream = ExtResource("8_x5bdb")
 unit_size = 1.0
 max_distance = 10.0
-bus = &"SFX"
+bus = &"SFX_Gameplay"

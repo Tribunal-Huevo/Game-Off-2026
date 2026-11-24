@@ -1,6 +1,6 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://c435crudagvvr"]
 
-[ext_resource type="Texture2D" uid="uid://ccuc67iy8vjm" path="res://assets/animations/ManosRecortadas/Izquierda/I_1.png" id="1_hymp7"]
+[ext_resource type="Texture2D" uid="uid://cbdr4d186wbtt" path="res://assets/animations/ManosRecortadas/Izquierda/I_1.png" id="1_hymp7"]
 
 [resource]
 transparency = 2

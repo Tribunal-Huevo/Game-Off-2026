@@ -14,6 +14,12 @@
 [ext_resource type="PackedScene" uid="uid://bk7d7u8eshbcc" path="res://scenes/room/table/table.tscn" id="8_1qy25"]
 [ext_resource type="Script" uid="uid://dxeryq1js5wp0" path="res://scenes/room/hand/player_hand.gd" id="9_f6bmw"]
 [ext_resource type="Script" uid="uid://bpe4w3ttk885w" path="res://scenes/room/hand/mammon_hand.gd" id="11_tlscr"]
+[ext_resource type="Script" uid="uid://dnqgggndfpk5" path="res://scenes/room/distracciones/thunder/thunder.gd" id="15_vf4r2"]
+[ext_resource type="PackedScene" uid="uid://oelbq2owrwjj" path="res://scenes/sound_manager/Emitters/Emitter3D.tscn" id="16_1d7ul"]
+[ext_resource type="AudioStream" uid="uid://c10vc84ocsf44" path="res://assets/audio/SFX/Rayos/ThunderOutdoor/ThunderOutdoor-01.wav" id="17_ycsbn"]
+[ext_resource type="AudioStream" uid="uid://eu7goxirfx3h" path="res://assets/audio/SFX/Rayos/ThunderOutdoor/ThunderOutdoor-02.wav" id="18_ysb3j"]
+[ext_resource type="AudioStream" uid="uid://cxl43symlfoe" path="res://assets/audio/SFX/Rayos/ThunderOutdoor/ThunderOutdoor-03.wav" id="19_ikwwy"]
+[ext_resource type="AudioStream" uid="uid://bdj4whxd1hce8" path="res://assets/audio/SFX/Rayos/ThunderOutdoor/ThunderOutdoor-04.wav" id="20_k55fi"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8w0r3"]
 size = Vector3(6.791603, 11.766892, 6.356016)
@@ -46,6 +52,13 @@ point_count = 2
 _limits = [-1.0, 1.0, 0.0, 1.0]
 _data = [Vector2(0, -1), 0.0, 2.0, 0, 1, Vector2(1, 1), 2.0, 0.0, 1, 0]
 point_count = 2
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_0k7eq"]
+streams_count = 4
+stream_0/stream = ExtResource("17_ycsbn")
+stream_1/stream = ExtResource("18_ysb3j")
+stream_2/stream = ExtResource("19_ikwwy")
+stream_3/stream = ExtResource("20_k55fi")
 
 [node name="Basement" type="Node3D" unique_id=89953794]
 script = ExtResource("1_ncac1")
@@ -312,6 +325,23 @@ _card_generator = NodePath("../CardGenerator")
 
 [node name="Card" parent="." unique_id=1719931975 instance=ExtResource("6_xj15e")]
 transform = Transform3D(15.880002, 0, 0, 0, 15.88, 0, 0, 0, 15.880002, -5.086941, 1.5425136, 2.0921297)
+
+[node name="Thunder" type="Node3D" parent="." unique_id=166475269 node_paths=PackedStringArray("rayo_emitter")]
+script = ExtResource("15_vf4r2")
+rayo_emitter = NodePath("EmitterThunder")
+min_wait_seconds = 10.0
+max_wait_seconds = 60.0
+min_abs_x_position = 100.0
+min_abs_z_position = 100.0
+
+[node name="EmitterThunder" parent="Thunder" unique_id=204082 node_paths=PackedStringArray("godot_player_3d") instance=ExtResource("16_1d7ul")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1003224, 0)
+godot_player_3d = NodePath("AudioStreamPlayer3D")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Thunder/EmitterThunder" unique_id=34785128]
+stream = SubResource("AudioStreamRandomizer_0k7eq")
+unit_size = 100.0
+bus = &"SFX_Ambient"
 
 [connection signal="die_step" from="GameManager" to="Environment/Table" method="_on_game_manager_die_step"]
 [connection signal="draw_step" from="GameManager" to="Deck" method="_on_game_manager_draw_step"]

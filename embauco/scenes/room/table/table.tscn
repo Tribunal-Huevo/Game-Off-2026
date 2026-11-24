@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://cfype12q515rc" path="res://placeholders/furniture/Mesa/wooden_table.glb" id="2_0wxp8"]
 [ext_resource type="PackedScene" uid="uid://cgna4qpieeyab" path="res://scenes/dice/D8.tscn" id="2_562kk"]
 [ext_resource type="PackedScene" uid="uid://bb8oym2nnnmhy" path="res://scenes/dice/D4.tscn" id="2_bc2ly"]
-[ext_resource type="PackedScene" uid="uid://bbhidheh5y2y" path="res://scenes/room/radio/radio.tscn" id="2_hqe7x"]
+[ext_resource type="PackedScene" uid="uid://bbhidheh5y2y" path="res://scenes/room/distracciones/radio/radio.tscn" id="2_hqe7x"]
 [ext_resource type="PackedScene" uid="uid://bswidd7d0vgq5" path="res://placeholders/furniture/Velas/Velas.tscn" id="3_bc2ly"]
 [ext_resource type="PackedScene" uid="uid://cw003uh881bh7" path="res://assets/models/dice/dice_tray.glb" id="8_qgddj"]
 [ext_resource type="PackedScene" uid="uid://oelbq2owrwjj" path="res://scenes/sound_manager/Emitters/Emitter3D.tscn" id="8_uvntk"]
@@ -138,7 +138,7 @@ godot_player_3d = NodePath("AudioStreamPlayer3D")
 stream = SubResource("AudioStreamRandomizer_4o2sk")
 unit_size = 1.0
 max_distance = 10.0
-bus = &"SFX"
+bus = &"SFX_Gameplay"
 
 [node name="Emitter3d_Player" parent="." unique_id=34616353 node_paths=PackedStringArray("godot_player_3d") instance=ExtResource("8_uvntk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.883, 0)
@@ -148,7 +148,7 @@ godot_player_3d = NodePath("AudioStreamPlayer3D")
 stream = SubResource("AudioStreamRandomizer_xax1j")
 unit_size = 1.0
 max_distance = 10.0
-bus = &"SFX"
+bus = &"SFX_Gameplay"
 
 [connection signal="roll_finished" from="Dados/Dice/D4" to="." method="_on_d_4_roll_finished"]
 [connection signal="roll_finished" from="Dados/Dice/D8" to="." method="_on_d_8_roll_finished"]
