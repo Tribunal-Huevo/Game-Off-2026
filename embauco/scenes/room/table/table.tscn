@@ -103,10 +103,6 @@ collision_mask = 12
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0128479, -0.40854174, 0.0029296875)
 shape = SubResource("BoxShape3D_h4t55")
 
-[node name="TimerDEPRUEBAS" type="Timer" parent="." unique_id=2073298219]
-wait_time = 3.0
-one_shot = true
-
 [node name="Node" type="Node" parent="." unique_id=2033036250]
 
 [node name="PlayCardEventMammon" type="FmodEventEmitter3D" parent="Node" unique_id=1504671898]
@@ -121,4 +117,3 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.883, 0)
 
 [connection signal="roll_finished" from="Dados/Dice/D4" to="." method="_on_d_4_roll_finished"]
 [connection signal="roll_finished" from="Dados/Dice/D8" to="." method="_on_d_8_roll_finished"]
-[connection signal="timeout" from="TimerDEPRUEBAS" to="." method="_on_timer_depruebas_timeout"]
