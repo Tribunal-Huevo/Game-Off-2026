@@ -67,6 +67,7 @@ initial_clip = 2
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_t06y3"]
 random_pitch = 1.122462
+random_volume_offset_db = 3.0
 streams_count = 4
 stream_0/stream = ExtResource("21_ao4qw")
 stream_1/stream = ExtResource("22_epcl7")
@@ -120,6 +121,7 @@ bus = &"SFX_Ambient"
 
 [node name="AmbienteCrujidos" type="AudioStreamPlayer" parent="Godot_Audio_Backend" unique_id=2102129747]
 stream = SubResource("AudioStreamRandomizer_t06y3")
+volume_db = 9.0
 max_polyphony = 2
 bus = &"SFX_Ambient"
 
