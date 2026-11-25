@@ -37,24 +37,8 @@ func _ready():
 
 
 func _on_game_manager_mammon_step(die_result: Card.Palos) -> void:
-	# TODO Añadir nodo de IA de mammón
-	# El nodo recibe la referencia a la mano -> hand: MammonHand
-	# Elige la carta a jugar
-	# Se emite la señal de la mano play_card(card: Card, player: bool)
-	# Modificar señal para mandar array de cartas en lugar de solo una
-	# La mesa recibirá estas cartas boca abajo, y una posible girada
-	# Especificar si se manda una carta revelada
-	#_metodo_provisional()
-	
 	activate_ai()
 	_referecePalo = die_result
-	mammon_ya_ha_jugado_temp()
-	
-	
-
-
-func _metodo_provisional():
-	hand.play_card_temp()
 	mammon_ya_ha_jugado_temp()
 
 

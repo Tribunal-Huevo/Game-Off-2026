@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://dajwth8fw35n2" path="res://scenes/cards/deck/deck.tscn" id="6_roefk"]
 [ext_resource type="PackedScene" uid="uid://b5yef0a0ojum1" path="res://scenes/cards/card.tscn" id="6_xj15e"]
 [ext_resource type="PackedScene" uid="uid://bk7d7u8eshbcc" path="res://scenes/room/table/table.tscn" id="8_1qy25"]
+[ext_resource type="Texture2DArray" uid="uid://d0aanclmgmk08" path="res://resources/card_texture_array.res" id="8_ks4rp"]
 [ext_resource type="Script" uid="uid://dxeryq1js5wp0" path="res://scenes/room/hand/player_hand.gd" id="9_f6bmw"]
 [ext_resource type="Script" uid="uid://bpe4w3ttk885w" path="res://scenes/room/hand/mammon_hand.gd" id="11_tlscr"]
 [ext_resource type="Script" uid="uid://dnqgggndfpk5" path="res://scenes/room/distracciones/thunder/thunder.gd" id="15_vf4r2"]
@@ -420,6 +421,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04843664, 0, 0)
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.8189101, 0.406, 0)
 
 [node name="CardGenerator" parent="." unique_id=1743155431 instance=ExtResource("5_tycko")]
+texture_array = ExtResource("8_ks4rp")
 
 [node name="Player" parent="." unique_id=1631573747 node_paths=PackedStringArray("hand") groups=["player"] instance=ExtResource("3_xj15e")]
 transform = Transform3D(-0.9998273, 0, -0.01858238, 0, 1, 0, 0.01858238, 0, -0.9998273, 6.435575, 0.7747648, -0.3712213)

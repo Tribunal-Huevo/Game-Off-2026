@@ -9,7 +9,7 @@ var _die_result: Card.Palos
 var _mammon_revealed_palo: Card.Palos
 
 signal draw_step(mammon_hand: Hand, player_hand: Hand)
-signal die_step # TODO Create die scene and connect
+signal die_step
 signal mammon_step(die_result: Card.Palos)
 signal player_step
 signal table_step(die_result: Card.Palos, mammon_revealed_palo: Card.Palos)
