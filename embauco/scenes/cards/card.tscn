@@ -31,11 +31,13 @@ material = SubResource("StandardMaterial3D_fo0v4")
 size = Vector2(0.062, 0.095)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jl6rh"]
+resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("2_jl6rh")
 shader_parameter/texture_index = 0
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_mo7yc"]
+resource_local_to_scene = true
 material = SubResource("ShaderMaterial_jl6rh")
 size = Vector2(0.062, 0.095)
 
