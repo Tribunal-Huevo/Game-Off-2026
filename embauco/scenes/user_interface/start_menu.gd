@@ -1,10 +1,10 @@
 extends Control
 
 @onready var play_button: Button = $Buttons/PlayButton
+@onready var loading_screen: Control = $LoadingScreen
 
 @export var settings_menu: Node
 
-const BASEMENT = preload("uid://o2xwd4a126ke")
 
 func _ready() -> void:
 	SoundManager.play_music_menu()
@@ -14,13 +14,15 @@ func _ready() -> void:
 			child.mouse_entered.connect(_on_button_hover)
 			child.focus_entered.connect(_on_button_hover)
 
+
 func _on_button_hover() -> void:
 	SoundManager.play_hover()
+
 
 func _on_play_button_pressed() -> void:
 	SoundManager.play_click()
 	SoundManager.stop_music_menu()
-	get_tree().change_scene_to_node(BASEMENT.instantiate())
+	loading_screen.visible = true
 
 
 func _on_settings_button_pressed() -> void:

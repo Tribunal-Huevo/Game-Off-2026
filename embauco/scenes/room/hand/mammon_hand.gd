@@ -4,8 +4,6 @@ extends Hand
 @export var copy_scale: bool = false
 var _target_node: Node3D
 
-# TODO Cambiar a play_cards(cards: Array[Card], revealed: bool)
-# Si el bool es true, se revela la primera carta del Array
 signal play_card(card: Card, rev: bool)
 
 func _ready() -> void:
