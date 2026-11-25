@@ -55,15 +55,6 @@ func _on_player_hand_play_card(card: Card) -> void:
 			play_card_player_sound_event.play()
 
 
-func _on_mammon_hand_play_card(card: Card, rev: bool = true) -> void:
-	if rev:
-		if _place_card(card, fila_mammon, Card.States.REVEALED):
-			if play_card_mammon_sound_event and play_card_mammon_sound_event.has_method("play"):
-				play_card_mammon_sound_event.play()
-	else:
-		if _place_card(card, fila_mammon, Card.States.UNREVEALED):
-					play_card_mammon_sound_event.play()
-
 
 func _on_d_4_roll_finished(value: Card.Palos) -> void:
 	print("Cara D4: ", str(value))
@@ -155,3 +146,13 @@ func _sum_row(row: Marker3D) -> int:
 	for card: Card in row.get_children():
 		score += card.value
 	return score
+
+
+func _on_mammon_hand_play_card(card: Card, rev: bool) -> void:
+	if rev:
+		if _place_card(card, fila_mammon, Card.States.REVEALED):
+			if play_card_mammon_sound_event and play_card_mammon_sound_event.has_method("play"):
+				play_card_mammon_sound_event.play()
+	else:
+		if _place_card(card, fila_mammon, Card.States.UNREVEALED):
+					play_card_mammon_sound_event.play()

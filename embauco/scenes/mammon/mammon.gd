@@ -6,6 +6,7 @@ extends Node3D
 @export var animationPlayerPepo: AnimationPlayer
 
 signal step_ended(revealed_palo: Card.Palos)
+signal mamon_play_card(card: Card, rev: bool)
 
 const MAX_LIFE = 3
 const MAX_CARDS = 8
@@ -29,9 +30,9 @@ enum Action{
 }
 
 func _ready():
-	animationPlayerRightHand.play("RightHand")
-	animationPlayerLeftHand.play("LeftHand")
-	animationPlayerPepo.play("Idle")
+	animationPlayerRightHand.play("RESET")
+	animationPlayerLeftHand.play("RESET")
+	animationPlayerPepo.play("RESET")
 	deactivate_ai()
 
 
@@ -83,7 +84,7 @@ func deactivate_ai() -> void:
 	behaviour_tree.enabled = false
 	
 func _process(_delta: float) -> void:
-	if acction != Action.waiting || acction != Action.clueless:
+	if (acction != Action.waiting) || (acction != Action.clueless):
 		match acction:
 			Action.Action_bluf_play_bf:
 				print("Bluff play")

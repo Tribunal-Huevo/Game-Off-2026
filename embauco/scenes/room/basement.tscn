@@ -435,8 +435,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4945481, 0.605513, 0.02339
 hand = NodePath("../MammonHand")
 
 [node name="MammonHand" parent="." unique_id=1184793621 instance=ExtResource("4_1vij6")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.5302741, 1.0838329, 0.012491703)
+transform = Transform3D(-8.742278e-08, 0, -2, 0, 2, 0, 2, 0, -8.742278e-08, -0.5302741, 1.0838329, 0.012491703)
 script = ExtResource("11_tlscr")
+copy_scale = false
 curve = SubResource("Curve_3bvxj")
 
 [node name="Deck" parent="." unique_id=2121647248 node_paths=PackedStringArray("_card_generator") instance=ExtResource("6_roefk")]
