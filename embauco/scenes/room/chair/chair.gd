@@ -16,17 +16,19 @@ var standing_fov: float
 func _ready() -> void:
 	interaction_area.body_entered.connect(_on_body_entered)
 	interaction_area.body_exited.connect(_on_body_exited)
+	await get_tree().process_frame
+	_sit_down(player)
 
 # H ,hacemos toggle de el jugador se sienta o se pone de pie
-func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.keycode == KEY_H and event.pressed and not event.echo:
-		if is_instance_valid(occupant):
-			_stand_up()
-			get_viewport().set_input_as_handled()
-		else:
-			if is_instance_valid(player) and player.current_chair == null:
-				_sit_down(player)
-				get_viewport().set_input_as_handled()
+#func _unhandled_input(event: InputEvent) -> void:
+	#if event is InputEventKey and event.keycode == KEY_H and event.pressed and not event.echo:
+		#if is_instance_valid(occupant):
+			#_stand_up()
+			#get_viewport().set_input_as_handled()
+		#else:
+			#if is_instance_valid(player) and player.current_chair == null:
+				#_sit_down(player)
+				#get_viewport().set_input_as_handled()
 
 
 func _sit_down(player_to_sit: Player) -> void:

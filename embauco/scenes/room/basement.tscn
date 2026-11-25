@@ -422,7 +422,7 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.8189101, 0.406, 0)
 [node name="CardGenerator" parent="." unique_id=1743155431 instance=ExtResource("5_tycko")]
 
 [node name="Player" parent="." unique_id=1631573747 node_paths=PackedStringArray("hand") groups=["player"] instance=ExtResource("3_xj15e")]
-transform = Transform3D(-0.9998273, 0, -0.01858238, 0, 1, 0, 0.01858238, 0, -0.9998273, 6.435575, 0.7747648, -0.3712213)
+transform = Transform3D(-0.9998273, 0, -0.01858238, 0, 1, 0, 0.01858238, 0, -0.9998273, 0.9740062, 0.7747648, -0.3712213)
 hand = NodePath("../PlayerHand")
 
 [node name="PlayerHand" parent="." unique_id=862140363 instance=ExtResource("4_1vij6")]

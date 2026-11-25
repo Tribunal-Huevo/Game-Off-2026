@@ -11,7 +11,7 @@ const MOUSE_SENS: float = 0.01
 
 # The chair manages the seated state and horizontal look while seated.
 var current_chair: StaticBody3D = null
-var is_sitting: bool = false
+var is_sitting: bool = true
 
 signal step_ended
 
@@ -27,8 +27,8 @@ func _input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	if current_chair != null:
 		_playing_cards()
-	else:
-		_walking(delta)
+	#else:
+		#_walking(delta)
 
 
 func _playing_cards() -> void:
@@ -72,22 +72,22 @@ func _look_vertical(event: InputEventMouseMotion) -> void:
 	neck.rotation.x = deg_to_rad(clamp(rad_to_deg(neck.rotation.x), -90, 50))
 
 
-func _walking(delta: float) -> void:
-	# Add the gravity.
-	if not is_on_floor():
-		velocity += get_gravity() * delta
-	
-	var input_dir := Input.get_vector("left", "right", "forward", "backwards")
-	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-	
-	if direction:
-		velocity.x = direction.x * SPEED
-		velocity.z = direction.z * SPEED
-	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
-		velocity.z = move_toward(velocity.z, 0, SPEED)
-
-	move_and_slide()
+#func _walking(delta: float) -> void:
+	## Add the gravity.
+	#if not is_on_floor():
+		#velocity += get_gravity() * delta
+	#
+	#var input_dir := Input.get_vector("left", "right", "forward", "backwards")
+	#var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	#
+	#if direction:
+		#velocity.x = direction.x * SPEED
+		#velocity.z = direction.z * SPEED
+	#else:
+		#velocity.x = move_toward(velocity.x, 0, SPEED)
+		#velocity.z = move_toward(velocity.z, 0, SPEED)
+#
+	#move_and_slide()
 
 
 func _on_game_manager_player_step() -> void:
