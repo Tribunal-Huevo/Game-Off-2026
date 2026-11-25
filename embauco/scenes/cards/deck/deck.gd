@@ -18,8 +18,9 @@ func _ready() -> void:
 
 func _handle_draw(hand: Hand) -> void:
 	var card := _draw_card(hand)
-	card.state = Card.States.ON_HAND
-	card_drawn.emit(card, hand)
+	if card != null:
+		card.state = Card.States.ON_HAND
+		card_drawn.emit(card, hand)
 
 
 func _generate_deck() -> void:
