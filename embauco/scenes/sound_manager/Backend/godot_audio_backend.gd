@@ -10,7 +10,6 @@ extends Node
 @export var sfx_ui_bus_name: String = "SFX_UI"
 @export var sfx_ui_gameplay_bus_name: String = "SFX_UI_Gameplay"
 
-
 # Reproductores 2D / Música
 @export var music_menu_player: AudioStreamPlayer
 @export var hover_player: AudioStreamPlayer
@@ -21,6 +20,24 @@ extends Node
 @export var ambiente_lluvia_player: Node
 @export var ambiente_crujidos_player: AudioStreamPlayer
 @export var ambiente_stingers_player: AudioStreamPlayer
+
+@export_group("MusicMenu Fade & ADSR")
+@export var music_fade_in: float = 1.5
+@export var music_fade_out: float = 1.0
+@export var music_adsr_enabled: bool = false
+@export var music_attack: float = 1.2
+@export var music_decay: float = 0.8
+@export_range(0.0, 1.0, 0.01) var music_sustain: float = 0.85
+@export var music_release: float = 1.0
+
+@export_group("AmbienteLLuvia Fade & ADSR")
+@export var lluvia_fade_in: float = 1.5
+@export var lluvia_fade_out: float = 1.2
+@export var lluvia_adsr_enabled: bool = false
+@export var lluvia_attack: float = 1.0
+@export var lluvia_decay: float = 1.0
+@export_range(0.0, 1.0, 0.01) var lluvia_sustain: float = 0.9
+@export var lluvia_release: float = 1.2
 
 @export var min_crujido_delay: float = 4.0
 @export var max_crujido_delay: float = 12.0
@@ -35,6 +52,10 @@ var _ambiente_activo: bool = false
 var _crujidos_loop_id: int = 0
 var _stingers_loop_id: int = 0
 
+var _music_tween: Tween
+var _lluvia_tween: Tween
+var _lluvia_env_linear: float = 1.0
+
 # Parámetros globales replicados
 @export_range(0.0, 3.0, 1.0) var tormenta: float = 2.0
 @export_range(0.0, 1.0, 1.0) var cobertura: float = 0.0
@@ -46,6 +67,7 @@ var _stingers_loop_id: int = 0
 
 var _saved_ambiente_db: float = 0.0
 var _pause_tween: Tween
+
 
 func init_backend() -> void:
 	_ensure_bus(music_bus_name, master_bus_name)
@@ -60,6 +82,16 @@ func _ensure_bus(bus_name: String, parent_bus: String) -> void:
 		var parent_idx := AudioServer.get_bus_index(parent_bus)
 		if parent_idx != -1:
 			AudioServer.set_bus_send(idx, parent_bus)
+
+
+func _kill_tween(t: Tween) -> void:
+	if t and t.is_valid():
+		t.kill()
+
+
+func _min_db_floor() -> float:
+	return -60.0
+
 
 # --- Emisores genéricos 2D y 3D ---
 func play_emitter3D(emitter: Node) -> void:
@@ -121,41 +153,245 @@ func play_back() -> void:
 		back_player.play()
 
 
-func play_music_menu() -> void:
-	if music_menu_player and music_menu_player.stream and not music_menu_player.playing:
+func play_music_menu(fade_in: float = -1.0) -> void:
+	if music_menu_player == null or music_menu_player.stream == null:
+		return
+
+	_kill_tween(_music_tween)
+	var dur_in := music_fade_in if fade_in < 0.0 else maxf(fade_in, 0.0)
+
+	if not music_menu_player.playing:
+		music_menu_player.volume_db = _min_db_floor()
 		music_menu_player.play()
 
+	var current_lin := db_to_linear(music_menu_player.volume_db)
+	_music_tween = create_tween()
 
-func stop_music_menu() -> void:
-	if music_menu_player and music_menu_player.playing:
+	if music_adsr_enabled:
+		var atk := maxf(music_attack, 0.01)
+		var dec := maxf(music_decay, 0.01)
+		var sus_lin := clampf(music_sustain, 0.0001, 1.0)
+		_music_tween.tween_method(
+			func(v: float) -> void: music_menu_player.volume_db = linear_to_db(maxf(v, 0.0001)),
+			current_lin,
+			1.0,
+			atk
+		).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		_music_tween.tween_method(
+			func(v: float) -> void: music_menu_player.volume_db = linear_to_db(maxf(v, 0.0001)),
+			1.0,
+			sus_lin,
+			dec
+		).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	else:
+		if dur_in <= 0.0:
+			music_menu_player.volume_db = 0.0
+			return
+		_music_tween.tween_method(
+			func(v: float) -> void: music_menu_player.volume_db = linear_to_db(maxf(v, 0.0001)),
+			current_lin,
+			1.0,
+			dur_in
+		).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+
+func stop_music_menu(fade_out: float = -1.0) -> void:
+	if music_menu_player == null:
+		return
+
+	_kill_tween(_music_tween)
+	var dur_out := music_release if music_adsr_enabled else (music_fade_out if fade_out < 0.0 else maxf(fade_out, 0.0))
+
+	if not music_menu_player.playing or dur_out <= 0.0:
 		music_menu_player.stop()
+		music_menu_player.volume_db = 0.0
+		return
+
+	var start_lin := db_to_linear(music_menu_player.volume_db)
+	_music_tween = create_tween()
+	_music_tween.tween_method(
+		func(v: float) -> void: music_menu_player.volume_db = linear_to_db(maxf(v, 0.0001)),
+		start_lin,
+		0.0001,
+		dur_out
+	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	_music_tween.finished.connect(func() -> void:
+		music_menu_player.stop()
+		music_menu_player.volume_db = 0.0
+	)
+
+
+func fade_music_menu(target_linear: float, duration: float = 1.0, stop_when_zero: bool = false) -> void:
+	if music_menu_player == null:
+		return
+
+	_kill_tween(_music_tween)
+	var clamped_target := clampf(target_linear, 0.0, 1.0)
+
+	if clamped_target > 0.0 and music_menu_player.stream and not music_menu_player.playing:
+		music_menu_player.volume_db = _min_db_floor()
+		music_menu_player.play()
+
+	if duration <= 0.0:
+		music_menu_player.volume_db = linear_to_db(maxf(clamped_target, 0.0001))
+		if stop_when_zero and clamped_target <= 0.0:
+			music_menu_player.stop()
+		return
+
+	var start_lin := db_to_linear(music_menu_player.volume_db)
+	_music_tween = create_tween()
+	_music_tween.tween_method(
+		func(v: float) -> void: music_menu_player.volume_db = linear_to_db(maxf(v, 0.0001)),
+		start_lin,
+		maxf(clamped_target, 0.0001),
+		duration
+	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+	if stop_when_zero and clamped_target <= 0.0:
+		_music_tween.finished.connect(func() -> void:
+			music_menu_player.stop()
+		)
 
 
 # --- Eventos 3D / Ambiente ---
-func play_ambiente() -> void:
+func play_ambiente(fade_in: float = -1.0) -> void:
 	_ambiente_activo = true
 	_crujidos_loop_id += 1
 	_stingers_loop_id += 1
 
-	if ambiente_lluvia_player and ambiente_lluvia_player.has_method("play"):
-		ambiente_lluvia_player.play()
-
+	_start_lluvia_envelope(fade_in)
 	_loop_crujidos(_crujidos_loop_id)
 	_loop_stingers(_stingers_loop_id)
 	_apply_ambiente_parameters()
 
 
-func stop_ambiente() -> void:
+func stop_ambiente(fade_out: float = -1.0) -> void:
 	_ambiente_activo = false
 	_crujidos_loop_id += 1
 	_stingers_loop_id += 1
 
-	if ambiente_lluvia_player and ambiente_lluvia_player.has_method("stop"):
-		ambiente_lluvia_player.stop()
+	_stop_lluvia_envelope(fade_out)
+
 	if ambiente_crujidos_player and ambiente_crujidos_player.playing:
 		ambiente_crujidos_player.stop()
 	if ambiente_stingers_player and ambiente_stingers_player.playing:
 		ambiente_stingers_player.stop()
+
+
+func fade_ambiente_lluvia(target_linear: float, duration: float = 1.0, stop_when_zero: bool = false) -> void:
+	if ambiente_lluvia_player == null:
+		return
+
+	_kill_tween(_lluvia_tween)
+	var clamped_target := clampf(target_linear, 0.0, 1.0)
+
+	if clamped_target > 0.0 and ambiente_lluvia_player.has_method("play"):
+		var is_playing := bool(ambiente_lluvia_player.get("playing")) if "playing" in ambiente_lluvia_player else false
+		if not is_playing:
+			_lluvia_env_linear = 0.0001
+			_apply_ambiente_parameters()
+			ambiente_lluvia_player.play()
+
+	if duration <= 0.0:
+		_lluvia_env_linear = maxf(clamped_target, 0.0001)
+		_apply_ambiente_parameters()
+		if stop_when_zero and clamped_target <= 0.0 and ambiente_lluvia_player.has_method("stop"):
+			ambiente_lluvia_player.stop()
+		return
+
+	_lluvia_tween = create_tween()
+	_lluvia_tween.tween_method(
+		func(v: float) -> void:
+			_lluvia_env_linear = maxf(v, 0.0001)
+			_apply_ambiente_parameters(),
+		maxf(_lluvia_env_linear, 0.0001),
+		maxf(clamped_target, 0.0001),
+		duration
+	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+	if stop_when_zero and clamped_target <= 0.0:
+		_lluvia_tween.finished.connect(func() -> void:
+			if ambiente_lluvia_player and ambiente_lluvia_player.has_method("stop"):
+				ambiente_lluvia_player.stop()
+		)
+
+
+func _start_lluvia_envelope(fade_in: float) -> void:
+	if ambiente_lluvia_player == null:
+		return
+
+	_kill_tween(_lluvia_tween)
+	var dur_in := lluvia_fade_in if fade_in < 0.0 else maxf(fade_in, 0.0)
+
+	_lluvia_env_linear = 0.0001
+	_apply_ambiente_parameters()
+	if ambiente_lluvia_player.has_method("play"):
+		ambiente_lluvia_player.play()
+
+	_lluvia_tween = create_tween()
+	if lluvia_adsr_enabled:
+		var atk := maxf(lluvia_attack, 0.01)
+		var dec := maxf(lluvia_decay, 0.01)
+		var sus_lin := clampf(lluvia_sustain, 0.0001, 1.0)
+		_lluvia_tween.tween_method(
+			func(v: float) -> void:
+				_lluvia_env_linear = maxf(v, 0.0001)
+				_apply_ambiente_parameters(),
+			0.0001,
+			1.0,
+			atk
+		).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		_lluvia_tween.tween_method(
+			func(v: float) -> void:
+				_lluvia_env_linear = maxf(v, 0.0001)
+				_apply_ambiente_parameters(),
+			1.0,
+			sus_lin,
+			dec
+		).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	else:
+		if dur_in <= 0.0:
+			_lluvia_env_linear = 1.0
+			_apply_ambiente_parameters()
+			return
+		_lluvia_tween.tween_method(
+			func(v: float) -> void:
+				_lluvia_env_linear = maxf(v, 0.0001)
+				_apply_ambiente_parameters(),
+			0.0001,
+			1.0,
+			dur_in
+		).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+
+func _stop_lluvia_envelope(fade_out: float) -> void:
+	if ambiente_lluvia_player == null:
+		return
+
+	_kill_tween(_lluvia_tween)
+	var dur_out := lluvia_release if lluvia_adsr_enabled else (lluvia_fade_out if fade_out < 0.0 else maxf(fade_out, 0.0))
+
+	if dur_out <= 0.0:
+		_lluvia_env_linear = 0.0001
+		_apply_ambiente_parameters()
+		if ambiente_lluvia_player.has_method("stop"):
+			ambiente_lluvia_player.stop()
+		return
+
+	_lluvia_tween = create_tween()
+	_lluvia_tween.tween_method(
+		func(v: float) -> void:
+			_lluvia_env_linear = maxf(v, 0.0001)
+			_apply_ambiente_parameters(),
+		maxf(_lluvia_env_linear, 0.0001),
+		0.0001,
+		dur_out
+	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	_lluvia_tween.finished.connect(func() -> void:
+		if ambiente_lluvia_player and ambiente_lluvia_player.has_method("stop"):
+			ambiente_lluvia_player.stop()
+	)
+
 
 func _get_crujidos_panner() -> AudioEffectPanner:
 	var bus_idx := AudioServer.get_bus_index(crujidos_bus_name)
@@ -192,6 +428,7 @@ func _loop_stingers(loop_id: int) -> void:
 		if ambiente_stingers_player and ambiente_stingers_player.stream:
 			ambiente_stingers_player.play()
 
+
 # --- Snapshots ---
 # Crea y/o devuelve un pasabaja para el Snapshot de Pausa
 func _get_pause_lowpass(bus_idx: int) -> AudioEffectLowPassFilter:
@@ -224,6 +461,7 @@ func _tween_pause(bus_idx: int, target_db: float, target_hz: float) -> void:
 			0.25								# 4. Duración en segundos
 		)
 
+
 func play_pause_snapshot() -> void:
 	var bus_idx := AudioServer.get_bus_index(ambiente_bus_name)
 	if bus_idx == -1:
@@ -237,6 +475,7 @@ func stop_pause_snapshot() -> void:
 	if bus_idx == -1:
 		return
 	_tween_pause(bus_idx, _saved_ambiente_db, normal_lowpass_hz)
+
 
 # --- Parámetros globales ---
 func set_global_tormenta(new_value: float) -> void:
@@ -254,6 +493,7 @@ func _apply_ambiente_parameters() -> void:
 		var rain_db := remap(tormenta, 0.0, 3.0, -24.0, 0.0)
 		if cobertura > 0.5:
 			rain_db -= 8.0
+		rain_db += linear_to_db(maxf(_lluvia_env_linear, 0.0001))
 		ambiente_lluvia_player.volume_db = rain_db
 
 	if ambiente_crujidos_player and "volume_db" in ambiente_crujidos_player:
