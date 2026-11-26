@@ -67,6 +67,7 @@ var _lluvia_env_linear: float = 1.0
 @export var normal_lowpass_hz: float = 20500.0
 
 var _saved_ambiente_db: float = 0.0
+var _saved_low_pass: float = 20500.0
 var _pause_tween: Tween
 
 
@@ -468,6 +469,9 @@ func play_pause_snapshot() -> void:
 	if bus_idx == -1:
 		return
 	_saved_ambiente_db = AudioServer.get_bus_volume_db(bus_idx)
+	var lp := _get_pause_lowpass(bus_idx)
+	if lp:
+		_saved_low_pass = lp.cutoff_hz
 	_tween_pause(bus_idx, pause_ambiente_db, pause_lowpass_hz)
 
 
@@ -475,7 +479,7 @@ func stop_pause_snapshot() -> void:
 	var bus_idx := AudioServer.get_bus_index(ambiente_bus_name)
 	if bus_idx == -1:
 		return
-	_tween_pause(bus_idx, _saved_ambiente_db, normal_lowpass_hz)
+	_tween_pause(bus_idx, _saved_ambiente_db, _saved_low_pass)
 
 
 # --- Parámetros globales ---

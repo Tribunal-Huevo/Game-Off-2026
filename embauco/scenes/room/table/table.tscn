@@ -805,6 +805,7 @@ visible = false
 [node name="AnimatorManzanas" type="AnimationPlayer" parent="Manzanas" unique_id=578572970]
 libraries/ = SubResource("AnimationLibrary_0b60g")
 
+[connection signal="manzanas_setup" from="." to="Manzanas" method="_on_table_manzanas_setup"]
 [connection signal="turn_resolved" from="." to="Manzanas" method="_on_table_turn_resolved"]
 [connection signal="radio_start" from="Radio" to="." method="_on_radio_radio_start"]
 [connection signal="roll_finished" from="Dados/Dice/D8" to="." method="_on_d_8_roll_finished"]

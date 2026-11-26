@@ -7,13 +7,16 @@ var _current_state: GameStates
 
 var _die_result: Card.Palos
 var _mammon_revealed_palo: Card.Palos
+var initialized := false
 
 signal draw_step(mammon_hand: Hand, player_hand: Hand)
+signal draw_setup(mammon_hand: Hand, player_hand: Hand)
 signal die_step
 signal mammon_step(die_result: Card.Palos)
 signal player_step
 signal table_step(die_result: Card.Palos, mammon_revealed_palo: Card.Palos)
 signal game_finished
+signal table_setup
 
 enum GameStates {
 	DRAW_CARD,
@@ -25,11 +28,26 @@ enum GameStates {
 	PILLAO_TOLAI,
 }
 
+# Iniciar el setup temporal para probar
+# no se puedeaqui porque el resto no ha cargado
+#func _ready() -> void:
+	#_setup()
+
+
+
+func _setup() -> void:
+	table_setup.emit()
+	draw_setup.emit(mammon_hand, player_hand)
+
 # HACK temporal para probar
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("mammon_draws"):
-		_current_state = GameStates.DRAW_CARD
-		_next_step()
+	if  event.is_action_pressed("mammon_draws") && (_current_state != GameStates.GAME_FINISHED):
+		if !initialized:
+			initialized = true
+			_setup()
+		#else:
+			#_current_state = GameStates.DRAW_CARD
+			#_next_step()
 
 
 func _next_step() -> void:
@@ -44,6 +62,7 @@ func _next_step() -> void:
 		GameStates.PLAYER_PLAYS:
 			_player_step()
 		GameStates.CARDS_PLAYED:
+			print("")
 			_table_step()
 		GameStates.GAME_FINISHED:
 			_table_step()
@@ -98,3 +117,21 @@ func _on_table_table_step_ended() -> void:
 	# TODO Gestionar si se gana / pierde
 	_current_state = GameStates.DRAW_CARD
 	_next_step()
+
+
+func _on_deck_draw_setup_ended() -> void:
+	# TODO Continuar, por ejemplo si teníamos que esperar a alguna animación
+	_current_state = GameStates.ROLL_DIE
+	_next_step()
+
+
+func _on_table_round_finished(player_won: bool) -> void:
+	# TODO Meter animaciones y/o transiuciones y seguir con la siguiente ronda
+	_setup()
+
+
+func _on_table_match_finished(player_won: bool) -> void:
+	# TODO Transición a vídeo, historia, texto o animación final
+	print("\n************\nFIN PARTIDA. ¿Ha ganado el jugador?: ", player_won)
+	_current_state = GameStates.GAME_FINISHED
+	game_finished.emit()

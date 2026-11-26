@@ -21,6 +21,7 @@ signal radio_start
 signal turn_resolved(player_score: int, mammon_score: int, player_won: bool, player_lives: int, mammon_lives: int)
 signal round_finished(player_won: bool)
 signal match_finished(player_won: bool)
+signal manzanas_setup
 
 var player_lives := VIDAS_INICIALES
 var mammon_lives := VIDAS_INICIALES
@@ -110,10 +111,7 @@ func next_turn() -> void:
 		return
 
 	# Limpiamos las filas antes de que el gestor empiece el siguiente robo.
-	for row in [fila_mammon, fila_jugador]:
-		for card in row.get_children():
-			row.remove_child(card)
-			card.queue_free()
+	_clear_table()
 
 	# Solo recuperamos las vidas cuando empieza otra ronda.
 	if player_lives == 0 or mammon_lives == 0:
@@ -123,6 +121,11 @@ func next_turn() -> void:
 	_state = State.PLAYING
 	table_step_ended.emit()
 
+func _clear_table() -> void:
+	for row in [fila_mammon, fila_jugador]:
+		for card in row.get_children():
+			row.remove_child(card)
+			card.queue_free()
 
 func _on_radio_radio_start() -> void:
 	emit_signal("radio_start")
@@ -158,9 +161,20 @@ func _on_animator_manzanas_animation_finished(anim_name: StringName) -> void:
 		var match_ended := player_rounds == RONDAS_PARA_GANAR or mammon_rounds == RONDAS_PARA_GANAR
 		_state = State.MATCH_FINISHED if match_ended else State.TURN_FINISHED
 		# Cuando se termine la ronda, el gamemanager debería hacer un fade o algo, transicionar a la siguiente partida y prepararlo de nuevo
-		if round_ended:
-			round_finished.emit(player_won)
-		if match_ended:
+		if match_ended: # Si termina la partida, en principio el fin de ronda ya no nos importa
 			match_finished.emit(player_won)
+		elif round_ended:
+			round_finished.emit(player_won)
 		else:
 			next_turn()
+
+func _on_game_manager_table_setup() -> void:
+	# Limpiamos la mesa
+	_clear_table()
+	# Reseteamos Vidas
+	player_lives = VIDAS_INICIALES
+	mammon_lives = VIDAS_INICIALES
+	_state = State.PLAYING
+	# Reseteamos manzanas
+	manzanas_setup.emit()
+	print("\n************\nSETUP MESA:\nRondas Player: ", player_rounds, "\nRondas Mammon: ", mammon_rounds, "\n************\n")

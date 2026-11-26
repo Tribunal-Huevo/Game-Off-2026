@@ -5,7 +5,6 @@ extends Node3D
 func _ready() -> void:
 	manzanas_animator.play("RESET")
 
-
 func _on_table_turn_resolved(player_score: int, mammon_score: int, player_won: bool, player_lives: int, mammon_lives: int) -> void:
 	if player_won :
 		match mammon_lives :
@@ -23,3 +22,6 @@ func _on_table_turn_resolved(player_score: int, mammon_score: int, player_won: b
 				manzanas_animator.play("BocadoPlayer_2")
 			0:
 				manzanas_animator.play("BocadoPlayer_3")
+
+func _on_table_manzanas_setup() -> void:
+	manzanas_animator.play("RESET")
