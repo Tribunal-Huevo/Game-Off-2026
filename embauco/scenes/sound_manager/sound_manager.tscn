@@ -123,9 +123,8 @@ bus = &"SFX_Ambient"
 stream = SubResource("AudioStreamRandomizer_t06y3")
 volume_db = 9.0
 max_polyphony = 2
-bus = &"SFX_Ambient"
 
 [node name="AmbienteStingers" type="AudioStreamPlayer" parent="Godot_Audio_Backend" unique_id=478770955]
 stream = SubResource("AudioStreamRandomizer_exgsr")
 max_polyphony = 2
-bus = &"SFX_Ambient"
+bus = &"Crujidos"

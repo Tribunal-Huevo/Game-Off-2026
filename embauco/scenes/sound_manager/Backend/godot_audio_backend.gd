@@ -63,6 +63,7 @@ var _lluvia_env_linear: float = 1.0
 # Snapshot
 @export var pause_ambiente_db: float = -4.0
 @export var pause_lowpass_hz: float = 528.0
+@export var cobertura_lowpass_hz: float = 1500.0
 @export var normal_lowpass_hz: float = 20500.0
 
 var _saved_ambiente_db: float = 0.0
@@ -493,6 +494,10 @@ func _apply_ambiente_parameters() -> void:
 		var rain_db := remap(tormenta, 0.0, 3.0, -24.0, 0.0)
 		if cobertura > 0.5:
 			rain_db -= 8.0
+			var bus_idx := AudioServer.get_bus_index(ambiente_bus_name)
+			if bus_idx == -1:
+				return
+			_tween_pause(bus_idx, 0, cobertura_lowpass_hz)
 		rain_db += linear_to_db(maxf(_lluvia_env_linear, 0.0001))
 		ambiente_lluvia_player.volume_db = rain_db
 

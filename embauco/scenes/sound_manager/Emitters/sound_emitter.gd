@@ -4,10 +4,6 @@ class_name SoundEmitter
 @export var godot_player_3d: AudioStreamPlayer3D
 @export var godot_player_2d: AudioStreamPlayer
 
-
-
-
-
 func play() -> void:
 	if godot_player_3d and godot_player_3d.stream:
 		godot_player_3d.play()
