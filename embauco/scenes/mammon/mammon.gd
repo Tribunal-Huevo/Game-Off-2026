@@ -33,13 +33,13 @@ func _ready():
 	animationPlayerRightHand.play("RESET")
 	animationPlayerLeftHand.play("RESET")
 	animationPlayerPepo.play("RESET")
-	deactivate_ai()
+	#deactivate_ai() lo sustituyo porque si no emitiría una señal de end step
+	behaviour_tree.enabled = false
 
 
 func _on_game_manager_mammon_step(die_result: Card.Palos) -> void:
 	activate_ai()
 	_referecePalo = die_result
-	mammon_ya_ha_jugado_temp()
 
 
 # HACK PROVISIONAL
@@ -66,6 +66,7 @@ func activate_ai() -> void:
 #Desactiva la ejecución del behaviour tree
 func deactivate_ai() -> void:
 	behaviour_tree.enabled = false
+	mammon_ya_ha_jugado_temp()
 	
 func _process(_delta: float) -> void:
 	if (acction != Action.waiting) || (acction != Action.clueless):
