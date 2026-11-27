@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://oelbq2owrwjj" path="res://scenes/sound_manager/Emitters/Emitter3D.tscn" id="16_1d7ul"]
 [ext_resource type="AudioStream" uid="uid://c10vc84ocsf44" path="res://assets/audio/SFX/Rayos/ThunderOutdoor/ThunderOutdoor-01.wav" id="17_ycsbn"]
 [ext_resource type="AudioStream" uid="uid://cxl43symlfoe" path="res://assets/audio/SFX/Rayos/ThunderOutdoor/ThunderOutdoor-03.wav" id="19_ikwwy"]
+[ext_resource type="PackedScene" uid="uid://cxjocjark6m38" path="res://resources/Text/UI.tscn" id="19_ks4rp"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8w0r3"]
 size = Vector3(6.791603, 11.766892, 6.356016)
@@ -463,6 +464,8 @@ godot_player_3d = NodePath("AudioStreamPlayer3D")
 stream = SubResource("AudioStreamRandomizer_0k7eq")
 unit_size = 100.0
 bus = &"SFX_Ambient"
+
+[node name="Control" parent="." unique_id=1330137095 instance=ExtResource("19_ks4rp")]
 
 [connection signal="die_step" from="GameManager" to="Environment/Table" method="_on_game_manager_die_step"]
 [connection signal="draw_step" from="GameManager" to="Deck" method="_on_game_manager_draw_step"]

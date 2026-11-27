@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cxjocjark6m38"]
+
+[ext_resource type="Script" uid="uid://b3wst18rw3dqr" path="res://resources/Text/label.gd" id="1_o4r8q"]
+[ext_resource type="Texture2D" uid="uid://bn1tw6t5aeyrj" path="res://assets/sprites/text/BotonBasico.png" id="2_ivhf6"]
+
+[node name="Control" type="Control" unique_id=1330137095]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=990820551]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=884006066]
+offset_left = 70.26416
+offset_top = 335.0
+offset_right = 1099.0
+offset_bottom = 641.0
+script = ExtResource("1_o4r8q")
+
+[node name="BotonBasico" type="Sprite2D" parent="." unique_id=436209110]
+position = Vector2(577.5, 527.5)
+scale = Vector2(1.43375, 1.235)
+texture = ExtResource("2_ivhf6")
