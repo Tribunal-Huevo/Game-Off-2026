@@ -42,11 +42,6 @@ func _on_game_manager_mammon_step(die_result: Card.Palos) -> void:
 	_referecePalo = die_result
 
 
-# HACK PROVISIONAL
-func mammon_ya_ha_jugado_temp():
-	var revealed_palo := Card.Palos.OROS
-	step_ended.emit(revealed_palo)
-
 
 func _on_thunder_thunder_start() -> void:
 	# Se distrae solo si no está en proceso de colocar una carta
@@ -63,10 +58,10 @@ func _on_table_radio_start() -> void:
 func activate_ai() -> void:
 	behaviour_tree.enabled = true
 
-#Desactiva la ejecución del behaviour tree
+#Desactiva la ejecución del behaviour tree y manda señal de fin de turno
 func deactivate_ai() -> void:
 	behaviour_tree.enabled = false
-	mammon_ya_ha_jugado_temp()
+	step_ended.emit(_referecePalo)
 	
 func _process(_delta: float) -> void:
 	if (acction != Action.waiting) || (acction != Action.clueless):
@@ -135,7 +130,8 @@ func play_bluf_reveal() -> void:
 			if children[index[i]].palo == maxPalo && children[index[i]].value < minCardValue:
 				minCard = i
 				minCardValue = children[index[i]].value
-		
+				
+		_referecePalo = children[index[minCard]].palo
 		hand.play_card_mammon(children[index[minCard]], true)
 		index.remove_at(minCard)
 		
@@ -211,6 +207,7 @@ func play_reveal_all_in() -> void:
 				minCard = i
 				minCardValue = children[index[i]].value
 		#juega la carta revelada y la quita de la lista de indices a jugar
+		_referecePalo = children[index[minCard]].palo
 		hand.play_card_mammon(children[index[minCard]], true)
 		index.remove_at(minCard)
 		
@@ -281,6 +278,7 @@ func play_reveal_conservative() -> void:
 				minCard = i
 				minCardValue = children[index[i]].value
 		#juega la carta revelada y la quita de la lista de indices a jugar
+		_referecePalo = children[index[minCard]].palo
 		hand.play_card_mammon(children[index[minCard]], true)
 		index.remove_at(minCard)
 		
