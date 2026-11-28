@@ -8,10 +8,6 @@
 
 config_version=5
 
-[Fmod]
-
-General/banks_path="res://assets/FMOD_Banks/Desktop"
-
 [application]
 
 config/name="Embauco"
@@ -34,14 +30,6 @@ BeehaveGlobalDebugger="*uid://bl3ma400hpvsh"
 window/size/mode=3
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
-
-[dotnet]
-
-project/assembly_name="Embauco"
-
-[editor_plugins]
-
-enabled=PackedStringArray("res://addons/Todo_Manager/plugin.cfg", "res://addons/beehave/plugin.cfg", "res://addons/fmod/plugin.cfg")
 
 [input]
 
