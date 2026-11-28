@@ -171,6 +171,7 @@ layout_mode = 1
 [node name="LoadingScreen" parent="." unique_id=1500337312 instance=ExtResource("8_wx5ss")]
 visible = false
 layout_mode = 1
+anchors_preset = 15
 next_scene_path = "uid://o2xwd4a126ke"
 
 [connection signal="mouse_entered" from="Buttons/PlayButton" to="." method="_on_play_button_mouse_entered"]

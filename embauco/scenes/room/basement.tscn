@@ -416,9 +416,6 @@ stream = SubResource("AudioStreamRandomizer_0k7eq")
 unit_size = 100.0
 bus = &"SFX_Ambient"
 
-[node name="UILayer" type="CanvasLayer" parent="." unique_id=297867484]
-visible = false
-
 [connection signal="die_step" from="GameManager" to="Environment/Table" method="_on_game_manager_die_step"]
 [connection signal="draw_setup" from="GameManager" to="Deck" method="_on_game_manager_draw_setup"]
 [connection signal="draw_step" from="GameManager" to="Deck" method="_on_game_manager_draw_step"]

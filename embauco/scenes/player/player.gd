@@ -7,6 +7,9 @@ const MOUSE_SENS: float = 0.01
 @onready var neck: Node3D = $Neck
 @onready var play_cards_button: Button = $UILayer/PlayCardsButton
 
+@export var game_finished_menu: Control
+@export var pause_menu : Control 
+
 @export var anim_player : AnimationPlayer 
 @export var hand: PlayerHand
 
@@ -17,6 +20,9 @@ var is_sitting: bool = false
 
 signal step_ended
 signal fade_black_reached
+
+func _ready() -> void:
+	anim_player.play("in_transition")
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
@@ -109,12 +115,28 @@ func start_room_transition() -> void:
 
 func start_end_transition() -> void:
 	anim_player.play("end_transition")
+
+func start_in_transition() -> void:
+	anim_player.play("in_transition")
 	
 	# Llamado desde el Call Method Track del AnimationPlayer en el momento de negro total
 func _emit_fade_black_reached() -> void:
 	fade_black_reached.emit()
 
 
-func _on_game_manager_game_finished() -> void:
+func _on_game_manager_game_finished(player_won : bool) -> void:
 	# TODO. poner animación/video/transición correspondiente, esta es provisional
 	start_end_transition()
+	if player_won:
+		game_finished_menu.set_tittle("Victory")
+	else:
+		game_finished_menu.set_tittle("Game Over")
+
+
+func _on_animation_player_animation_finished(anim_name: StringName) -> void:
+	if anim_name == "end_transition":
+		if game_finished_menu:
+			game_finished_menu.visible = true
+		if is_instance_valid(pause_menu):
+			pause_menu.queue_free()
+			pause_menu = null

@@ -29,7 +29,7 @@ texture = ExtResource("4_a3fat")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bcmvr"]
 texture = ExtResource("6_75326")
 
-[node name="GameFinished" type="Control" unique_id=1937535549 node_paths=PackedStringArray("settings_menu")]
+[node name="GameFinished" type="Control" unique_id=1937535549 node_paths=PackedStringArray("tittle_label")]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 15
@@ -38,7 +38,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_3lkxh")
-settings_menu = NodePath("")
+tittle_label = NodePath("Label")
 
 [node name="Background" type="ColorRect" parent="." unique_id=1322645007]
 material = SubResource("ShaderMaterial_8tyc6")
@@ -107,4 +107,5 @@ theme_override_styles/disabled = SubResource("StyleBoxTexture_w0kvp")
 theme_override_styles/focus = SubResource("StyleBoxTexture_bcmvr")
 text = "EXIT"
 
+[connection signal="pressed" from="Buttons/RetryButton" to="." method="_on_retry_button_pressed"]
 [connection signal="pressed" from="Buttons/ExitButton" to="." method="_on_exit_button_pressed"]

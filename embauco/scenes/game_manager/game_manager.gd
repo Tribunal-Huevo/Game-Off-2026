@@ -15,7 +15,7 @@ signal die_step
 signal mammon_step(die_result: Card.Palos)
 signal player_step
 signal table_step(die_result: Card.Palos, mammon_revealed_palo: Card.Palos)
-signal game_finished
+signal game_finished(player_won: bool)
 signal table_setup
 
 enum GameStates {
@@ -135,7 +135,7 @@ func _on_table_match_finished(player_won: bool) -> void:
 	# TODO Transición a vídeo, historia, texto o animación final
 	print("\n************\nFIN PARTIDA. ¿Ha ganado el jugador?: ", player_won)
 	_current_state = GameStates.GAME_FINISHED
-	game_finished.emit()
+	game_finished.emit(player_won)
 
 
 func _on_environment_room_changed() -> void:
