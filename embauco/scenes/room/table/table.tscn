@@ -55,7 +55,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.545636, 0.857352, 0.28862196)
 
 [node name="Velas2" parent="MesaBuena" unique_id=522480901 instance=ExtResource("3_bc2ly")]
-transform = Transform3D(0.5590719, 0, 0.8291192, 0, 1, 0, -0.8291192, 0, 0.5590719, -0.7745707, 0.857352, -0.101339504)
+transform = Transform3D(0.5590719, 0, 0.8291192, 0, 1, 0, -0.8291192, 0, 0.5590719, -0.846226, 0.857352, -0.101339504)
 
 [node name="FilaMammon" type="Marker3D" parent="." unique_id=1264514403]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.883, 0)
@@ -68,10 +68,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.883, 0)
 [node name="Dice" type="Node3D" parent="Dados" unique_id=683915530]
 
 [node name="D8" parent="Dados/Dice" unique_id=301408323 instance=ExtResource("5_en8a7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1613105, 0.9129009, 0.49306196)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0148566365, 0.9129009, 0.5533952)
 
 [node name="dice_tray" parent="Dados" unique_id=687388341 instance=ExtResource("8_qgddj")]
-transform = Transform3D(0.23, 0, 0, 0, 0.23, 0, 0, 0, 0.23, 0.1628436, 0.85971, 0.49199325)
+transform = Transform3D(0.23, 0, 0, 0, 0.23, 0, 0, 0, 0.23, 0.017488375, 0.85971, 0.5458644)
 
 [node name="ColisionRegion" type="StaticBody3D" parent="Dados/dice_tray" unique_id=957387577]
 transform = Transform3D(4.347826, 0, 0, 0, 4.347826, 0, 0, 0, 4.347826, -0.7080156, -0.058330536, -0.3035022)
