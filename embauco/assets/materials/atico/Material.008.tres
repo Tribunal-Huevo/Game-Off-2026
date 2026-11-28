@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bysd4f2rmyjkd"]
+
+[resource]
+resource_name = "Material.008"
+transparency = 3
+alpha_hash_scale = 1.0
+alpha_antialiasing_mode = 0
+blend_mode = 1
+cull_mode = 2
+albedo_color = Color(1, 1, 1, 0.19607843)
+roughness = 0.3

@@ -66,3 +66,7 @@ func _on_deck_card_drawn(card: Card, requester: Node) -> void:
 	if requester == self and card != null:
 		_new_card_on_hand(card)
 		_organize_hand()
+
+
+func _on_game_manager_table_setup() -> void:
+	_discard_hand()

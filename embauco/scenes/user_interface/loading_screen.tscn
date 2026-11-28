@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dmj3w26hg57qc"]
+
+[ext_resource type="Script" uid="uid://c3b3v46gjrci4" path="res://scenes/user_interface/loading_screen.gd" id="1_m66k7"]
+
+[node name="LoadingScreen" type="Control" unique_id=520453766]
+layout_mode = 3
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1152.0
+offset_bottom = -648.0
+script = ExtResource("1_m66k7")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1535011657]
+layout_mode = 0
+offset_left = -68.0
+offset_top = -40.0
+offset_right = 1204.0
+offset_bottom = 704.0
+color = Color(0, 0, 0, 1)
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=875281588]
+layout_mode = 0
+offset_left = 464.0
+offset_top = 290.0
+offset_right = 666.0
+offset_bottom = 317.0
+
+[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]

@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dw21u3lbnytus"]
+
+[ext_resource type="Texture2D" uid="uid://b64pv3ajrylqr" path="res://assets/models/atico/Atico_wood_table_diff_1k.jpg" id="1_ja7xw"]
+[ext_resource type="Texture2D" uid="uid://chghbrbtccv3t" path="res://assets/models/atico/Atico_wood_table_nor_gl_1k.png" id="2_j13qa"]
+
+[resource]
+resource_name = "Material.002"
+cull_mode = 2
+albedo_texture = ExtResource("1_ja7xw")
+roughness = 0.5
+normal_enabled = true
+normal_texture = ExtResource("2_j13qa")
+metadata/_gltf_primary_texture_coord = 0

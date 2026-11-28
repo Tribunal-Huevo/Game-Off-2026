@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dvrh6om7hfau0"]
+
+[ext_resource type="Texture2D" uid="uid://cuhwl2r7c878i" path="res://assets/models/atico/Atico_Image_0_10.png" id="1_rc0b8"]
+[ext_resource type="Texture2D" uid="uid://d4vswefuv52v" path="res://assets/models/atico/Atico_Image_1_9.png" id="2_gkcx5"]
+[ext_resource type="Texture2D" uid="uid://dnv37n21citji" path="res://assets/models/atico/Atico_Image_2_8.png" id="3_25nrh"]
+
+[resource]
+resource_name = "Candles_MAT"
+cull_mode = 2
+albedo_texture = ExtResource("1_rc0b8")
+metallic_texture = ExtResource("2_gkcx5")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_gkcx5")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_25nrh")
+ao_enabled = true
+ao_texture = ExtResource("2_gkcx5")
+metadata/_gltf_primary_texture_coord = 0

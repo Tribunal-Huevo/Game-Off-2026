@@ -4,17 +4,18 @@ const _VALUES: Array[int] = [1, 2, 3, 4, 5, 6, 7, 10, 11, 12]
 
 @onready var deck_cards: Node3D = $DeckCards
 @export var _card_generator: CardGenerator
+@export var initial_hand: int = 7
 
 # TODO Posiblemente eliminar @onready var card_spawn: Marker3D = $CardSpawn 
 var _cards: Array[CardData] = []
+var _cards_setup: Array[CardData] = []
 
 signal card_drawn(card: Card, requester: Node)
 signal draw_step_ended
-
+signal draw_setup_ended
 
 func _ready() -> void:
 	_generate_deck()
-
 
 func _handle_draw(hand: Hand) -> void:
 	var card := _draw_card(hand)
@@ -24,15 +25,19 @@ func _handle_draw(hand: Hand) -> void:
 
 
 func _generate_deck() -> void:
-	if _cards: # Array not empty for some reason
+	if not _cards_setup.is_empty():
 		push_error("Posible segunda llamada a _ready / array relleno antes de tiempo")
 		return
-	
+
 	var id := 0
 	for p in Card.Palos.values():
 		for v in _VALUES:
 			id += 1
-			_cards.append(CardData.new_data(id, p, v))
+			_cards_setup.append(CardData.new_data(id, p, v))
+	
+
+func reset_deck() -> void:
+	_cards = _cards_setup.duplicate()
 	_cards.shuffle()
 
 
@@ -55,3 +60,12 @@ func _on_game_manager_draw_step(mammon_hand: Hand, player_hand: Hand) -> void:
 
 func _on_mammon_draw_requested(mammon_hand: Node3D) -> void:
 	_handle_draw(mammon_hand)
+
+
+func _on_game_manager_draw_setup(mammon_hand: Hand, player_hand: Hand) -> void:
+	reset_deck()
+	for i in range(initial_hand):
+		_handle_draw(mammon_hand)
+		_handle_draw(player_hand)
+	# Puede que aquí fuera alguna animación y al terminar se emitiera su señal
+	draw_setup_ended.emit()

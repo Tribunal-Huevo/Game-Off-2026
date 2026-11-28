@@ -8,10 +8,6 @@
 
 config_version=5
 
-[Fmod]
-
-General/banks_path="res://assets/FMOD_Banks/Desktop"
-
 [application]
 
 config/name="Embauco"

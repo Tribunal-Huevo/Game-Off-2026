@@ -18,15 +18,17 @@ enum State { PLAYING, REVEALING, TURN_FINISHED, MATCH_FINISHED }
 signal die_step_ended(die_result: Card.Palos)
 signal table_step_ended
 signal radio_start
-signal turn_resolved(player_score: int, mammon_score: int, player_won: bool)
+signal turn_resolved(player_score: int, mammon_score: int, player_won: bool, player_lives: int, mammon_lives: int)
 signal round_finished(player_won: bool)
 signal match_finished(player_won: bool)
+signal manzanas_setup
 
 var player_lives := VIDAS_INICIALES
 var mammon_lives := VIDAS_INICIALES
 var player_rounds := 0
 var mammon_rounds := 0
 var _state := State.PLAYING
+var player_won : bool
 
 
 func _place_card(card: Card, row: Marker3D, card_state: Card.States) -> bool:
@@ -54,15 +56,6 @@ func _on_player_hand_play_card(card: Card) -> void:
 	if _place_card(card, fila_jugador, Card.States.REVEALED):
 			play_card_player_sound_event.play()
 
-
-func _on_mammon_hand_play_card(card: Card, rev: bool = true) -> void:
-	if rev:
-		if _place_card(card, fila_mammon, Card.States.REVEALED):
-			if play_card_mammon_sound_event and play_card_mammon_sound_event.has_method("play"):
-				play_card_mammon_sound_event.play()
-	else:
-		if _place_card(card, fila_mammon, Card.States.UNREVEALED):
-					play_card_mammon_sound_event.play()
 
 
 func _on_d_4_roll_finished(value: Card.Palos) -> void:
@@ -103,28 +96,14 @@ func _resolve_turn() -> void:
 	var player_score := _sum_row(fila_jugador)
 	var mammon_score := _sum_row(fila_mammon)
 	# Si hay empate, Mammon se lleva el turno.
-	var player_won := player_score > mammon_score
+	player_won = player_score > mammon_score
 	if player_won:
 		mammon_lives -= 1
 	else:
 		player_lives -= 1
+	# Aquí meter la animación de la manzana / perder vida y esperar hasta que termine
+	turn_resolved.emit(player_score, mammon_score, player_won, player_lives, mammon_lives)
 
-	var round_ended := player_lives == 0 or mammon_lives == 0
-	if round_ended:
-		if player_won:
-			player_rounds += 1
-		else:
-			mammon_rounds += 1
-
-	var match_ended := player_rounds == RONDAS_PARA_GANAR or mammon_rounds == RONDAS_PARA_GANAR
-	_state = State.MATCH_FINISHED if match_ended else State.TURN_FINISHED
-	turn_resolved.emit(player_score, mammon_score, player_won)
-	if round_ended:
-		round_finished.emit(player_won)
-	if match_ended:
-		match_finished.emit(player_won)
-	else:
-		next_turn()
 
 
 func next_turn() -> void:
@@ -132,10 +111,7 @@ func next_turn() -> void:
 		return
 
 	# Limpiamos las filas antes de que el gestor empiece el siguiente robo.
-	for row in [fila_mammon, fila_jugador]:
-		for card in row.get_children():
-			row.remove_child(card)
-			card.queue_free()
+	_clear_table()
 
 	# Solo recuperamos las vidas cuando empieza otra ronda.
 	if player_lives == 0 or mammon_lives == 0:
@@ -145,6 +121,11 @@ func next_turn() -> void:
 	_state = State.PLAYING
 	table_step_ended.emit()
 
+func _clear_table() -> void:
+	for row in [fila_mammon, fila_jugador]:
+		for card in row.get_children():
+			row.remove_child(card)
+			card.queue_free()
 
 func _on_radio_radio_start() -> void:
 	emit_signal("radio_start")
@@ -155,3 +136,45 @@ func _sum_row(row: Marker3D) -> int:
 	for card: Card in row.get_children():
 		score += card.value
 	return score
+
+
+func _on_mammon_hand_play_card(card: Card, rev: bool) -> void:
+	if rev:
+		if _place_card(card, fila_mammon, Card.States.REVEALED):
+			if play_card_mammon_sound_event and play_card_mammon_sound_event.has_method("play"):
+				play_card_mammon_sound_event.play()
+	else:
+		if _place_card(card, fila_mammon, Card.States.UNREVEALED):
+					play_card_mammon_sound_event.play()
+
+
+# Al terminar la animación que siga la ejecución normal. Conectar con señal y animación
+func _on_animator_manzanas_animation_finished(anim_name: StringName) -> void:
+	if anim_name != "RESET":
+		var round_ended := player_lives == 0 or mammon_lives == 0
+		if round_ended:
+			if player_won:
+				player_rounds += 1
+			else:
+				mammon_rounds += 1
+
+		var match_ended := player_rounds == RONDAS_PARA_GANAR or mammon_rounds == RONDAS_PARA_GANAR
+		_state = State.MATCH_FINISHED if match_ended else State.TURN_FINISHED
+		# Cuando se termine la ronda, el gamemanager debería hacer un fade o algo, transicionar a la siguiente partida y prepararlo de nuevo
+		if match_ended: # Si termina la partida, en principio el fin de ronda ya no nos importa
+			match_finished.emit(player_won)
+		elif round_ended:
+			round_finished.emit(player_won)
+		else:
+			next_turn()
+
+func _on_game_manager_table_setup() -> void:
+	# Limpiamos la mesa
+	_clear_table()
+	# Reseteamos Vidas
+	player_lives = VIDAS_INICIALES
+	mammon_lives = VIDAS_INICIALES
+	_state = State.PLAYING
+	# Reseteamos manzanas
+	manzanas_setup.emit()
+	print("\n************\nSETUP MESA:\nRondas Player: ", player_rounds, "\nRondas Mammon: ", mammon_rounds, "\n************\n")

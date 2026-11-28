@@ -6,6 +6,7 @@ extends Node3D
 @export var animationPlayerPepo: AnimationPlayer
 
 signal step_ended(revealed_palo: Card.Palos)
+signal mamon_play_card(card: Card, rev: bool)
 
 const MAX_LIFE = 3
 const MAX_CARDS = 8
@@ -29,38 +30,17 @@ enum Action{
 }
 
 func _ready():
-	animationPlayerRightHand.play("RightHand")
-	animationPlayerLeftHand.play("LeftHand")
-	animationPlayerPepo.play("Idle")
-	deactivate_ai()
+	animationPlayerRightHand.play("RESET")
+	animationPlayerLeftHand.play("RESET")
+	animationPlayerPepo.play("RESET")
+	#deactivate_ai() lo sustituyo porque si no emitiría una señal de end step
+	behaviour_tree.enabled = false
 
 
 func _on_game_manager_mammon_step(die_result: Card.Palos) -> void:
-	# TODO Añadir nodo de IA de mammón
-	# El nodo recibe la referencia a la mano -> hand: MammonHand
-	# Elige la carta a jugar
-	# Se emite la señal de la mano play_card(card: Card, player: bool)
-	# Modificar señal para mandar array de cartas en lugar de solo una
-	# La mesa recibirá estas cartas boca abajo, y una posible girada
-	# Especificar si se manda una carta revelada
-	#_metodo_provisional()
-	
 	activate_ai()
 	_referecePalo = die_result
-	mammon_ya_ha_jugado_temp()
-	
-	
 
-
-func _metodo_provisional():
-	hand.play_card_temp()
-	mammon_ya_ha_jugado_temp()
-
-
-# HACK PROVISIONAL
-func mammon_ya_ha_jugado_temp():
-	var revealed_palo := Card.Palos.OROS
-	step_ended.emit(revealed_palo)
 
 
 func _on_thunder_thunder_start() -> void:
@@ -78,12 +58,13 @@ func _on_table_radio_start() -> void:
 func activate_ai() -> void:
 	behaviour_tree.enabled = true
 
-#Desactiva la ejecución del behaviour tree
+#Desactiva la ejecución del behaviour tree y manda señal de fin de turno
 func deactivate_ai() -> void:
 	behaviour_tree.enabled = false
+	step_ended.emit(_referecePalo)
 	
 func _process(_delta: float) -> void:
-	if acction != Action.waiting || acction != Action.clueless:
+	if (acction != Action.waiting) || (acction != Action.clueless):
 		match acction:
 			Action.Action_bluf_play_bf:
 				print("Bluff play")
@@ -149,7 +130,8 @@ func play_bluf_reveal() -> void:
 			if children[index[i]].palo == maxPalo && children[index[i]].value < minCardValue:
 				minCard = i
 				minCardValue = children[index[i]].value
-		
+				
+		_referecePalo = children[index[minCard]].palo
 		hand.play_card_mammon(children[index[minCard]], true)
 		index.remove_at(minCard)
 		
@@ -225,6 +207,7 @@ func play_reveal_all_in() -> void:
 				minCard = i
 				minCardValue = children[index[i]].value
 		#juega la carta revelada y la quita de la lista de indices a jugar
+		_referecePalo = children[index[minCard]].palo
 		hand.play_card_mammon(children[index[minCard]], true)
 		index.remove_at(minCard)
 		
@@ -295,6 +278,7 @@ func play_reveal_conservative() -> void:
 				minCard = i
 				minCardValue = children[index[i]].value
 		#juega la carta revelada y la quita de la lista de indices a jugar
+		_referecePalo = children[index[minCard]].palo
 		hand.play_card_mammon(children[index[minCard]], true)
 		index.remove_at(minCard)
 		
