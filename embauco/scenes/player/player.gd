@@ -7,14 +7,16 @@ const MOUSE_SENS: float = 0.01
 @onready var neck: Node3D = $Neck
 @onready var play_cards_button: Button = $UILayer/PlayCardsButton
 
+@export var anim_player : AnimationPlayer 
 @export var hand: PlayerHand
+
 
 # The chair manages the seated state and horizontal look while seated.
 var current_chair: StaticBody3D = null
 var is_sitting: bool = false
 
 signal step_ended
-
+signal fade_black_reached
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
@@ -101,3 +103,18 @@ func _on_play_cards_button_pressed() -> void:
 	hand.end_player_step()
 	play_cards_button.visible = false
 	step_ended.emit()
+
+func start_room_transition() -> void:
+	anim_player.play("room_transition")
+
+func start_end_transition() -> void:
+	anim_player.play("end_transition")
+	
+	# Llamado desde el Call Method Track del AnimationPlayer en el momento de negro total
+func _emit_fade_black_reached() -> void:
+	fade_black_reached.emit()
+
+
+func _on_game_manager_game_finished() -> void:
+	# TODO. poner animación/video/transición correspondiente, esta es provisional
+	start_end_transition()

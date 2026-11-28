@@ -16,6 +16,7 @@ uniform sampler2D screen_texture : hint_screen_texture; // lo necesitamos para p
 uniform float pixel_size : hint_range(0.0, 20.0, 0.1); // Rango(inicio, fin, steps)
 uniform float color_level : hint_range(0.0, 100.0, 1.0); 
 uniform vec2 gamma; // Intensidad de los colores. (x -> Luces) (y -> sombras)
+uniform float fade : hint_range(0.0, 1.0) = 0.0; // Para el fade a negro
 
 void vertex() {
 	// Posiciona el Quad siempre enfrente de la pantalla porque mantiene las coordenadas X e Y iguales pero le metemos a la Z 1.0
@@ -67,7 +68,9 @@ void fragment() {
 	// Así asignamos la textura de la pantalla, para verla igual que la veríamos sin modificar nada de sus coordenadas UV
 	// vec4 color = texture(screen_texture, SCREEN_UV);
 	
+	// 5º Fade progresivo a negro (0.0 = normal, 1.0 = negro total)
+	color.rgb = mix(color.rgb, vec3(0.0), fade);
+
 	ALBEDO = color.rgb;
-	ALPHA = color.a;	
-	//ALPHA = 1.0;
+	ALPHA = color.a;
 }

@@ -1,0 +1,113 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://bgu2tenqbc7s"
+path="res://.godot/imported/Atico.glb-9204a0aebba91d187c1c2d70feb0ec06.scn"
+
+[deps]
+
+source_file="res://assets/models/atico/Atico.glb"
+dest_files=["res://.godot/imported/Atico.glb-9204a0aebba91d187c1c2d70feb0ec06.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=true
+meshes/generate_lods=true
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=true
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"materials": {
+"Barrel_New": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/atico/Barrel_New.tres",
+"use_external/path": "uid://f6pbyi0wrq6h"
+},
+"Candles_Fire_MAT": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/atico/Candles_Fire_MAT.tres",
+"use_external/path": "uid://b8o07t8igsd80"
+},
+"Candles_MAT": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/atico/Candles_MAT.tres",
+"use_external/path": "uid://dvrh6om7hfau0"
+},
+"CrateClosed.001": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/atico/CrateClosed.001.tres",
+"use_external/path": "uid://bje4r4i7dwxrr"
+},
+"Material": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/atico/Material.tres",
+"use_external/path": "uid://bgy4qc1ynyiki"
+},
+"Material.002": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/atico/Material.002.tres",
+"use_external/path": "uid://dw21u3lbnytus"
+},
+"Material.003": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/atico/Material.003.tres",
+"use_external/path": "uid://bebwjk14ur1gt"
+},
+"Material.006": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/atico/Material.006.tres",
+"use_external/path": "uid://ciwaxbe573w55"
+},
+"Material.008": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/atico/Material.008.tres",
+"use_external/path": "uid://bysd4f2rmyjkd"
+},
+"Oro envejecido - Monedas": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/atico/Oro envejecido - Monedas.tres",
+"use_external/path": "uid://crnh1671lkxaw"
+},
+"Wick_MAT": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/atico/Wick_MAT.tres",
+"use_external/path": "uid://bvw0jde6opewt"
+},
+"WoodPile": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/atico/WoodPile.tres",
+"use_external/path": "uid://don1vytuv76cn"
+},
+"mat_bounty": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/atico/mat_bounty.tres",
+"use_external/path": "uid://o7yxj3qclgm5"
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=1
+gltf/texture_map_mode=1

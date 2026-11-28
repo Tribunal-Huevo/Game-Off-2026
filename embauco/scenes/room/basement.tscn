@@ -6,8 +6,10 @@
 [ext_resource type="PackedScene" uid="uid://do0wrepmsmmsk" path="res://scenes/mammon/mammon.tscn" id="3_1qy25"]
 [ext_resource type="PackedScene" uid="uid://b7en6lnjofih0" path="res://assets/models/basement/SotanoMejor.glb" id="3_tlscr"]
 [ext_resource type="PackedScene" uid="uid://cbeeus1htlnr6" path="res://scenes/player/player.tscn" id="3_xj15e"]
+[ext_resource type="Script" uid="uid://b6560ghj64oir" path="res://scenes/room/room_controller.gd" id="3_ysb3j"]
 [ext_resource type="PackedScene" uid="uid://frmhkdvuqk6f" path="res://scenes/room/hand/hand.tscn" id="4_1vij6"]
 [ext_resource type="Script" uid="uid://cqqm4hi5dsgap" path="res://scenes/room/cobertura_controller.gd" id="4_vf4r2"]
+[ext_resource type="PackedScene" uid="uid://bgu2tenqbc7s" path="res://assets/models/atico/Atico.glb" id="4_ycsbn"]
 [ext_resource type="PackedScene" uid="uid://xyjqb03innm5" path="res://scenes/cards/card_generator.tscn" id="5_tycko"]
 [ext_resource type="PackedScene" uid="uid://dajwth8fw35n2" path="res://scenes/cards/deck/deck.tscn" id="6_roefk"]
 [ext_resource type="PackedScene" uid="uid://b5yef0a0ojum1" path="res://scenes/cards/card.tscn" id="6_xj15e"]
@@ -22,22 +24,6 @@
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8w0r3"]
 size = Vector3(6.791603, 11.766892, 6.356016)
-
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xlnlo"]
-sky_top_color = Color(0.13402653, 0.20866132, 0.56224793, 1)
-sky_horizon_color = Color(0.11949024, 0.19083086, 0.2590184, 1)
-sky_curve = 0.2522688
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-
-[sub_resource type="Sky" id="Sky_iym5g"]
-sky_material = SubResource("ProceduralSkyMaterial_xlnlo")
-
-[sub_resource type="Environment" id="Environment_62ufc"]
-background_mode = 2
-background_color = Color(0.00011382803, 0.00011382803, 0.00011382803, 1)
-background_energy_multiplier = 0.4
-sky = SubResource("Sky_iym5g")
-glow_intensity = 0.35
 
 [sub_resource type="Animation" id="Animation_ycsbn"]
 length = 0.001
@@ -158,6 +144,22 @@ _data = {
 &"thunder_animation_3": SubResource("Animation_k55fi")
 }
 
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xlnlo"]
+sky_top_color = Color(0.13402653, 0.20866132, 0.56224793, 1)
+sky_horizon_color = Color(0.11949024, 0.19083086, 0.2590184, 1)
+sky_curve = 0.2522688
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_iym5g"]
+sky_material = SubResource("ProceduralSkyMaterial_xlnlo")
+
+[sub_resource type="Environment" id="Environment_62ufc"]
+background_mode = 2
+background_color = Color(0.00011382803, 0.00011382803, 0.00011382803, 1)
+background_energy_multiplier = 0.4
+sky = SubResource("Sky_iym5g")
+glow_intensity = 0.35
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_roefk"]
 albedo_color = Color(0.27839726, 0.073209606, 0.09352485, 1)
 
@@ -184,99 +186,50 @@ script = ExtResource("1_ncac1")
 mammon_hand = NodePath("../MammonHand")
 player_hand = NodePath("../PlayerHand")
 
-[node name="Environment" type="Node" parent="." unique_id=865137328]
+[node name="Environment" type="Node" parent="." unique_id=865137328 node_paths=PackedStringArray("atico_environment", "sotano_environment", "player")]
+script = ExtResource("3_ysb3j")
+atico_environment = NodePath("Atico")
+sotano_environment = NodePath("Sotano")
+player = NodePath("../Player")
 
-[node name="SotanoMejor" parent="Environment" unique_id=976511449 instance=ExtResource("3_tlscr")]
-transform = Transform3D(-0.79, 0, 1.1928668e-07, 0, 0.79, 0, -1.1928668e-07, 0, -0.79, -0.62132764, -0.24651676, -0.46721178)
-
-[node name="Area3D" type="Area3D" parent="Environment/SotanoMejor" unique_id=2033127567]
-script = ExtResource("4_vf4r2")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/SotanoMejor/Area3D" unique_id=243810571]
-transform = Transform3D(0.9999229, 0, 5.8406613e-12, 0, 0.9999229, 0, -5.8406613e-12, 0, 0.9999229, -0.6801363, 3.445467, -0.64413416)
-shape = SubResource("BoxShape3D_8w0r3")
-debug_color = Color(2.8637796e-06, 0.6512994, 0.011511143, 0.42)
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=92136959]
-environment = SubResource("Environment_62ufc")
-
-[node name="Luces" type="Node" parent="Environment" unique_id=1181045371]
-
-[node name="ThunderLight" type="DirectionalLight3D" parent="Environment/Luces" unique_id=366854768]
-transform = Transform3D(0.99123853, 0.106481686, 0.07815303, -0.1267269, 0.9334954, 0.33544973, -0.037236236, -0.34241483, 0.9388107, 0, 0, 0)
-light_energy = 0.0
-shadow_enabled = true
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Environment/Luces/ThunderLight" unique_id=381700425]
-libraries/ = SubResource("AnimationLibrary_gu5c1")
-
-[node name="VelaMesa1" type="OmniLight3D" parent="Environment/Luces" unique_id=340695089]
-transform = Transform3D(-0.5820525, -0.63371974, 0.50952345, -2.424853e-08, 0.6266036, 0.7793381, -0.8131512, 0.45361573, -0.36471623, -0.35255688, 1.5080168, 0.5405127)
-light_color = Color(0.99999684, 0.7369529, 0.34770235, 1)
-light_energy = 0.554
-light_size = 0.259
-light_specular = 0.36
-light_bake_mode = 1
-shadow_enabled = true
-omni_range = 2.24
-omni_attenuation = 2.0
-
-[node name="VelaMesa2" type="OmniLight3D" parent="Environment/Luces" unique_id=261642230]
-transform = Transform3D(-0.5820525, -0.63371974, 0.50952345, -2.424853e-08, 0.6266036, 0.7793381, -0.8131512, 0.45361573, -0.36471623, 0.20630994, 1.5080168, -0.69725525)
-light_color = Color(0.99999684, 0.7369529, 0.34770235, 1)
-light_energy = 0.554
-light_size = 0.259
-light_specular = 0.36
-light_bake_mode = 1
-omni_range = 2.24
-omni_attenuation = 2.0
-
-[node name="SotanoNuevo" type="Node" parent="Environment/Luces" unique_id=576243534]
-
-[node name="OmniLight3D10" type="OmniLight3D" parent="Environment/Luces/SotanoNuevo" unique_id=1991124731]
-transform = Transform3D(-0.07553443, 0.20289497, -0.9762829, -0.63371974, 0.7461521, 0.20409882, 0.7698661, 0.6341062, 0.07221838, 1.6567189, 1.0790917, 1.9389348)
-light_color = Color(0.99999684, 0.7369529, 0.34770235, 1)
-light_energy = 0.073
-light_size = 0.259
-light_specular = 0.36
-light_bake_mode = 1
-omni_range = 1.162
-omni_attenuation = 2.351
-
-[node name="SpotLight3D" type="SpotLight3D" parent="Environment/Luces/SotanoNuevo" unique_id=959087413]
-transform = Transform3D(0.52558905, -0.03457568, 0.85003567, -0.8505443, 3.160635e-08, 0.52590346, -0.018183498, -0.9994021, -0.029408127, 1.7162057, 1.564, 0)
+[node name="LuzManoPlayer" type="SpotLight3D" parent="Environment" unique_id=959087413]
+transform = Transform3D(0.5255889, -0.034575686, 0.8500358, -0.8505442, 6.5216994e-08, 0.52590346, -0.018183526, -0.99940205, -0.029408118, 2.07511, 1.9580865, 0.00044581294)
 light_color = Color(0.99999684, 0.7369529, 0.34770235, 1)
 light_energy = 1.244
 light_bake_mode = 1
 distance_fade_begin = 2447.3
 distance_fade_shadow = 215.58
 distance_fade_length = 3243.69
-spot_range = 1.781
+spot_range = 2.9354498
 spot_attenuation = 2.0
 spot_angle = 20.68
 
-[node name="OmniLight3D3" type="OmniLight3D" parent="Environment/Luces/SotanoNuevo" unique_id=395748604]
-transform = Transform3D(-0.5820525, -0.63371974, 0.50952345, -2.424853e-08, 0.6266036, 0.7793381, -0.8131512, 0.45361573, -0.36471623, -2.3578742, 1.2246904, -2.309861)
-light_color = Color(0.99999684, 0.7369529, 0.34770235, 1)
-light_energy = 0.073
-light_size = 0.259
-light_specular = 0.36
-light_bake_mode = 1
-omni_range = 3.77
-omni_attenuation = 2.351
+[node name="AreaCobertura" type="Area3D" parent="Environment" unique_id=2033127567]
+transform = Transform3D(-0.79, 0, 1.1928668e-07, 0, 0.79, 0, -1.1928668e-07, 0, -0.79, -0.62132764, -0.24651676, -0.46721178)
+script = ExtResource("4_vf4r2")
 
-[node name="OmniLight3D4" type="OmniLight3D" parent="Environment/Luces/SotanoNuevo" unique_id=1975172870]
-transform = Transform3D(-0.5820525, -0.63371974, 0.50952345, -2.424853e-08, 0.6266036, 0.7793381, -0.8131512, 0.45361573, -0.36471623, -2.0388732, 0.5343313, -1.7855059)
-light_color = Color(0.99999684, 0.7369529, 0.34770235, 1)
-light_energy = 0.073
-light_size = 0.259
-light_specular = 0.36
-light_bake_mode = 1
-omni_range = 1.162
-omni_attenuation = 2.351
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/AreaCobertura" unique_id=243810571]
+transform = Transform3D(0.9999229, 0, 5.8406613e-12, 0, 0.9999229, 0, -5.8406613e-12, 0, 0.9999229, -0.6801363, 3.445467, -0.64413416)
+shape = SubResource("BoxShape3D_8w0r3")
+debug_color = Color(2.8637796e-06, 0.6512994, 0.011511143, 0.42)
 
-[node name="OmniLight3D5" type="OmniLight3D" parent="Environment/Luces/SotanoNuevo" unique_id=1759790793]
-transform = Transform3D(-0.5820525, -0.63371974, 0.50952345, -2.424853e-08, 0.6266036, 0.7793381, -0.8131512, 0.45361573, -0.36471623, 0.092999175, 1.2960724, -2.3086855)
+[node name="ThunderLight" type="DirectionalLight3D" parent="Environment" unique_id=366854768]
+transform = Transform3D(0.99123853, 0.106481686, 0.07815302, -0.1267269, 0.93349546, 0.33544976, -0.037236236, -0.34241486, 0.9388107, 0, 0, 0)
+light_energy = 0.0
+shadow_enabled = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Environment/ThunderLight" unique_id=381700425]
+libraries/ = SubResource("AnimationLibrary_gu5c1")
+
+[node name="Atico" parent="Environment" unique_id=142297012 instance=ExtResource("4_ycsbn")]
+transform = Transform3D(0.78999996, 0, -1.8835065e-07, 0, 0.78999996, 0, 1.8835065e-07, 0, 0.78999996, -0.62132764, -0.85393065, -0.043842584)
+visible = false
+
+[node name="Luces" type="Node3D" parent="Environment/Atico" unique_id=1384362658]
+transform = Transform3D(0.999999, 0, 1.4210855e-13, 0, 0.999999, 0, -1.4210855e-13, 0, 0.999999, 1.1920929e-07, 0.8005278, 0.58039826)
+
+[node name="OmniLight3D5" type="OmniLight3D" parent="Environment/Atico/Luces" unique_id=91620503]
+transform = Transform3D(0.58205265, 0.6337197, -0.50952345, -2.4248527e-08, 0.6266036, 0.7793381, 0.8131511, -0.45361578, 0.3647163, -0.5141994, 1.5728772, 2.103075)
 light_color = Color(0.99999684, 0.7369529, 0.34770235, 1)
 light_energy = 0.073
 light_size = 0.259
@@ -285,8 +238,73 @@ light_bake_mode = 1
 omni_range = 1.721
 omni_attenuation = 2.351
 
-[node name="OmniLight3D7" type="OmniLight3D" parent="Environment/Luces/SotanoNuevo" unique_id=140701577]
-transform = Transform3D(-0.5820525, -0.63371974, 0.50952345, -2.424853e-08, 0.6266036, 0.7793381, -0.8131512, 0.45361573, -0.36471623, -2.640205, 1.6625055, 2.3707235)
+[node name="OmniLight3D8" type="OmniLight3D" parent="Environment/Atico/Luces" unique_id=860718210]
+transform = Transform3D(0.58205265, 0.6337197, -0.50952345, -2.4248527e-08, 0.6266036, 0.7793381, 0.8131511, -0.45361578, 0.3647163, -3.1194022, 1.9814215, -1.2884103)
+light_color = Color(0.99999684, 0.7369529, 0.34770235, 1)
+light_energy = 0.073
+light_size = 0.259
+light_specular = 0.36
+light_bake_mode = 1
+omni_range = 1.162
+omni_attenuation = 2.351
+
+[node name="OmniLight3D9" type="OmniLight3D" parent="Environment/Atico/Luces" unique_id=1252420715]
+transform = Transform3D(0.58205265, 0.6337197, -0.50952345, -2.4248527e-08, 0.6266036, 0.7793381, 0.8131511, -0.45361578, 0.3647163, -0.7961031, 1.514142, -3.2435803)
+light_color = Color(0.99999684, 0.7369529, 0.34770235, 1)
+light_energy = 0.073
+light_size = 0.259
+light_specular = 0.36
+light_bake_mode = 1
+omni_range = 1.162
+omni_attenuation = 2.351
+
+[node name="Sotano" parent="Environment" unique_id=976511449 instance=ExtResource("3_tlscr")]
+transform = Transform3D(-0.79, 0, 1.1928668e-07, 0, 0.79, 0, -1.1928668e-07, 0, -0.79, -0.62132764, -0.24651676, -0.46721178)
+
+[node name="Luces" type="Node3D" parent="Environment/Sotano" unique_id=2045799514]
+
+[node name="OmniLight3D10" type="OmniLight3D" parent="Environment/Sotano/Luces" unique_id=1991124731]
+transform = Transform3D(0.07553427, -0.2028951, 0.9762828, -0.63371974, 0.7461521, 0.20409882, -0.7698661, -0.63410616, -0.07221857, -2.8843086, 1.7006589, -3.005945)
+light_color = Color(0.99999684, 0.7369529, 0.34770235, 1)
+light_energy = 0.073
+light_size = 0.259
+light_specular = 0.36
+light_bake_mode = 1
+omni_range = 1.162
+omni_attenuation = 2.351
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="Environment/Sotano/Luces" unique_id=395748604]
+transform = Transform3D(0.58205265, 0.6337196, -0.5095234, -2.424853e-08, 0.6266036, 0.7793381, 0.81315106, -0.45361578, 0.3647163, 2.1138604, 1.8819295, 2.2838047)
+light_color = Color(0.99999684, 0.7369529, 0.34770235, 1)
+light_energy = 0.073
+light_size = 0.259
+light_specular = 0.36
+light_bake_mode = 1
+omni_range = 3.77
+omni_attenuation = 2.351
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="Environment/Sotano/Luces" unique_id=1975172870]
+transform = Transform3D(0.58205265, 0.6337196, -0.5095234, -2.424853e-08, 0.6266036, 0.7793381, 0.81315106, -0.45361578, 0.3647163, 1.7167037, 1.0224326, 1.6309826)
+light_color = Color(0.99999684, 0.7369529, 0.34770235, 1)
+light_energy = 0.073
+light_size = 0.259
+light_specular = 0.36
+light_bake_mode = 1
+omni_range = 1.162
+omni_attenuation = 2.351
+
+[node name="OmniLight3D5" type="OmniLight3D" parent="Environment/Sotano/Luces" unique_id=1759790793]
+transform = Transform3D(0.58205265, 0.6337196, -0.5095234, -2.424853e-08, 0.6266036, 0.7793381, 0.81315106, -0.45361578, 0.3647163, -0.93747675, 1.9708002, 2.2823417)
+light_color = Color(0.99999684, 0.7369529, 0.34770235, 1)
+light_energy = 0.073
+light_size = 0.259
+light_specular = 0.36
+light_bake_mode = 1
+omni_range = 1.721
+omni_attenuation = 2.351
+
+[node name="OmniLight3D7" type="OmniLight3D" parent="Environment/Sotano/Luces" unique_id=140701577]
+transform = Transform3D(0.58205265, 0.6337196, -0.5095234, -2.424853e-08, 0.6266036, 0.7793381, 0.81315106, -0.45361578, 0.3647163, 2.465361, 2.4270093, -3.5435224)
 light_color = Color(0.99999684, 0.7369529, 0.34770235, 1)
 light_energy = 0.073
 light_size = 0.259
@@ -295,8 +313,8 @@ light_bake_mode = 1
 omni_range = 2.755
 omni_attenuation = 2.917
 
-[node name="OmniLight3D8" type="OmniLight3D" parent="Environment/Luces/SotanoNuevo" unique_id=840112174]
-transform = Transform3D(-0.5820525, -0.63371974, 0.50952345, -2.424853e-08, 0.6266036, 0.7793381, -0.8131512, 0.45361573, -0.36471623, -1.3985671, 1.036965, 2.232629)
+[node name="OmniLight3D8" type="OmniLight3D" parent="Environment/Sotano/Luces" unique_id=840112174]
+transform = Transform3D(0.58205265, 0.6337196, -0.5095234, -2.424853e-08, 0.6266036, 0.7793381, 0.81315106, -0.45361578, 0.3647163, 0.91952217, 1.6482114, -3.3715947)
 light_color = Color(0.99999684, 0.7369529, 0.34770235, 1)
 light_energy = 0.073
 light_size = 0.259
@@ -305,8 +323,8 @@ light_bake_mode = 1
 omni_range = 1.162
 omni_attenuation = 2.351
 
-[node name="OmniLight3D9" type="OmniLight3D" parent="Environment/Luces/SotanoNuevo" unique_id=557953381]
-transform = Transform3D(-0.5820525, -0.63371974, 0.50952345, -2.424853e-08, 0.6266036, 0.7793381, -0.8131512, 0.45361573, -0.36471623, 2.9287558, 1.7713907, 2.1626446)
+[node name="OmniLight3D9" type="OmniLight3D" parent="Environment/Sotano/Luces" unique_id=557953381]
+transform = Transform3D(0.58205265, 0.6337196, -0.5095234, -2.424853e-08, 0.6266036, 0.7793381, 0.81315106, -0.45361578, 0.3647163, -4.4679947, 2.5625713, -3.2844634)
 light_color = Color(0.99999684, 0.7369529, 0.34770235, 1)
 light_energy = 0.073
 light_size = 0.259
@@ -314,6 +332,9 @@ light_specular = 0.36
 light_bake_mode = 1
 omni_range = 1.162
 omni_attenuation = 2.351
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=92136959]
+environment = SubResource("Environment_62ufc")
 
 [node name="Floor3D" type="CSGBox3D" parent="Environment" unique_id=1363585177]
 transform = Transform3D(20, 0, 0, 0, 1, 0, 0, 0, 20, 0, -0.5, 0)
@@ -322,6 +343,27 @@ material = SubResource("StandardMaterial3D_roefk")
 
 [node name="Table" parent="Environment" unique_id=1266836209 instance=ExtResource("8_1qy25")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04843664, 0, 0)
+
+[node name="VelaMesa1" type="OmniLight3D" parent="Environment/Table" unique_id=340695089]
+transform = Transform3D(0.5820526, 0.63371974, -0.5095234, -2.4248529e-08, 0.62660354, 0.77933824, 0.8131511, -0.45361578, 0.36471626, 0.16406757, 1.4156408, -0.73218954)
+light_color = Color(0.99999684, 0.7369529, 0.34770235, 1)
+light_energy = 0.554
+light_size = 0.259
+light_specular = 0.36
+light_bake_mode = 1
+shadow_enabled = true
+omni_range = 2.24
+omni_attenuation = 2.0
+
+[node name="VelaMesa2" type="OmniLight3D" parent="Environment/Table" unique_id=261642230]
+transform = Transform3D(0.5820526, 0.63371974, -0.5095234, -2.4248529e-08, 0.62660354, 0.77933824, 0.8131511, -0.45361578, 0.36471626, -0.21101108, 1.4155655, 0.47883177)
+light_color = Color(0.99999684, 0.7369529, 0.34770235, 1)
+light_energy = 0.554
+light_size = 0.259
+light_specular = 0.36
+light_bake_mode = 1
+omni_range = 2.24
+omni_attenuation = 2.0
 
 [node name="Chair" parent="Environment" unique_id=653590647 instance=ExtResource("2_roefk")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.8189101, 0.406, 0)
@@ -354,11 +396,12 @@ _card_generator = NodePath("../CardGenerator")
 
 [node name="Card" parent="." unique_id=1719931975 instance=ExtResource("6_xj15e")]
 transform = Transform3D(15.880002, 0, 0, 0, 15.88, 0, 0, 0, 15.880002, -5.086941, 1.5425136, 2.0921297)
+visible = false
 
 [node name="Thunder" type="Node3D" parent="." unique_id=166475269 node_paths=PackedStringArray("rayo_emitter", "rayo_animation")]
 script = ExtResource("15_vf4r2")
 rayo_emitter = NodePath("EmitterThunder")
-rayo_animation = NodePath("../Environment/Luces/ThunderLight/AnimationPlayer")
+rayo_animation = NodePath("../Environment/ThunderLight/AnimationPlayer")
 min_wait_seconds = 5.0
 max_wait_seconds = 10.915
 min_abs_x_position = 100.0
@@ -373,22 +416,30 @@ stream = SubResource("AudioStreamRandomizer_0k7eq")
 unit_size = 100.0
 bus = &"SFX_Ambient"
 
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=297867484]
+visible = false
+
 [connection signal="die_step" from="GameManager" to="Environment/Table" method="_on_game_manager_die_step"]
 [connection signal="draw_setup" from="GameManager" to="Deck" method="_on_game_manager_draw_setup"]
 [connection signal="draw_step" from="GameManager" to="Deck" method="_on_game_manager_draw_step"]
+[connection signal="game_finished" from="GameManager" to="Player" method="_on_game_manager_game_finished"]
 [connection signal="mammon_step" from="GameManager" to="Mammon" method="_on_game_manager_mammon_step"]
 [connection signal="player_step" from="GameManager" to="Player" method="_on_game_manager_player_step"]
 [connection signal="table_setup" from="GameManager" to="Environment/Table" method="_on_game_manager_table_setup"]
 [connection signal="table_setup" from="GameManager" to="PlayerHand" method="_on_game_manager_table_setup"]
 [connection signal="table_setup" from="GameManager" to="MammonHand" method="_on_game_manager_table_setup"]
 [connection signal="table_step" from="GameManager" to="Environment/Table" method="_on_game_manager_table_step"]
-[connection signal="body_entered" from="Environment/SotanoMejor/Area3D" to="Environment/SotanoMejor/Area3D" method="_on_body_entered"]
-[connection signal="body_exited" from="Environment/SotanoMejor/Area3D" to="Environment/SotanoMejor/Area3D" method="_on_body_exited"]
+[connection signal="room_changed" from="Environment" to="GameManager" method="_on_environment_room_changed"]
+[connection signal="body_entered" from="Environment/AreaCobertura" to="Environment/AreaCobertura" method="_on_body_entered"]
+[connection signal="body_exited" from="Environment/AreaCobertura" to="Environment/AreaCobertura" method="_on_body_exited"]
 [connection signal="die_step_ended" from="Environment/Table" to="GameManager" method="_on_table_die_step_ended"]
 [connection signal="match_finished" from="Environment/Table" to="GameManager" method="_on_table_match_finished"]
 [connection signal="radio_start" from="Environment/Table" to="Mammon" method="_on_table_radio_start"]
 [connection signal="round_finished" from="Environment/Table" to="GameManager" method="_on_table_round_finished"]
+[connection signal="round_finished" from="Environment/Table" to="Environment" method="_on_table_round_finished"]
 [connection signal="table_step_ended" from="Environment/Table" to="GameManager" method="_on_table_table_step_ended"]
+[connection signal="fade_black_reached" from="Player" to="GameManager" method="_on_player_fade_black_reached"]
+[connection signal="fade_black_reached" from="Player" to="Environment" method="_on_player_fade_black_reached"]
 [connection signal="step_ended" from="Player" to="GameManager" method="_on_player_step_ended"]
 [connection signal="play_card" from="PlayerHand" to="Environment/Table" method="_on_player_hand_play_card"]
 [connection signal="step_ended" from="Mammon" to="GameManager" method="_on_mammon_step_ended"]

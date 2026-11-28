@@ -127,7 +127,8 @@ func _on_deck_draw_setup_ended() -> void:
 
 func _on_table_round_finished(player_won: bool) -> void:
 	# TODO Meter animaciones y/o transiuciones y seguir con la siguiente ronda
-	_setup()
+	#_setup()
+	pass
 
 
 func _on_table_match_finished(player_won: bool) -> void:
@@ -135,3 +136,15 @@ func _on_table_match_finished(player_won: bool) -> void:
 	print("\n************\nFIN PARTIDA. ¿Ha ganado el jugador?: ", player_won)
 	_current_state = GameStates.GAME_FINISHED
 	game_finished.emit()
+
+
+func _on_environment_room_changed() -> void:
+	# TODO Meter animaciones y/o transiuciones y seguir con la siguiente ronda
+	#_setup()
+	pass
+
+
+func _on_player_fade_black_reached() -> void:
+	# TODO Meter animaciones y/o transiuciones y seguir con la siguiente ronda
+	_setup()
+	#pass
