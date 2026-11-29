@@ -5,6 +5,7 @@ var selected_cards: Array[Card]
 
 # TODO Cambiar a play_cards(cards: Array[Card])
 signal play_cards(card: Array[Card])
+signal swap_top_card_requested(card: Card)
 
 
 func begin_player_step() -> void:
@@ -27,6 +28,21 @@ func _end_player_step() -> void:
 	for card: Card in get_children():
 		var c_area := card.get_node("Area3D") as Area3D
 		c_area.input_ray_pickable = false # No detecta el ratón
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if not event.is_action_pressed("swap_top_card") or selected_cards.size() != 1:
+		return
+
+	var card := selected_cards[0]
+	if not is_instance_valid(card) or card.get_parent() != self:
+		return
+	var c_area := card.get_node("Area3D") as Area3D
+	if not c_area.input_ray_pickable:
+		return
+
+	swap_top_card_requested.emit(card)
+	get_viewport().set_input_as_handled()
 
 
 # FIXME Cambiar el borde y hacerlo bien

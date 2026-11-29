@@ -20,6 +20,7 @@ enum States {
 	UNREVEALED,
 }
 
+var card_data: CardData
 var palo: Palos
 var value: int
 var state: States:
