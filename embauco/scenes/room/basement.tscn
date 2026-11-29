@@ -442,7 +442,7 @@ bus = &"SFX_Ambient"
 [connection signal="fade_black_reached" from="Player" to="GameManager" method="_on_player_fade_black_reached"]
 [connection signal="fade_black_reached" from="Player" to="Environment" method="_on_player_fade_black_reached"]
 [connection signal="step_ended" from="Player" to="GameManager" method="_on_player_step_ended"]
-[connection signal="play_card" from="PlayerHand" to="Environment/Table" method="_on_player_hand_play_card"]
+[connection signal="play_cards" from="PlayerHand" to="Environment/Table" method="_on_player_hand_play_cards"]
 [connection signal="step_ended" from="Mammon" to="GameManager" method="_on_mammon_step_ended"]
 [connection signal="play_card" from="MammonHand" to="Environment/Table" method="_on_mammon_hand_play_card"]
 [connection signal="card_drawn" from="Deck" to="PlayerHand" method="_on_deck_card_drawn"]

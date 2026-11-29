@@ -20,6 +20,13 @@ resource_local_to_scene = true
 material = SubResource("ShaderMaterial_asbiw")
 size = Vector2(0.062, 0.095)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8cu2g"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_lfwqu"]
+material = SubResource("StandardMaterial3D_8cu2g")
+size = Vector2(0.065, 0.099)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fo0v4"]
 transparency = 2
 alpha_scissor_threshold = 0.5
@@ -103,6 +110,10 @@ revealed_sound_event = NodePath("Emitter3d")
 
 [node name="Front" type="MeshInstance3D" parent="StandingModel" unique_id=518625521]
 mesh = SubResource("QuadMesh_fo0v4")
+
+[node name="Outline" type="MeshInstance3D" parent="StandingModel" unique_id=1218185627]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.001)
+mesh = SubResource("QuadMesh_lfwqu")
 
 [node name="Back" type="MeshInstance3D" parent="StandingModel" unique_id=1789117535]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)

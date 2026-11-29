@@ -109,11 +109,9 @@ func _on_game_manager_player_step() -> void:
 
 
 func _on_play_cards_button_pressed() -> void:
-	# TODO modificar para que las cartas se jueguen al pulsar este botón
-	# Habrá que añadir una función a la mano
-	hand.end_player_step()
-	play_cards_button.visible = false
-	step_ended.emit()
+	if hand.confirm_card_selection():
+		play_cards_button.visible = false
+		step_ended.emit()
 
 func start_room_transition() -> void:
 	anim_player.play("room_transition")
