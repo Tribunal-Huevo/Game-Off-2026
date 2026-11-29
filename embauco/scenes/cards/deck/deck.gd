@@ -52,6 +52,16 @@ func _draw_card(parent: Node3D) -> Card:
 	return null
 
 
+func _on_player_hand_swap_top_card_requested(card: Card) -> void:
+	if _cards.is_empty() or card.state != Card.States.ON_HAND or card.card_data == null:
+		return
+
+	# El final del array es la carta que sale en el próximo robo.
+	var top_card := _cards[-1]
+	_cards[-1] = card.card_data
+	_card_generator.set_card_data(card, top_card)
+
+
 func _on_game_manager_draw_step(mammon_hand: Hand, player_hand: Hand) -> void:
 	_handle_draw(mammon_hand)
 	_handle_draw(player_hand)

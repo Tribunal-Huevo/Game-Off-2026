@@ -8,12 +8,15 @@ const _CARD := preload("uid://b5yef0a0ojum1")
 func create_card(card_data: CardData, parent: Node3D) -> Card:
 	var new_card: Card = _CARD.instantiate()
 	parent.add_child(new_card)
-	
-	new_card.palo = card_data.palo
-	new_card.value = card_data.value
-	
-	_set_card_sprite(new_card, card_data.id)
+	set_card_data(new_card, card_data)
 	return new_card
+
+
+func set_card_data(card: Card, card_data: CardData) -> void:
+	card.card_data = card_data
+	card.palo = card_data.palo
+	card.value = card_data.value
+	_set_card_sprite(card, card_data.id)
 
 
 func _set_card_sprite(card: Card, index: int) -> void:
