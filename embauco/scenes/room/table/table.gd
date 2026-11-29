@@ -52,10 +52,11 @@ func _place_card(card: Card, row: Marker3D, card_state: Card.States) -> bool:
 	return true
 
 
-func _on_player_hand_play_card(card: Card) -> void:
-	if _place_card(card, fila_jugador, Card.States.REVEALED):
+func _on_player_hand_play_cards(cards: Array[Card]) -> void:
+	for card in cards:
+		if _place_card(card, fila_jugador, Card.States.REVEALED):
+			card.rotation = Vector3(0, PI/2, 0)
 			play_card_player_sound_event.play()
-
 
 
 func _on_d_4_roll_finished(value: Card.Palos) -> void:

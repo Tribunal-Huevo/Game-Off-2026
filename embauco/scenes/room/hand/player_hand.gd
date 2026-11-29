@@ -1,63 +1,76 @@
 class_name PlayerHand
 extends Hand
 
-var focused_card: Card = null	# Carta seleccionada por el ratón
+var selected_cards: Array[Card]
 
 # TODO Cambiar a play_cards(cards: Array[Card])
-signal play_card(card: Card)
+signal play_cards(card: Array[Card])
 
 
-func begin_player_step():
+func begin_player_step() -> void:
 	for card: Card in get_children():
 		var c_area := card.get_node("Area3D") as Area3D
 		c_area.input_ray_pickable = true # Detecta el ratón
+	selected_cards = []
 
 
-func end_player_step():
+func confirm_card_selection() -> bool:
+	if selected_cards.size() > 0:
+		play_cards.emit(selected_cards)
+		_end_player_step()
+		return true
+	return false
+
+
+func _end_player_step() -> void:
 	for card: Card in get_children():
 		var c_area := card.get_node("Area3D") as Area3D
 		c_area.input_ray_pickable = false # No detecta el ratón
 
 
-# FIXME Cambiar a jugar varias cartas y hacer que el jugar las cartas sea por UI
-func _input(event: InputEvent) -> void:
+# FIXME Cambiar el borde y hacerlo bien
+func _on_card_mouse_left_click(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int, card: Card) -> void:
 	if event.is_action_released("interact"):
-		for card: Card in get_children():
-			if (card == focused_card):
-				play_card.emit(card)
-				_organize_hand()
+		if card not in selected_cards and selected_cards.size() < 4:
+			card.get_node("StandingModel/Outline").visible = true
+			selected_cards.append(card)
+		else:
+			card.get_node("StandingModel/Outline").visible = false
+			selected_cards.erase(card)
 
 
 # Cuando el raton esta encima de una carta la marca como selected
 func _on_card_mouse_entered(card: Card) -> void:
 	if is_ancestor_of(card):
-		focused_card = card
-		_set_hover(focused_card)
+		_set_hover(card)
 
 
 # Cuando el raton deja de estar encima de una carta la desmarca
 func _on_card_mouse_exited(card: Card) -> void:
 	if is_ancestor_of(card):
-		focused_card = null
 		_unset_hover(card)
 
 
 # Saca la última carta del mazo y la añade como hija de la mano
 func _new_card_on_hand(card: Card) -> void:
 	var c_area := card.get_node("Area3D") as Area3D
+	
 	c_area.mouse_entered.connect(_on_card_mouse_entered.bind(card))
 	c_area.mouse_exited.connect(_on_card_mouse_exited.bind(card))
+	
+	c_area.input_event.connect(_on_card_mouse_left_click.bind(card))
+	
 	c_area.input_ray_pickable = false # No detecta el ratón
 
 
 func _set_hover(card: Card) -> void:
-	var front = card.get_node("StandingModel/Front")
+	var front := card.get_node("StandingModel") as Node3D
 	front.position.y += HOVERY
 	front.position.z += HOVERZ
 
 
 func _unset_hover(card: Card) -> void:
-	var front = card.get_node("StandingModel/Front")
+	var front := card.get_node("StandingModel") as Node3D
 	front.position.y -= HOVERY
 	front.position.z -= HOVERZ
 
