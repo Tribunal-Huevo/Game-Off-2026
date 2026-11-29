@@ -79,17 +79,17 @@ texture_type = 1
 
 [sub_resource type="VisualShaderNodeVectorDecompose" id="VisualShaderNodeVectorDecompose_s48bk"]
 
-[sub_resource type="VisualShaderNodeColorParameter" id="VisualShaderNodeColorParameter_bwlqd"]
-parameter_name = "ColorAura"
-default_value_enabled = true
-default_value = Color(0, 0.7019608, 0.7058824, 0.9098039)
-
-[sub_resource type="VisualShaderNodeBooleanParameter" id="VisualShaderNodeBooleanParameter_bwlqd"]
+[sub_resource type="VisualShaderNodeBooleanParameter" id="VisualShaderNodeBooleanParameter_2nbh8"]
 parameter_name = "enabled"
 default_value_enabled = true
 
-[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_mk1qd"]
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_atmbq"]
 operator = 2
+
+[sub_resource type="VisualShaderNodeColorParameter" id="VisualShaderNodeColorParameter_2nbh8"]
+parameter_name = "ColorParameter"
+default_value_enabled = true
+default_value = Color(0, 0, 0, 1)
 
 [sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_xl3ny"]
 default_input_values = [0, 1.0, 1, 0.0]
@@ -167,10 +167,10 @@ nodes/fragment/28/node = SubResource("VisualShaderNodeStep_bwlqd")
 nodes/fragment/28/position = Vector2(2180, 1120)
 nodes/fragment/29/node = SubResource("VisualShaderNodeTexture_3qxno")
 nodes/fragment/29/position = Vector2(920, 1980)
-nodes/fragment/30/node = SubResource("VisualShaderNodeColorParameter_bwlqd")
-nodes/fragment/30/position = Vector2(2200, 860)
-nodes/fragment/31/node = SubResource("VisualShaderNodeBooleanParameter_bwlqd")
-nodes/fragment/31/position = Vector2(2180, 1480)
-nodes/fragment/32/node = SubResource("VisualShaderNodeFloatOp_mk1qd")
-nodes/fragment/32/position = Vector2(2500, 1220)
-nodes/fragment/connections = PackedInt32Array(2, 0, 3, 0, 3, 0, 4, 1, 3, 1, 5, 1, 2, 0, 7, 0, 7, 0, 8, 0, 8, 0, 9, 1, 8, 1, 9, 0, 3, 0, 16, 0, 4, 0, 16, 1, 16, 0, 6, 0, 5, 0, 17, 1, 3, 1, 17, 0, 17, 0, 6, 1, 7, 0, 10, 0, 9, 0, 12, 0, 12, 0, 13, 0, 14, 0, 13, 1, 11, 0, 14, 0, 18, 0, 14, 1, 19, 0, 12, 1, 22, 0, 23, 0, 23, 0, 24, 0, 25, 0, 24, 1, 26, 0, 27, 1, 24, 0, 27, 0, 27, 0, 28, 1, 6, 0, 28, 0, 13, 0, 29, 0, 29, 0, 22, 0, 30, 0, 0, 0, 31, 0, 32, 0, 28, 0, 32, 1, 32, 0, 0, 1)
+nodes/fragment/30/node = SubResource("VisualShaderNodeBooleanParameter_2nbh8")
+nodes/fragment/30/position = Vector2(2360, 1260)
+nodes/fragment/31/node = SubResource("VisualShaderNodeFloatOp_atmbq")
+nodes/fragment/31/position = Vector2(2560, 1080)
+nodes/fragment/32/node = SubResource("VisualShaderNodeColorParameter_2nbh8")
+nodes/fragment/32/position = Vector2(2300, 860)
+nodes/fragment/connections = PackedInt32Array(2, 0, 3, 0, 3, 0, 4, 1, 3, 1, 5, 1, 2, 0, 7, 0, 7, 0, 8, 0, 8, 0, 9, 1, 8, 1, 9, 0, 3, 0, 16, 0, 4, 0, 16, 1, 16, 0, 6, 0, 5, 0, 17, 1, 3, 1, 17, 0, 17, 0, 6, 1, 7, 0, 10, 0, 9, 0, 12, 0, 12, 0, 13, 0, 14, 0, 13, 1, 11, 0, 14, 0, 18, 0, 14, 1, 19, 0, 12, 1, 22, 0, 23, 0, 23, 0, 24, 0, 25, 0, 24, 1, 26, 0, 27, 1, 24, 0, 27, 0, 27, 0, 28, 1, 6, 0, 28, 0, 13, 0, 29, 0, 29, 0, 22, 0, 28, 0, 31, 0, 31, 0, 0, 1, 30, 0, 31, 1, 32, 0, 0, 0)

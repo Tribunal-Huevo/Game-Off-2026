@@ -109,9 +109,14 @@ func _on_game_manager_player_step() -> void:
 
 
 func _on_play_cards_button_pressed() -> void:
+	play_current_cards()
+
+func play_current_cards() -> bool:
 	if hand.confirm_card_selection():
 		play_cards_button.visible = false
 		step_ended.emit()
+		return true
+	return false
 
 func start_room_transition() -> void:
 	anim_player.play("room_transition")

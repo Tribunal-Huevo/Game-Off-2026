@@ -15,12 +15,12 @@
 resource_local_to_scene = true
 render_priority = 1
 shader = ExtResource("2_mj4jy")
-shader_parameter/ColorAura = Color(0, 0.701961, 0.705882, 0.909804)
-shader_parameter/enabled = false
+shader_parameter/ColorParameter = Color(0, 0, 0, 0.87058824)
 shader_parameter/spiral_turns = 0.44
 shader_parameter/Velocity = 0.135
 shader_parameter/noiseStrength = 0.02
 shader_parameter/borderBase = 0.015
+shader_parameter/enabled = false
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ecjy3"]
 resource_local_to_scene = true

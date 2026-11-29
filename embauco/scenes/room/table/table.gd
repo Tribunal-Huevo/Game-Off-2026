@@ -89,8 +89,8 @@ func _on_game_manager_table_step(_die_result: Card.Palos, _mammon_revealed_palo:
 	for reveal in reveals:
 		if reveal.is_playing():
 			await reveal.animation_finished
-
-	_resolve_turn()
+	# A lo mejor aquí meter una espera corta para procesar el turno y dar paso a la animación de la campana
+	#_resolve_turn()
 
 
 func _resolve_turn() -> void:
@@ -179,3 +179,8 @@ func _on_game_manager_table_setup() -> void:
 	# Reseteamos manzanas
 	manzanas_setup.emit()
 	print("\n************\nSETUP MESA:\nRondas Player: ", player_rounds, "\nRondas Mammon: ", mammon_rounds, "\n************\n")
+
+
+func _on_bell_animation_player_animation_finished(anim_name: StringName) -> void:
+	if anim_name == "touch":
+		_resolve_turn()

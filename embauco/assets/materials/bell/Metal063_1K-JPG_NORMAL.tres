@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c6agdtr6vkbvg"]
+
+[ext_resource type="Texture2D" uid="uid://bjt0ewe1s1xyu" path="res://assets/models/bell/CampanaCabeza_Metal063_1K-JPG_Color.jpg" id="1_is1yb"]
+[ext_resource type="Texture2D" uid="uid://pqy0dm0iuy7d" path="res://assets/models/bell/CampanaCabeza_Metal063_1K-JPG_Metalness.jpg.001-Metal063_1K-JPG_Roughness.jpg.png" id="2_frqi2"]
+[ext_resource type="Texture2D" uid="uid://dirumows1ko78" path="res://assets/models/bell/CampanaCabeza_Metal063_1K-JPG_NormalGL.jpg" id="3_l64aj"]
+
+[resource]
+resource_name = "Metal063_1K-JPG_NORMAL"
+cull_mode = 2
+albedo_texture = ExtResource("1_is1yb")
+metallic = 1.0
+metallic_texture = ExtResource("2_frqi2")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_frqi2")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_scale = 16.0
+normal_texture = ExtResource("3_l64aj")
+metadata/_gltf_primary_texture_coord = 0
