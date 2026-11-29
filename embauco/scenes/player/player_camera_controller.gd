@@ -26,7 +26,7 @@ func _resetCamera() -> void:
 func _input(event):
 	if(!player.is_sitting):
 		return
-	if event.is_action_pressed("forward"): # W, to GENERAL
+	if event.is_action_pressed("forward") && _current_camera_state != CameraStates.GENERAL: # W, to GENERAL
 		match _current_camera_state:
 			# HAND to GENERAL
 			CameraStates.HAND:
@@ -38,7 +38,7 @@ func _input(event):
 		_current_camera_state = CameraStates.GENERAL
 		player.reset_seated_view()
 		
-	elif event.is_action_pressed("backwards"): # S, to HAND
+	elif event.is_action_pressed("backwards") && _current_camera_state != CameraStates.HAND: # S, to HAND
 		match _current_camera_state:
 		# GENERAL to HAND
 			CameraStates.GENERAL:
@@ -52,7 +52,7 @@ func _input(event):
 		_current_camera_state = CameraStates.HAND
 		player.reset_seated_view()
 		
-	elif event.is_action_pressed("left"): # A, to DIE
+	elif event.is_action_pressed("left") && _current_camera_state != CameraStates.DIE: # A, to DIE
 		match _current_camera_state:
 		# HAND to DIE
 			CameraStates.HAND:
@@ -68,7 +68,7 @@ func _input(event):
 				#_current_camera_state = CameraStates.HAND
 		player.reset_seated_view()
 		
-	elif event.is_action_pressed("right"): # D, to ¿BELL?
+	elif event.is_action_pressed("right") && _current_camera_state != CameraStates.HAND: # D, to ¿BELL?
 		match _current_camera_state:
 		# DIE to HAND
 			CameraStates.DIE:
