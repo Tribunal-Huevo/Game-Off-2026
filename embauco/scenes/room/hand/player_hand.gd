@@ -32,10 +32,10 @@ func _end_player_step() -> void:
 func _on_card_mouse_left_click(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int, card: Card) -> void:
 	if event.is_action_released("interact"):
 		if card not in selected_cards and selected_cards.size() < 4:
-			card.get_node("StandingModel/Outline").visible = true
+			card.set_selected(true)
 			selected_cards.append(card)
 		else:
-			card.get_node("StandingModel/Outline").visible = false
+			card.set_selected(false)
 			selected_cards.erase(card)
 
 

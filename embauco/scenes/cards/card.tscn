@@ -1,13 +1,39 @@
 [gd_scene format=3 uid="uid://b5yef0a0ojum1"]
 
 [ext_resource type="Script" uid="uid://ctm838b0xlda8" path="res://scenes/cards/card.gd" id="1_73nwn"]
+[ext_resource type="Shader" uid="uid://ovhqo0tkmqig" path="res://assets/shaders/cards_outline_shader.gdshader" id="2_8cu2g"]
 [ext_resource type="Shader" uid="uid://cltaoqw610su0" path="res://assets/shaders/cards_shader.gdshader" id="2_jl6rh"]
+[ext_resource type="Shader" uid="uid://b314komkfpsqo" path="res://scenes/cards/card_outline_nextpass.tres" id="2_mj4jy"]
 [ext_resource type="Texture2D" uid="uid://do285fkr7j1xa" path="res://icon.svg" id="4_4tkg3"]
 [ext_resource type="PackedScene" uid="uid://oelbq2owrwjj" path="res://scenes/sound_manager/Emitters/Emitter3D.tscn" id="4_wfyvd"]
 [ext_resource type="AudioStream" uid="uid://di6kmhvq3j8th" path="res://assets/audio/SFX/Cards/ReverseCard/ReverseCard-01.wav" id="5_61bms"]
 [ext_resource type="AudioStream" uid="uid://385m2m7414sf" path="res://assets/audio/SFX/Cards/ReverseCard/ReverseCard-02.wav" id="6_8cu2g"]
 [ext_resource type="AudioStream" uid="uid://bia4eyx5l1325" path="res://assets/audio/SFX/Cards/ReverseCard/ReverseCard-03.wav" id="7_mj4jy"]
 [ext_resource type="AudioStream" uid="uid://cr05ypq7siibg" path="res://assets/audio/SFX/Cards/ReverseCard/ReverseCard-04.wav" id="8_ecjy3"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8cu2g"]
+resource_local_to_scene = true
+render_priority = 1
+shader = ExtResource("2_mj4jy")
+shader_parameter/ColorAura = Color(0, 0.701961, 0.705882, 0.909804)
+shader_parameter/enabled = false
+shader_parameter/spiral_turns = 0.44
+shader_parameter/Velocity = 0.135
+shader_parameter/noiseStrength = 0.02
+shader_parameter/borderBase = 0.015
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ecjy3"]
+resource_local_to_scene = true
+render_priority = 1
+next_pass = SubResource("ShaderMaterial_8cu2g")
+shader = ExtResource("2_8cu2g")
+shader_parameter/outline_color = Color(0, 0, 0, 0.8352941)
+shader_parameter/border_width = 0.03600000136074
+shader_parameter/noise_strength = 0.0330000015675
+shader_parameter/spiral_turns = 3.0
+shader_parameter/spiral_speed = 3.0
+shader_parameter/noise_scale = 18.0
+shader_parameter/enabled = false
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_asbiw"]
 resource_local_to_scene = true
@@ -19,13 +45,6 @@ shader_parameter/texture_index = 0
 resource_local_to_scene = true
 material = SubResource("ShaderMaterial_asbiw")
 size = Vector2(0.062, 0.095)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8cu2g"]
-albedo_color = Color(0, 0, 0, 1)
-
-[sub_resource type="QuadMesh" id="QuadMesh_lfwqu"]
-material = SubResource("StandardMaterial3D_8cu2g")
-size = Vector2(0.065, 0.099)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fo0v4"]
 transparency = 2
@@ -109,11 +128,8 @@ revealed_sound_event = NodePath("Emitter3d")
 [node name="StandingModel" type="Node3D" parent="." unique_id=1823791369]
 
 [node name="Front" type="MeshInstance3D" parent="StandingModel" unique_id=518625521]
+material_overlay = SubResource("ShaderMaterial_ecjy3")
 mesh = SubResource("QuadMesh_fo0v4")
-
-[node name="Outline" type="MeshInstance3D" parent="StandingModel" unique_id=1218185627]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.001)
-mesh = SubResource("QuadMesh_lfwqu")
 
 [node name="Back" type="MeshInstance3D" parent="StandingModel" unique_id=1789117535]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
