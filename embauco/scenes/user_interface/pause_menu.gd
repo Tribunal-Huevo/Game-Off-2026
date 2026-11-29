@@ -9,8 +9,10 @@ func _ready() -> void:
 			child.mouse_entered.connect(_on_button_hover)
 			child.focus_entered.connect(_on_button_hover)
 
+
 func _on_button_hover() -> void:
 	SoundManager.play_hover()
+
 
 func _pause():
 	visible = true
@@ -18,10 +20,10 @@ func _pause():
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	SoundManager.play_pause_snapshot()
 
+
 func _resume():
 	visible = false
 	get_tree().paused = false
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	SoundManager.play_back()
 	SoundManager.stop_pause_snapshot()
 
