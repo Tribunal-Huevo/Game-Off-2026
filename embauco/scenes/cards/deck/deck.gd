@@ -56,10 +56,10 @@ func _on_player_hand_swap_top_card_requested(card: Card) -> void:
 	if _cards.is_empty() or card.state != Card.States.ON_HAND or card.card_data == null:
 		return
 
-	# El final del array es la carta que sale en el próximo robo.
-	var top_card := _cards[-1]
+	var next_card: CardData = _cards.back()
+	# La carta que damos se queda arriba para el próximo robo.
 	_cards[-1] = card.card_data
-	_card_generator.set_card_data(card, top_card)
+	_card_generator.set_card_data(card, next_card)
 
 
 func _on_game_manager_draw_step(mammon_hand: Hand, player_hand: Hand) -> void:
