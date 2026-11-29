@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://tw7t8m5i6pvs"
-path.s3tc="res://.godot/imported/ManzanaCara_Pulpa.png-e25f5ac127f3d9a67d7b28f154a1ebd0.s3tc.ctex"
+uid="uid://cr62bg38fiylq"
+path.s3tc="res://.godot/imported/ManzanaMordida_Pulpa.png-432a2eed5e5e6195b06b7d4ebb6ce442.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -14,8 +14,8 @@ generator_parameters={
 
 [deps]
 
-source_file="res://assets/models/apples/ManzanaCara_Pulpa.png"
-dest_files=["res://.godot/imported/ManzanaCara_Pulpa.png-e25f5ac127f3d9a67d7b28f154a1ebd0.s3tc.ctex"]
+source_file="res://assets/models/apples/ManzanaMordida_Pulpa.png"
+dest_files=["res://.godot/imported/ManzanaMordida_Pulpa.png-432a2eed5e5e6195b06b7d4ebb6ce442.s3tc.ctex"]
 
 [params]
 

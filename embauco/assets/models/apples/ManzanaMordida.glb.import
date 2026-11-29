@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dewoafsyerxd0"
-path="res://.godot/imported/ManzanaCara.glb-1f7b3d5aad4a634572a0a0b8279800db.scn"
+uid="uid://bawawlkpsb0m1"
+path="res://.godot/imported/ManzanaMordida.glb-3306153b9b526cae80f414fd46f6a162.scn"
 
 [deps]
 
-source_file="res://assets/models/apples/ManzanaCara.glb"
-dest_files=["res://.godot/imported/ManzanaCara.glb-1f7b3d5aad4a634572a0a0b8279800db.scn"]
+source_file="res://assets/models/apples/ManzanaMordida.glb"
+dest_files=["res://.godot/imported/ManzanaMordida.glb-3306153b9b526cae80f414fd46f6a162.scn"]
 
 [params]
 

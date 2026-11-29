@@ -8,9 +8,15 @@ var occupant: Player = null # Para quitarle la colisión al player cuando se sie
 var standing_neck_y: float # Posición del cuello al estara de pie
 var standing_position: Vector3
 var standing_neck_pitch: float
+
+var seated_neck_y: float
+var seated_neck_pitch: float
+var seated_global_y: float
+
 # Zoom al sentarte
 var standing_fov: float
 
+signal chair_interact(sit_down : bool)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -50,11 +56,19 @@ func _sit_down(player_to_sit: Player) -> void:
 	# Colocamos al jugador en la silla y cámara hacia la mesa
 	player_to_sit.global_position = _sit_position.global_position + Vector3.UP * 0.7
 	player_to_sit.velocity = Vector3.ZERO
-	player_to_sit.global_rotation.y = global_rotation.y
-	player_to_sit.neck.rotation.x = deg_to_rad(-12.0)
-	player_to_sit.neck.position.y = standing_neck_y - 0.6 # Al estar sentado
+	
+	seated_neck_y = standing_neck_y - 0.6
+	seated_neck_pitch = deg_to_rad(-12.0)
+	seated_global_y = global_rotation.y
+	player_to_sit.global_rotation.y = seated_global_y
+	player_to_sit.neck.rotation.x = seated_neck_pitch
+	player_to_sit.neck.position.y = seated_neck_y
+	
 	# Cursor para interactuar con las cartas
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	
+	# Emite que se sienta y lo recoge el player
+	chair_interact.emit(true)
 
 
 
@@ -74,6 +88,9 @@ func _stand_up() -> void:
 	
 	occupant = null
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	
+	# Emite que se levanta y lo recoge el player
+	chair_interact.emit(false)
 
 
 func _on_body_entered(body: Node3D) -> void:
@@ -84,3 +101,12 @@ func _on_body_entered(body: Node3D) -> void:
 func _on_body_exited(body: Node3D) -> void:
 	if body == Player:
 		player=null
+
+func get_seated_neck_y() -> float:
+	return seated_neck_y
+
+func get_seated_neck_pitch() -> float:
+	return seated_neck_pitch
+
+func get_seated_global_y() -> float:
+	return seated_global_y

@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bm4m5nmt63veu"
-path.s3tc="res://.godot/imported/ManzanaCara_textura_manzana_roja.png-ccb5bc259c038d87aaeace98cfb04d80.s3tc.ctex"
+uid="uid://c77nnuhxg6ii4"
+path.s3tc="res://.godot/imported/ManzanaMordida_textura_manzana_roja_original.png-60b621872908c656fa6b0f16eea1d5a1.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "ac4ea8f088211a3c5d45f79c6b940a2b"
+"md5": "20f5dc95ec8903779797ae135517d649"
 }
 
 [deps]
 
-source_file="res://assets/models/apples/ManzanaCara_textura_manzana_roja.png"
-dest_files=["res://.godot/imported/ManzanaCara_textura_manzana_roja.png-ccb5bc259c038d87aaeace98cfb04d80.s3tc.ctex"]
+source_file="res://assets/models/apples/ManzanaMordida_textura_manzana_roja_original.png"
+dest_files=["res://.godot/imported/ManzanaMordida_textura_manzana_roja_original.png-60b621872908c656fa6b0f16eea1d5a1.s3tc.ctex"]
 
 [params]
 

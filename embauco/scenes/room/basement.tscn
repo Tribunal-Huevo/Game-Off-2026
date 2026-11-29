@@ -438,6 +438,7 @@ bus = &"SFX_Ambient"
 [connection signal="round_finished" from="Environment/Table" to="GameManager" method="_on_table_round_finished"]
 [connection signal="round_finished" from="Environment/Table" to="Environment" method="_on_table_round_finished"]
 [connection signal="table_step_ended" from="Environment/Table" to="GameManager" method="_on_table_table_step_ended"]
+[connection signal="chair_interact" from="Environment/Chair" to="Player" method="_on_chair_chair_interact"]
 [connection signal="fade_black_reached" from="Player" to="GameManager" method="_on_player_fade_black_reached"]
 [connection signal="fade_black_reached" from="Player" to="Environment" method="_on_player_fade_black_reached"]
 [connection signal="step_ended" from="Player" to="GameManager" method="_on_player_step_ended"]
