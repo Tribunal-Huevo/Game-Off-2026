@@ -14,8 +14,8 @@
 [ext_resource type="AudioStream" uid="uid://cp5ig0i377juu" path="res://assets/audio/SFX/Cards/PlayCard/PlayCard-04.wav" id="12_28cg8"]
 [ext_resource type="PackedScene" uid="uid://dlpprqcdrhjr7" path="res://assets/models/apples/Manzana.glb" id="12_ux7em"]
 [ext_resource type="AudioStream" uid="uid://t4aqmw11a38h" path="res://assets/audio/SFX/Phases/PerderVidaMammon/PerderVidaMammon-01.wav" id="13_0b60g"]
-[ext_resource type="PackedScene" uid="uid://dewoafsyerxd0" path="res://assets/models/apples/ManzanaCara.glb" id="13_28cg8"]
 [ext_resource type="PackedScene" uid="uid://bjv3lufrk58ek" path="res://assets/models/apples/ManzanaSinNada.glb" id="14_0b60g"]
+[ext_resource type="PackedScene" uid="uid://bawawlkpsb0m1" path="res://assets/models/apples/ManzanaMordida.glb" id="14_nx4uf"]
 [ext_resource type="AudioStream" uid="uid://cjko7g6i7wre1" path="res://assets/audio/SFX/Phases/PerderVidaMammon/PerderVidaMammon-02.wav" id="17_iiemn"]
 [ext_resource type="AudioStream" uid="uid://djlf08r2nw62h" path="res://assets/audio/SFX/Phases/PerderVidaMammon/PerderVidaMammon-03.wav" id="18_7xtn2"]
 [ext_resource type="AudioStream" uid="uid://c0xcop3v2ray8" path="res://assets/audio/SFX/Phases/PerderVidaPlayer/PerderVidaPlayer-01.wav" id="19_4j5sk"]
@@ -92,34 +92,22 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Mammon/ManzanaCara:visible")
+tracks/3/path = NodePath("Mammon/ManzanaSinNada:visible")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 1.0333334),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [false, true]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("Mammon/ManzanaSinNada:visible")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [false]
 }
-tracks/5/type = "audio"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("Emitter3d/AudioStreamPlayer")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
+tracks/4/type = "audio"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Emitter3d/AudioStreamPlayer")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
 "clips": [{
 "end_offset": 0.6895,
 "start_offset": 0.0,
@@ -127,7 +115,19 @@ tracks/5/keys = {
 }],
 "times": PackedFloat32Array(0.06666667)
 }
-tracks/5/use_blend = true
+tracks/4/use_blend = true
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Mammon/ManzanaMordida:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1.0333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
 
 [sub_resource type="Animation" id="Animation_0b60g"]
 resource_name = "BocadoMammon_2"
@@ -171,34 +171,22 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Mammon/ManzanaCara:visible")
+tracks/3/path = NodePath("Mammon/ManzanaSinNada:visible")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
 "times": PackedFloat32Array(0, 1.0333334),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [true, false]
+"values": [false, true]
 }
-tracks/4/type = "value"
+tracks/4/type = "audio"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("Mammon/ManzanaSinNada:visible")
+tracks/4/path = NodePath("Emitter3d/AudioStreamPlayer")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 1.0333334),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [false, true]
-}
-tracks/5/type = "audio"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("Emitter3d/AudioStreamPlayer")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
 "clips": [{
 "end_offset": 0.7222,
 "start_offset": 0.0,
@@ -206,7 +194,19 @@ tracks/5/keys = {
 }],
 "times": PackedFloat32Array(0.06666667)
 }
-tracks/5/use_blend = true
+tracks/4/use_blend = true
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Mammon/ManzanaMordida:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1.0333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
 
 [sub_resource type="Animation" id="Animation_iiemn"]
 resource_name = "BocadoMammon_3"
@@ -250,34 +250,22 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Mammon/ManzanaCara:visible")
+tracks/3/path = NodePath("Mammon/ManzanaSinNada:visible")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
 "times": PackedFloat32Array(0, 1.0333334),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [false, false]
+"values": [true, false]
 }
-tracks/4/type = "value"
+tracks/4/type = "audio"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("Mammon/ManzanaSinNada:visible")
+tracks/4/path = NodePath("Emitter3d/AudioStreamPlayer")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 1.0333334),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [true, false]
-}
-tracks/5/type = "audio"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("Emitter3d/AudioStreamPlayer")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
 "clips": [{
 "end_offset": 0.7469965,
 "start_offset": 0.0,
@@ -285,7 +273,7 @@ tracks/5/keys = {
 }],
 "times": PackedFloat32Array(0.06666667)
 }
-tracks/5/use_blend = true
+tracks/4/use_blend = true
 
 [sub_resource type="Animation" id="Animation_7xtn2"]
 resource_name = "BocadoPlayer_1"
@@ -329,34 +317,22 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Player/ManzanaCara:visible")
+tracks/3/path = NodePath("Player/ManzanaSinNada:visible")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 1.0333334),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [false, true]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("Player/ManzanaSinNada:visible")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [false]
 }
-tracks/5/type = "audio"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("Emitter3d/AudioStreamPlayer")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
+tracks/4/type = "audio"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Emitter3d/AudioStreamPlayer")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
 "clips": [{
 "end_offset": 0.3137063,
 "start_offset": 0.0,
@@ -364,7 +340,19 @@ tracks/5/keys = {
 }],
 "times": PackedFloat32Array(0.06666667)
 }
-tracks/5/use_blend = true
+tracks/4/use_blend = true
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Player/ManzanaMordida:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1.0333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
 
 [sub_resource type="Animation" id="Animation_4j5sk"]
 resource_name = "BocadoPlayer_2"
@@ -408,34 +396,22 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Player/ManzanaCara:visible")
+tracks/3/path = NodePath("Player/ManzanaSinNada:visible")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
 "times": PackedFloat32Array(0, 1.0333334),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [true, false]
+"values": [false, true]
 }
-tracks/4/type = "value"
+tracks/4/type = "audio"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("Player/ManzanaSinNada:visible")
+tracks/4/path = NodePath("Emitter3d/AudioStreamPlayer")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 1.0333334),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [false, true]
-}
-tracks/5/type = "audio"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("Emitter3d/AudioStreamPlayer")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
 "clips": [{
 "end_offset": 0.0,
 "start_offset": 0.0,
@@ -443,7 +419,19 @@ tracks/5/keys = {
 }],
 "times": PackedFloat32Array(0.06666668)
 }
-tracks/5/use_blend = true
+tracks/4/use_blend = true
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Player/ManzanaMordida:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1.0333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
 
 [sub_resource type="Animation" id="Animation_q32e6"]
 resource_name = "BocadoPlayer_3"
@@ -487,34 +475,22 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Player/ManzanaCara:visible")
+tracks/3/path = NodePath("Player/ManzanaSinNada:visible")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
 "times": PackedFloat32Array(0, 1.0333334),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [false, false]
+"values": [true, false]
 }
-tracks/4/type = "value"
+tracks/4/type = "audio"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("Player/ManzanaSinNada:visible")
+tracks/4/path = NodePath("Emitter3d/AudioStreamPlayer")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 1.0333334),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [true, false]
-}
-tracks/5/type = "audio"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("Emitter3d/AudioStreamPlayer")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
 "clips": [{
 "end_offset": 0.67133147,
 "start_offset": 0.0,
@@ -522,7 +498,7 @@ tracks/5/keys = {
 }],
 "times": PackedFloat32Array(0.06666667)
 }
-tracks/5/use_blend = true
+tracks/4/use_blend = true
 
 [sub_resource type="Animation" id="Animation_28cg8"]
 length = 0.001
@@ -565,7 +541,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Mammon/ManzanaCara:visible")
+tracks/3/path = NodePath("Mammon/ManzanaSinNada:visible")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -577,55 +553,55 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("Mammon/ManzanaSinNada:visible")
+tracks/4/path = NodePath("Player:position")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
+"update": 0,
+"values": [Vector3(0.22964483, 0.9148771, -0.41110858)]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("Player:position")
+tracks/5/path = NodePath("Player:rotation")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0.22964483, 0.9148771, -0.41110858)]
+"values": [Vector3(0, 0, 0)]
 }
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("Player:rotation")
+tracks/6/path = NodePath("Player/Manzana:visible")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0, 0, 0)]
+"update": 1,
+"values": [true]
 }
 tracks/7/type = "value"
 tracks/7/imported = false
 tracks/7/enabled = true
-tracks/7/path = NodePath("Player/Manzana:visible")
+tracks/7/path = NodePath("Player/ManzanaSinNada:visible")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [true]
+"values": [false]
 }
 tracks/8/type = "value"
 tracks/8/imported = false
 tracks/8/enabled = true
-tracks/8/path = NodePath("Player/ManzanaCara:visible")
+tracks/8/path = NodePath("Mammon/ManzanaMordida:visible")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
@@ -637,7 +613,7 @@ tracks/8/keys = {
 tracks/9/type = "value"
 tracks/9/imported = false
 tracks/9/enabled = true
-tracks/9/path = NodePath("Player/ManzanaSinNada:visible")
+tracks/9/path = NodePath("Player/ManzanaMordida:visible")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
@@ -687,7 +663,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.883, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07040724, 0, 0.17320243)
 
 [node name="D8" parent="Dados/Dice" unique_id=301408323 instance=ExtResource("5_en8a7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0148566365, 0.9129009, 0.5533952)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15265806, 0.9129009, 0.5055944)
 
 [node name="dice_tray" parent="Dados" unique_id=687388341 instance=ExtResource("8_qgddj")]
 transform = Transform3D(0.23, 0, 0, 0, 0.23, 0, 0, 0, 0.23, 0.23325084, 0.85971, 0.6651957)
@@ -780,8 +756,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09388359, 0.9148772, 0.396
 [node name="Manzana" parent="Manzanas/Mammon" unique_id=1623798859 instance=ExtResource("12_ux7em")]
 transform = Transform3D(0.021650635, 0, 0.0125, 0, 0.025, 0, -0.0125, 0, 0.021650635, 0, 0, 0)
 
-[node name="ManzanaCara" parent="Manzanas/Mammon" unique_id=1274099743 instance=ExtResource("13_28cg8")]
-transform = Transform3D(-0.00044554658, 0, 0.024996027, 0, 0.024999999, 0, -0.024996027, 0, -0.00044554658, 0, 0, 0)
+[node name="ManzanaMordida" parent="Manzanas/Mammon" unique_id=1437609140 instance=ExtResource("14_nx4uf")]
+transform = Transform3D(0.021650635, 0, 0.0125, 0, 0.025, 0, -0.0125, 0, 0.021650635, 0, 0, 0)
 visible = false
 
 [node name="ManzanaSinNada" parent="Manzanas/Mammon" unique_id=261164231 instance=ExtResource("14_0b60g")]
@@ -794,8 +770,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22964483, 0.9148771, -0.411
 [node name="Manzana" parent="Manzanas/Player" unique_id=380510304 instance=ExtResource("12_ux7em")]
 transform = Transform3D(0.025, 0, 0, 0, 0.025, 0, 0, 0, 0.025, 0, 0, 0)
 
-[node name="ManzanaCara" parent="Manzanas/Player" unique_id=405921089 instance=ExtResource("13_28cg8")]
-transform = Transform3D(-0.00070932036, 0, -0.024989937, 0, 0.025, 0, 0.024989937, 0, -0.00070932036, 0, 0, 0)
+[node name="ManzanaMordida" parent="Manzanas/Player" unique_id=31446565 instance=ExtResource("14_nx4uf")]
+transform = Transform3D(0.025, 0, 0, 0, 0.025, 0, 0, 0, 0.025, 0, 0, 0)
 visible = false
 
 [node name="ManzanaSinNada" parent="Manzanas/Player" unique_id=1689449359 instance=ExtResource("14_0b60g")]

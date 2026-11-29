@@ -172,6 +172,10 @@ layout_mode = 1
 visible = false
 layout_mode = 1
 anchors_preset = 15
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
 next_scene_path = "uid://o2xwd4a126ke"
 
 [connection signal="mouse_entered" from="Buttons/PlayButton" to="." method="_on_play_button_mouse_entered"]

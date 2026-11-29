@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://4g2j6js01438" path="res://scenes/player/player.gd" id="1_8afob"]
 [ext_resource type="Shader" uid="uid://6wb1fn0s2d2l" path="res://assets/shaders/overlay.gdshader" id="2_dovo2"]
+[ext_resource type="Script" uid="uid://cwk07ykpb64w8" path="res://scenes/player/player_camera_controller.gd" id="2_p47bc"]
 [ext_resource type="PackedScene" uid="uid://6kx80ksk3eud" path="res://scenes/user_interface/pause_menu.tscn" id="3_gmlin"]
 [ext_resource type="PackedScene" uid="uid://cxe77inhrkw7t" path="res://scenes/user_interface/game_finished_menu.tscn" id="4_lvxji"]
 
@@ -224,6 +225,125 @@ _data = {
 &"room_transition": SubResource("Animation_lvxji")
 }
 
+[sub_resource type="Animation" id="Animation_0owmy"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0.20870268, -0.09790015)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera3D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.17453294, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_5gtgg"]
+resource_name = "die_to_general_view"
+length = 0.23333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.23333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.5110393, 0.54928535, -0.6007039), Vector3(0, 0.5618197, -0.5951088)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera3D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.23333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-1.362588, 0.7241761, 0), Vector3(-1.2037451, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_h17s1"]
+resource_name = "hand_to_die_view"
+length = 0.23333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.23333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0.20870268, -0.09790015), Vector3(-0.5110393, 0.54928535, -0.6007039)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera3D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.23333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.17453294, 0, 0), Vector3(-1.362588, 0.7241761, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_qek5x"]
+resource_name = "hand_to_general_view"
+length = 0.23333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.23333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0.20870268, -0.09790015), Vector3(0, 0.5618197, -0.5951088)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera3D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.23333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.17453294, 0, 0), Vector3(-1.2037451, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5gtgg"]
+_data = {
+&"RESET": SubResource("Animation_0owmy"),
+&"die_to_general_view": SubResource("Animation_5gtgg"),
+&"hand_to_die_view": SubResource("Animation_h17s1"),
+&"hand_to_general_view": SubResource("Animation_qek5x")
+}
+
 [node name="Player" type="CharacterBody3D" unique_id=1631573747 node_paths=PackedStringArray("game_finished_menu", "pause_menu", "anim_player")]
 script = ExtResource("1_8afob")
 game_finished_menu = NodePath("UILayer/GameFinished")
@@ -239,8 +359,10 @@ mesh = SubResource("CapsuleMesh_i4s4l")
 
 [node name="Neck" type="Node3D" parent="." unique_id=271700240]
 
-[node name="Camera3D" type="Camera3D" parent="Neck" unique_id=1455909664]
-transform = Transform3D(1, 0, 0, 0, 0.9848078, 0.1736482, 0, -0.1736482, 0.9848078, 0, 0.20870268, -0.09790015)
+[node name="Camera3D" type="Camera3D" parent="Neck" unique_id=1455909664 node_paths=PackedStringArray("camera_animator")]
+transform = Transform3D(1, 0, 0, 0, 0.9848077, 0.1736482, 0, -0.1736482, 0.9848077, 0, 0.20870268, -0.09790015)
+script = ExtResource("2_p47bc")
+camera_animator = NodePath("../AnimationCamera")
 
 [node name="MeshShader" type="MeshInstance3D" parent="Neck/Camera3D" unique_id=959073932]
 extra_cull_margin = 16384.0
@@ -249,6 +371,9 @@ mesh = SubResource("QuadMesh_1mbid")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Neck/Camera3D/MeshShader" unique_id=421823029]
 root_node = NodePath("../../../..")
 libraries/ = SubResource("AnimationLibrary_p47bc")
+
+[node name="AnimationCamera" type="AnimationPlayer" parent="Neck" unique_id=1513925301]
+libraries/ = SubResource("AnimationLibrary_5gtgg")
 
 [node name="UILayer" type="CanvasLayer" parent="." unique_id=598725348]
 
@@ -266,5 +391,6 @@ text = "Play Cards"
 [node name="GameFinished" parent="UILayer" unique_id=1445883583 instance=ExtResource("4_lvxji")]
 visible = false
 
+[connection signal="chair_interact" from="." to="Neck/Camera3D" method="_on_player_chair_interact"]
 [connection signal="animation_finished" from="Neck/Camera3D/MeshShader/AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
 [connection signal="pressed" from="UILayer/PlayCardsButton" to="." method="_on_play_cards_button_pressed"]

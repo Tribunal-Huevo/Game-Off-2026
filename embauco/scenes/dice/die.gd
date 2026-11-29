@@ -17,10 +17,6 @@ func _ready():
 	start_pos = global_position
 
 
-func _input(event):
-	if event.is_action_pressed("die_roll") && !is_rolling:
-		roll()
-
 
 func roll():
 	# Reset State
