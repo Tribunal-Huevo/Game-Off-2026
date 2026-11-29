@@ -6,7 +6,7 @@ const MOUSE_SENS: float = 0.01
 
 @onready var neck: Node3D = $Neck
 @onready var camera_player: Camera3D = $Neck/Camera3D
-@onready var play_cards_button: Button = $UILayer/PlayCardsButton
+#@onready var play_cards_button: Button = $UILayer/PlayCardsButton
 
 @export var game_finished_menu: Control
 @export var pause_menu : Control 
@@ -85,27 +85,9 @@ func _look_vertical(event: InputEventMouseMotion) -> void:
 	neck.rotation.x = deg_to_rad(clamp(rad_to_deg(neck.rotation.x), -90, 50))
 
 
-#func _walking(delta: float) -> void:
-	## Add the gravity.
-	#if not is_on_floor():
-		#velocity += get_gravity() * delta
-	#
-	#var input_dir := Input.get_vector("left", "right", "forward", "backwards")
-	#var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-	#
-	#if direction:
-		#velocity.x = direction.x * SPEED
-		#velocity.z = direction.z * SPEED
-	#else:
-		#velocity.x = move_toward(velocity.x, 0, SPEED)
-		#velocity.z = move_toward(velocity.z, 0, SPEED)
-#
-	#move_and_slide()
-
-
 func _on_game_manager_player_step() -> void:
 	hand.begin_player_step()
-	play_cards_button.visible = true
+	#play_cards_button.visible = true
 
 
 func _on_play_cards_button_pressed() -> void:
@@ -113,7 +95,7 @@ func _on_play_cards_button_pressed() -> void:
 
 func play_current_cards() -> bool:
 	if hand.confirm_card_selection():
-		play_cards_button.visible = false
+		#play_cards_button.visible = false
 		step_ended.emit()
 		return true
 	return false

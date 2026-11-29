@@ -18,6 +18,7 @@ func confirm_card_selection() -> bool:
 	if selected_cards.size() > 0:
 		play_cards.emit(selected_cards)
 		_end_player_step()
+		selected_cards = []
 		return true
 	return false
 

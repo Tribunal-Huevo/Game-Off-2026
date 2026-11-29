@@ -869,7 +869,7 @@ visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22964483, 0.9148771, -0.41110858)
 
 [node name="Manzana" parent="Manzanas/Player" unique_id=380510304 instance=ExtResource("12_ux7em")]
-transform = Transform3D(0.025, 0, 0, 0, 0.025, 0, 0, 0, 0.025, 0.122877836, 0, 0.03560531)
+transform = Transform3D(0.025, 0, 0, 0, 0.025, 0, 0, 0, 0.025, 0, 0, 0)
 
 [node name="ManzanaMordida" parent="Manzanas/Player" unique_id=31446565 instance=ExtResource("14_nx4uf")]
 transform = Transform3D(0.025, 0, 0, 0, 0.025, 0, 0, 0, 0.025, 0, 0, 0)
