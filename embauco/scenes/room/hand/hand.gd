@@ -8,10 +8,15 @@ const REFERENCE_HAND = 10		#Tamaño de mano donde se alcanza el ancho maximo
 
 @export var curve : Curve		#curva que organiza el abanico de cartas en horizontal
 
+func reset_hand() -> void:
+	_discard_hand()
+
 # Descarta toda la mano
 func _discard_hand() -> void:
 	for card in get_children():
 		remove_child(card)
+		if is_instance_valid(card):
+			card.queue_free()
 
 #organiza la mano y gestiona el hover (es lo del último if)
 func _organize_hand() -> void:

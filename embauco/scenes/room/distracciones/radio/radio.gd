@@ -60,3 +60,17 @@ func _on_radio_timer_timeout() -> void:
 
 func get_is_radio_active() -> bool:
 	return _is_radio_active
+
+func reset_radio() -> void:
+	_is_radio_active = false
+	if _radio_timer != null:
+		_radio_timer.stop()
+	_random_wait = randf_range(min_wait_seconds, max_wait_seconds)
+	SoundManager.stop_emitter3D(radio_loop_emitter)
+	SoundManager.stop_emitter3D(radio_off_emitter)
+	if radio_animator != null and radio_animator.has_animation("RESET"):
+		radio_animator.play("RESET")
+
+
+func _on_game_manager_game_reset() -> void:
+	reset_radio()

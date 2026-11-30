@@ -384,3 +384,24 @@ func _on_animation_player_pepo_animation_started(anim_name: StringName) -> void:
 		thunder_distraction = false
 		radio_distraction = false
 		screamer_on = false
+		
+func reset_mammon() -> void:
+	mammon_life = MAX_LIFE
+	player_life = MAX_LIFE
+	acction = Action.waiting
+	_referecePalo = Card.Palos.OROS
+	radio_distraction = false
+	thunder_distraction = false
+	screamer_on = false
+	if behaviour_tree != null:
+		behaviour_tree.enabled = false
+	if animationPlayerRightHand != null and animationPlayerRightHand.has_animation("RESET"):
+		animationPlayerRightHand.play("RESET")
+	if animationPlayerLeftHand != null and animationPlayerLeftHand.has_animation("RESET"):
+		animationPlayerLeftHand.play("RESET")
+	if animationPlayerPepo != null and animationPlayerPepo.has_animation("Idle"):
+		animationPlayerPepo.play("Idle")
+
+
+func _on_game_manager_game_reset() -> void:
+	reset_mammon()

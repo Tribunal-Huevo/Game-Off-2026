@@ -56,3 +56,11 @@ func play_animation_rayo() -> void:
 		return
 	var anim_name: StringName = THUNDER_ANIMATIONS.pick_random()
 	rayo_animation.play(anim_name)
+
+func reset_thunder() -> void:
+	random_wait = randf_range(min_wait_seconds, max_wait_seconds)
+	if rayo_animation != null and rayo_animation.has_animation("RESET"):
+		rayo_animation.play("RESET")
+
+func _on_game_manager_game_reset() -> void:
+	reset_thunder()

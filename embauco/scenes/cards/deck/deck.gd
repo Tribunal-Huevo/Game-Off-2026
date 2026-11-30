@@ -93,3 +93,12 @@ func _on_game_manager_draw_setup(mammon_hand: Hand, player_hand: Hand) -> void:
 func _on_card_can_shift(can_shift: bool, card: Card) -> void:
 	# TODO. Si quisieramos hacer algo con la carta, ahí la tenemos
 	shift_label.visible = can_shift
+
+func reset_all_deck() -> void:
+	reset_deck()
+	if deck_animator != null and deck_animator.has_animation("RESET"):
+		deck_animator.play("RESET")
+
+
+func _on_game_manager_game_reset() -> void:
+	reset_all_deck()

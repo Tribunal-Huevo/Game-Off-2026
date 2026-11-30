@@ -1,9 +1,11 @@
 extends Control
 
 @export var tittle_label: Label
+@export var main_menu_scene: PackedScene
+
+signal retry_requested
 
 func _ready() -> void:
-	# Recorre todos los botones hijos de $Buttons y les conecta el hover automáticamente
 	for child in $Buttons.find_children("*", "BaseButton", true, false):
 		if child is BaseButton:
 			child.mouse_entered.connect(_on_button_hover)
@@ -12,20 +14,23 @@ func _ready() -> void:
 func _on_button_hover() -> void:
 	SoundManager.play_hover()
 
-func set_tittle(text : String) -> void:
+func set_tittle(text: String) -> void:
 	tittle_label.text = text
 
 func _on_exit_button_pressed() -> void:
-	# TODO añadir diálogo de confirmación
+	# TODO Añadir confirmación
 	SoundManager.stop_ambiente()
 	SoundManager.stop_pause_snapshot()
 	SoundManager.play_click()
 	get_tree().paused = false
-	get_tree().change_scene_to_packed(load("uid://lblen380snyu"))
-
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	var target := main_menu_scene if main_menu_scene != null else load("uid://lblen380snyu") as PackedScene
+	if target != null:
+		get_tree().call_deferred("change_scene_to_packed", target)
 
 func _on_retry_button_pressed() -> void:
 	SoundManager.play_click()
 	SoundManager.stop_music_menu()
-	# Recargar de nuevo la escena actual
-	get_tree().reload_current_scene()
+	get_tree().paused = false
+	visible = false
+	retry_requested.emit()

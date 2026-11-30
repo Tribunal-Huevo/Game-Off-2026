@@ -537,3 +537,20 @@ func set_mute(toggled_on: bool) -> void:
 	var idx := AudioServer.get_bus_index(master_bus_name)
 	if idx != -1:
 		AudioServer.set_bus_mute(idx, toggled_on)
+
+# En godot_backend.gd (el script de tu backend)
+func reset_backend() -> void:
+	_ambiente_activo = false
+	_crujidos_loop_id += 1
+	_stingers_loop_id += 1
+	_kill_tween(_music_tween)
+	_kill_tween(_lluvia_tween)
+	_kill_tween(_pause_tween)
+	if music_menu_player and music_menu_player.playing:
+		music_menu_player.stop()
+	if ambiente_crujidos_player and ambiente_crujidos_player.playing:
+		ambiente_crujidos_player.stop()
+	if ambiente_stingers_player and ambiente_stingers_player.playing:
+		ambiente_stingers_player.stop()
+	if ambiente_lluvia_player and ambiente_lluvia_player.has_method("stop"):
+		ambiente_lluvia_player.stop()

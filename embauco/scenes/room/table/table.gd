@@ -219,3 +219,20 @@ func _on_mammon_player_caught(caught: bool) -> void:
 		player_lives -= 1
 	player_caught.emit(caught, player_lives)
 	#Podríamos dar feedback positivo si hace trampa y no le pilla
+
+
+func _on_game_manager_game_reset() -> void:
+	reset_table()
+	
+func reset_table() -> void:
+	_clear_table()
+	player_lives = VIDAS_INICIALES
+	mammon_lives = VIDAS_INICIALES
+	player_rounds = 0
+	mammon_rounds = 0
+	player_won = false
+	_state = State.PLAYING
+	_waiting_for_resolve_turn = false
+	_waiting_for_resolve_caught = false
+	manzanas_setup.emit()
+	player_can_cheat.emit()

@@ -135,3 +135,9 @@ func _on_mammon_player_caught(caught: bool) -> void:
 
 func _on_table_player_can_cheat() -> void:
 	set_can_play(true)
+
+
+func _on_game_manager_game_reset() -> void:
+	reset_hand()
+	selected_cards.clear()
+	_can_play = true

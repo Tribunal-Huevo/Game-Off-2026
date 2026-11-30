@@ -18,13 +18,28 @@ const MOUSE_SENS: float = 0.01
 # The chair manages the seated state and horizontal look while seated.
 var current_chair: StaticBody3D = null
 var is_sitting: bool = false
+var _initial_transform: Transform3D
+var _initial_neck_position: Vector3
+var _initial_neck_rotation: Vector3
 
 signal step_ended
 signal fade_black_reached
 signal chair_interact(sit_down : bool) # propagar la señal para quien lo necesite: la cámara
 
 func _ready() -> void:
+	_initial_transform = global_transform
+	_initial_neck_position = neck.position
+	_initial_neck_rotation = neck.rotation
+	reset_player_state()
 	anim_player.play("in_transition")
+
+func reset_player_state() -> void:
+	global_transform = _initial_transform
+	neck.position = _initial_neck_position
+	neck.rotation = _initial_neck_rotation
+	velocity = Vector3.ZERO
+	current_chair = null
+	is_sitting = false
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
@@ -127,9 +142,8 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "end_transition":
 		if game_finished_menu:
 			game_finished_menu.visible = true
-		if is_instance_valid(pause_menu):
-			pause_menu.queue_free()
-			pause_menu = null
+		if is_instance_valid(pause_menu) and pause_menu.has_method("set_game_finished_locked"):
+			pause_menu.set_game_finished_locked(true)
 
 
 func _on_chair_chair_interact(sit_down: bool) -> void:

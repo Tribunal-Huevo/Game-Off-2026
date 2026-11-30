@@ -1,11 +1,10 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://dkshrc0chgaxq"]
 
-[ext_resource type="Texture2D" uid="uid://hx83b06yqp64" path="res://assets/sprites/Pepo/ElViejoPepoMiradaPicara.png" id="1_0k7eq"]
+[ext_resource type="Texture2D" uid="uid://ceynls6auyrl8" path="res://assets/sprites/Pepo/ElViejoPepo.png" id="1_0k7eq"]
 
 [resource]
 transparency = 2
 alpha_scissor_threshold = 0.5
 alpha_antialiasing_mode = 0
-albedo_color = Color(0.86382985, 0.86382985, 0.86382985, 0.8699729)
 albedo_texture = ExtResource("1_0k7eq")
 metallic_specular = 0.0

@@ -89,3 +89,9 @@ func get_current_camera_state() -> CameraStates :
 
 func _on_player_chair_interact(sit_down: bool) -> void:
 	_resetCamera()
+
+func reset_camera_state() -> void:
+	_resetCamera()
+
+func _on_game_manager_game_reset() -> void:
+	reset_camera_state()

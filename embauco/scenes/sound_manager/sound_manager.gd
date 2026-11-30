@@ -110,3 +110,10 @@ func set_mute(toggled_on: bool) -> void:
 	
 func get_backend_mode() -> BackendMode:
 	return backend_mode
+
+# En sound_manager.gd
+func reset_sound_manager() -> void:
+	stop_pause_snapshot()
+	stop_music_menu()
+	stop_ambiente()
+	_call_backend("reset_backend")

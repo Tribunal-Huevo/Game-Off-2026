@@ -17,6 +17,7 @@ signal player_step
 signal table_step(die_result: Card.Palos, mammon_revealed_palo: Card.Palos)
 signal game_finished(player_won: bool)
 signal table_setup
+signal game_reset
 
 enum GameStates {
 	DRAW_CARD,
@@ -28,12 +29,11 @@ enum GameStates {
 	PILLAO_TOLAI,
 }
 
-# Iniciar el setup temporal para probar
-# no se puedeaqui porque el resto no ha cargado
-#func _ready() -> void:
-	#_setup()
-
-
+func reset_game_manager() -> void:
+	_current_state = GameStates.DRAW_CARD
+	_die_result = Card.Palos.OROS
+	_mammon_revealed_palo = Card.Palos.OROS
+	initialized = false
 
 func _setup() -> void:
 	table_setup.emit()
@@ -41,14 +41,10 @@ func _setup() -> void:
 
 # HACK temporal para probar
 func _input(event: InputEvent) -> void:
-	if  event.is_action_pressed("mammon_draws") && (_current_state != GameStates.GAME_FINISHED):
+	if event.is_action_pressed("mammon_draws") && (_current_state != GameStates.GAME_FINISHED):
 		if !initialized:
 			initialized = true
 			_setup()
-		#else:
-			#_current_state = GameStates.DRAW_CARD
-			#_next_step()
-
 
 func _next_step() -> void:
 	print(GameStates.find_key(_current_state))
@@ -67,7 +63,6 @@ func _next_step() -> void:
 		GameStates.GAME_FINISHED:
 			_table_step()
 
-
 func _draw_step() -> void: # Both mammon and player draw
 	draw_step.emit(mammon_hand, player_hand)
 
@@ -78,9 +73,9 @@ func _mammon_step() -> void: # Mammon chooses and plays his cards (Maybe reveali
 	mammon_step.emit(_die_result) # Pass current potentiated palo, get mammon's revealed palo
 
 func _player_step() -> void: # Player chooses and plays cards
-	player_step.emit()
+	player_step.emit() # CARDS_PLAYED The table chooses winning hand and deals damage -> REPEAT / WIN / LOSE
 
-func _table_step() -> void: # CARDS_PLAYED The table chooses winning hand and deals damage -> REPEAT / WIN / LOSE
+func _table_step() -> void:
 	table_step.emit(_die_result, _mammon_revealed_palo)
 
 func _game_finished() -> void:
@@ -90,46 +85,35 @@ func _game_finished() -> void:
 #func _mammon_te_pilla():
 	#pass
 
-
 func _on_deck_draw_step_ended() -> void:
 	_current_state = GameStates.ROLL_DIE
 	_next_step()
-
 
 func _on_table_die_step_ended(die_result: Card.Palos) -> void:
 	_current_state = GameStates.MAMMON_PLAYS
 	_die_result = die_result
 	_next_step()
 
-
 func _on_mammon_step_ended(revealed_palo: Card.Palos) -> void:
 	_current_state = GameStates.PLAYER_PLAYS
 	_mammon_revealed_palo = revealed_palo
 	_next_step()
 
-
 func _on_player_step_ended() -> void:
 	_current_state = GameStates.CARDS_PLAYED
 	_next_step()
 
-
 func _on_table_table_step_ended() -> void:
-	# TODO Gestionar si se gana / pierde
 	_current_state = GameStates.DRAW_CARD
 	_next_step()
 
-
 func _on_deck_draw_setup_ended() -> void:
-	# TODO Continuar, por ejemplo si teníamos que esperar a alguna animación
 	_current_state = GameStates.ROLL_DIE
 	_next_step()
 
-
 func _on_table_round_finished(player_won: bool) -> void:
 	# TODO Meter animaciones y/o transiuciones y seguir con la siguiente ronda
-	#_setup()
 	pass
-
 
 func _on_table_match_finished(player_won: bool) -> void:
 	# TODO Transición a vídeo, historia, texto o animación final
@@ -137,20 +121,23 @@ func _on_table_match_finished(player_won: bool) -> void:
 	_current_state = GameStates.GAME_FINISHED
 	game_finished.emit(player_won)
 
-
 func _on_environment_room_changed() -> void:
-	# TODO Meter animaciones y/o transiuciones y seguir con la siguiente ronda
-	#_setup()
+# TODO Meter animaciones y/o transiuciones y seguir con la siguiente ronda
 	pass
 
-
 func _on_player_fade_black_reached() -> void:
-	# TODO Meter animaciones y/o transiuciones y seguir con la siguiente ronda
+# TODO Meter animaciones y/o transiciones y seguir con la siguiente ronda
 	_setup()
-	#pass
-
 
 func _on_mammon_player_caught(caught: bool) -> void:
 	# Screamer: animación + sonido
 	# Manzana, Bajar Vida al player y comprobar si ha perdido
 	pass
+
+
+func _on_game_finished_retry_requested() -> void:
+	SoundManager.reset_sound_manager()
+	reset_game_manager()
+	game_reset.emit()
+	initialized = true
+	call_deferred("_setup")
