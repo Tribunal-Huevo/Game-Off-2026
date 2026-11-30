@@ -160,31 +160,39 @@ func _on_mammon_hand_play_card(card: Card, rev: bool) -> void:
 # Al terminar la animación que siga la ejecución normal de resolve_turn(). Conectar con señal y animación
 # Comprueba quien ha ganado, le resta vida al otro y comprueba si se termina la partida
 func _on_animator_manzanas_animation_finished(anim_name: StringName) -> void:
-	if anim_name != "RESET":
-		# el jugador puede volver a hacer trampas
-		var round_ended := player_lives <= 0 or mammon_lives <= 0
-		if round_ended:
-			if player_won:
-				player_rounds += 1
-			else:
-				mammon_rounds += 1
+	if anim_name == &"RESET":
+		return
 
-		var match_ended := player_rounds == RONDAS_PARA_GANAR or mammon_rounds == RONDAS_PARA_GANAR
-		# Solo cambiamos el State si estaba esperando, no si le ha pillado haciendo trampa
-		if _waiting_for_resolve_turn:
-			_state = State.MATCH_FINISHED if match_ended else State.TURN_FINISHED
-		# Cuando se termine la ronda, el gamemanager debería hacer un fade o algo, transicionar a la siguiente partida y prepararlo de nuevo
-		if match_ended: # Si termina la partida, en principio el fin de ronda ya no nos importa
-			match_finished.emit(player_won)
-		elif round_ended:
-			round_finished.emit(player_won)
-		# si estaba esperando a pasar de turno lo pasa
-		elif _waiting_for_resolve_turn:
-			_waiting_for_resolve_turn = false
-			next_turn()
-		# SI le ha pillado haciendo trampa
+	var round_ended := player_lives <= 0 or mammon_lives <= 0
+	if round_ended:
+		if player_won:
+			player_rounds += 1
 		else:
-			player_can_cheat.emit()
+			mammon_rounds += 1
+
+	var match_ended := player_rounds >= RONDAS_PARA_GANAR or mammon_rounds >= RONDAS_PARA_GANAR
+
+	if match_ended:
+		_waiting_for_resolve_turn = false
+		_state = State.MATCH_FINISHED
+		match_finished.emit(player_won)
+		return
+
+	if round_ended:
+		_waiting_for_resolve_turn = false
+		_state = State.TURN_FINISHED
+		round_finished.emit(player_won)
+		return
+
+	if _waiting_for_resolve_turn:
+		_waiting_for_resolve_turn = false
+		_state = State.TURN_FINISHED
+		next_turn()
+		return
+
+	# Caso de trampa / animación de pillado
+	player_can_cheat.emit()
+
 
 func _on_game_manager_table_setup() -> void:
 	# Limpiamos la mesa

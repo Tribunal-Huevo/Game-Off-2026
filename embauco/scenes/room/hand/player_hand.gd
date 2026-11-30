@@ -50,8 +50,11 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 
 
-# FIXME Cambiar el borde y hacerlo bien
 func _on_card_mouse_left_click(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int, card: Card) -> void:
+	if not is_instance_valid(card):
+		_clean_invalid_selected_cards()
+		return
+		
 	if event.is_action_released("interact"):
 		if card not in selected_cards and selected_cards.size() < 4:
 			card.set_selected(true)
@@ -70,6 +73,10 @@ func _on_card_mouse_left_click(_camera: Node, event: InputEvent, _event_position
 		if selected_cards.size() == 1:
 			selected_cards[0].set_can_shift(true)
 
+func _clean_invalid_selected_cards() -> void:
+	selected_cards = selected_cards.filter(func(c: Card) -> bool:
+		return is_instance_valid(c) and c.get_parent() == self
+	)
 
 # Cuando el raton esta encima de una carta la marca como selected
 func _on_card_mouse_entered(card: Card) -> void:
@@ -115,6 +122,7 @@ func _on_deck_card_drawn(card: Card, requester: Node) -> void:
 
 func _on_game_manager_table_setup() -> void:
 	_discard_hand()
+	selected_cards.clear()
 
 
 func set_can_play(can_cheat : bool) -> void:
