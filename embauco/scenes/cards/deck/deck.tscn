@@ -4,10 +4,23 @@
 [ext_resource type="Script" uid="uid://c5krwske0bvih" path="res://tools/generate_deck_model.gd" id="2_dales"]
 [ext_resource type="PackedScene" uid="uid://cew1x4yua7lxf" path="res://assets/models/deck/carta_para_mazo.glb" id="3_7ugnv"]
 [ext_resource type="FontFile" uid="uid://dsl1po38akuxi" path="res://assets/fonts/Kings-Regular.ttf" id="4_ef6j1"]
+[ext_resource type="PackedScene" uid="uid://oelbq2owrwjj" path="res://scenes/sound_manager/Emitters/Emitter3D.tscn" id="5_fiatb"]
+[ext_resource type="AudioStream" uid="uid://di6kmhvq3j8th" path="res://assets/audio/SFX/Cards/ReverseCard/ReverseCard-01.wav" id="6_qcksc"]
+[ext_resource type="AudioStream" uid="uid://385m2m7414sf" path="res://assets/audio/SFX/Cards/ReverseCard/ReverseCard-02.wav" id="7_adgag"]
+[ext_resource type="AudioStream" uid="uid://bia4eyx5l1325" path="res://assets/audio/SFX/Cards/ReverseCard/ReverseCard-03.wav" id="8_1jcki"]
+[ext_resource type="AudioStream" uid="uid://cr05ypq7siibg" path="res://assets/audio/SFX/Cards/ReverseCard/ReverseCard-04.wav" id="9_dxqks"]
 
-[node name="Deck" type="Node3D" unique_id=2121647248 node_paths=PackedStringArray("shift_label")]
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ackxa"]
+streams_count = 4
+stream_0/stream = ExtResource("6_qcksc")
+stream_1/stream = ExtResource("7_adgag")
+stream_2/stream = ExtResource("8_1jcki")
+stream_3/stream = ExtResource("9_dxqks")
+
+[node name="Deck" type="Node3D" unique_id=2121647248 node_paths=PackedStringArray("shift_label", "shift_sound_event")]
 script = ExtResource("1_upthg")
 shift_label = NodePath("ShiftLabel")
+shift_sound_event = NodePath("Emitter3d")
 
 [node name="ShiftLabel" type="Label3D" parent="." unique_id=147279565]
 transform = Transform3D(-1.639177e-07, 0, 3.75, 0, 3.75, 0, -3.75, 0, -1.639177e-07, 0, 0.11377905, 0)
@@ -142,3 +155,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.039, 0)
 
 [node name="CardSpawn" type="Marker3D" parent="." unique_id=1715391300]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.062974714, 0)
+
+[node name="Emitter3d" parent="." unique_id=204082 node_paths=PackedStringArray("godot_player_3d") instance=ExtResource("5_fiatb")]
+godot_player_3d = NodePath("AudioStreamPlayer3D")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Emitter3d" unique_id=1784170571]
+stream = SubResource("AudioStreamRandomizer_ackxa")
+unit_size = 1.0
+max_distance = 10.0
+bus = &"SFX"

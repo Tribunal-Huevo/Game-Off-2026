@@ -174,6 +174,43 @@ _limits = [-1.0, 1.0, 0.0, 1.0]
 _data = [Vector2(0, -1), 0.0, 2.0, 0, 1, Vector2(1, 1), 2.0, 0.0, 1, 0]
 point_count = 2
 
+[sub_resource type="Animation" id="Animation_3ptxy"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_gu5c1"]
+resource_name = "shift_animation"
+length = 0.4666700243387371
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.10000001, 0.23333335, 0.33333334, 0.40000004, 0.4666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, -0.31316826, 0), Vector3(0, 0.26248348, 0), Vector3(0, -0.007202166, 0), Vector3(0, 0.15015227, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3ptxy"]
+_data = {
+&"RESET": SubResource("Animation_3ptxy"),
+&"shift_animation": SubResource("Animation_gu5c1")
+}
+
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_0k7eq"]
 random_pitch = 1.122462
 streams_count = 2
@@ -429,9 +466,13 @@ script = ExtResource("11_tlscr")
 copy_scale = false
 curve = SubResource("Curve_3bvxj")
 
-[node name="Deck" parent="." unique_id=2121647248 node_paths=PackedStringArray("_card_generator") instance=ExtResource("6_roefk")]
+[node name="Deck" parent="." unique_id=2121647248 node_paths=PackedStringArray("_card_generator", "deck_animator") instance=ExtResource("6_roefk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.057884336, 0.8619931, -0.36892533)
 _card_generator = NodePath("../CardGenerator")
+deck_animator = NodePath("DeckAnimator")
+
+[node name="DeckAnimator" type="AnimationPlayer" parent="Deck" unique_id=78779826]
+libraries/ = SubResource("AnimationLibrary_3ptxy")
 
 [node name="Card" parent="." unique_id=1719931975 instance=ExtResource("6_xj15e")]
 transform = Transform3D(15.880002, 0, 0, 0, 15.88, 0, 0, 0, 15.880002, -5.086941, 1.5425136, 2.0921297)

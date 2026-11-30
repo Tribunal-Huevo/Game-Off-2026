@@ -6,6 +6,8 @@ const _VALUES: Array[int] = [1, 2, 3, 4, 5, 6, 7, 10, 11, 12]
 @onready var deck_cards: Node3D = $DeckCards
 @export var _card_generator: CardGenerator
 @export var initial_hand: int = 7
+@export var shift_sound_event: Node3D
+@export var deck_animator: AnimationPlayer
 
 # TODO Posiblemente eliminar @onready var card_spawn: Marker3D = $CardSpawn 
 var _cards: Array[CardData] = []
@@ -57,7 +59,10 @@ func _draw_card(parent: Node3D) -> Card:
 func _on_player_hand_swap_top_card_requested(card: Card) -> void:
 	if _cards.is_empty() or card.state != Card.States.ON_HAND or card.card_data == null:
 		return
-
+	# Sonido y animación
+	shift_sound_event.play()
+	deck_animator.play("shift_animation")
+	
 	var next_card: CardData = _cards.back()
 	# La carta que damos se queda arriba para el próximo robo.
 	_cards[-1] = card.card_data
