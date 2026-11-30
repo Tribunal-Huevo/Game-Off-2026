@@ -43,6 +43,7 @@ func _generate_deck() -> void:
 func reset_deck() -> void:
 	_cards = _cards_setup.duplicate()
 	_cards.shuffle()
+	shift_label.visible = false
 
 
 func _draw_card(parent: Node3D) -> Card:

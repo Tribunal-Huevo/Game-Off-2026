@@ -7,6 +7,7 @@ extends Node3D
 
 signal step_ended(revealed_palo: Card.Palos)
 signal mamon_play_card(card: Card, rev: bool)
+signal player_caught(caught: bool)
 
 const MAX_LIFE = 3
 const MAX_CARDS = 8
@@ -18,6 +19,10 @@ const DAMPLIG = 0.9 #lo uso para reducir ciertas probabilidades
 @onready var acction:Action = Action.waiting
 var  _referecePalo:Card.Palos = Card.Palos.OROS #por si acaso le he puesto un valor por defecto
 
+var radio_distraction : bool = false
+var thunder_distraction : bool = false
+var screamer_on : bool = false
+		
 enum Action{
 	waiting,
 	clueless,
@@ -32,9 +37,12 @@ enum Action{
 func _ready():
 	animationPlayerRightHand.play("RESET")
 	animationPlayerLeftHand.play("RESET")
-	animationPlayerPepo.play("RESET")
+	animationPlayerPepo.play("Idle")
 	#deactivate_ai() lo sustituyo porque si no emitiría una señal de end step
 	behaviour_tree.enabled = false
+	#radio_distraction = false
+	#thunder_distraction = false
+	#screamer_on = false
 
 
 func _on_game_manager_mammon_step(die_result: Card.Palos) -> void:
@@ -44,15 +52,21 @@ func _on_game_manager_mammon_step(die_result: Card.Palos) -> void:
 
 
 func _on_thunder_thunder_start() -> void:
+	if screamer_on:
+		return
 	# Se distrae solo si no está en proceso de colocar una carta
 	# Deja de estar distraido al terminar su animación
-	animationPlayerPepo.play("Looking_Thunder")
+	thunder_distraction = true
+	animationPlayerPepo.play("looking_thunder")
 
 
 func _on_table_radio_start() -> void:
+	if screamer_on:
+		return
 	# Se distrae solo si no está en proceso de colocar una carta y comienza su animación.
 	# Deja de estar distraido al terminar su animación
-	animationPlayerPepo.play("Looking_Radio")
+	radio_distraction = true
+	animationPlayerPepo.play("looking_radio")
 
 #Activa la ejecución del behaviour tree todos los frames
 func activate_ai() -> void:
@@ -346,3 +360,27 @@ func play_not_Reveal_conservative() -> void:
 	acction = Action.waiting
 	deactivate_ai()
 	
+func get_distracted() -> bool:
+	return radio_distraction || thunder_distraction
+
+#func _on_animation_player_pepo_animation_finished(anim_name: StringName) -> void:
+	#if anim_name in [&"looking_thunder", &"looking_radio"]:
+		#thunder_distraction = false
+		#radio_distraction = false
+
+# Podríamos dar feedback positivo si hace trampa y no le pilla
+func _on_player_hand_swap_top_card_requested(card: Card) -> void:
+	var caught: bool = not get_distracted()
+	player_caught.emit(caught)
+	# TODO Animación y sonido del mammon pillándole
+	if caught:
+		screamer_on = true
+		animationPlayerPepo.play("player_caught")
+
+
+# Al empezar la animación de Idle uiere decir que no estamos distraidos con nada
+func _on_animation_player_pepo_animation_started(anim_name: StringName) -> void:
+	if anim_name == "Idle":
+		thunder_distraction = false
+		radio_distraction = false
+		screamer_on = false

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://5rcpa2xjvdi5" path="res://scenes/mammon/mammon.gd" id="1_8owtr"]
 [ext_resource type="Texture2D" uid="uid://bj0ys2sju44ly" path="res://assets/animations/ManosRecortadas/Derecha/D_1_19.png" id="2_4ltei"]
+[ext_resource type="Script" uid="uid://yss6e4ganwfq" path="res://scenes/mammon/distract_label_debug.gd" id="2_evcsu"]
 [ext_resource type="Texture2D" uid="uid://dfnb5vxbfm2g3" path="res://assets/animations/ManosRecortadas/Derecha/D_2_18.png" id="3_ov326"]
 [ext_resource type="Texture2D" uid="uid://ce3i5lg17uo4b" path="res://assets/animations/ManosRecortadas/Derecha/D_3_17.png" id="4_fr22g"]
 [ext_resource type="Texture2D" uid="uid://boiuafc0cel5b" path="res://assets/animations/ManosRecortadas/Derecha/D_4_16.png" id="5_dbqim"]
@@ -983,134 +984,6 @@ tracks/4/keys = {
 "values": [Vector3(0.75, 0.75, 0.75)]
 }
 
-[sub_resource type="Animation" id="Animation_rm43v"]
-resource_name = "Looking_Radio"
-length = 0.8
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:mesh:material:albedo_texture")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.033333335, 0.46666667),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 1,
-"values": [ExtResource("23_6p6rh"), ExtResource("25_5tr5u"), ExtResource("23_6p6rh")]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".:rotation")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.06666667, 0.10000001, 0.13333334, 0.16666667, 0.2, 0.23333335, 0.26666668, 0.3, 0.33333334, 0.36666667, 0.40000004, 0.43333334),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [Vector3(1.5707964, -4.3711385e-08, 0), Vector3(1.424124, -1.5707967, -1.5707966), Vector3(1.5707964, -4.3711385e-08, 0), Vector3(1.424124, -1.5707967, -1.5707966), Vector3(1.5707964, -4.3711385e-08, 0), Vector3(1.424124, -1.5707967, -1.5707966), Vector3(1.5707964, -4.3711385e-08, 0), Vector3(1.424124, -1.5707967, -1.5707966), Vector3(1.5707964, -4.3711385e-08, 0), Vector3(1.424124, -1.5707967, -1.5707966), Vector3(1.5707964, -4.3711385e-08, 0), Vector3(1.424124, -1.5707967, -1.5707966), Vector3(1.5707964, -4.3711385e-08, 0)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath(".:mesh:material:albedo_color")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.43333334, 0.46666667, 0.56666666, 0.8),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(0, 0, 0, 0.5058824), Color(0, 0, 0, 0.5058824), Color(1, 1, 1, 1)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath(".:scale")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.033333335, 0.46666667),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 1,
-"values": [Vector3(0.75, 0.75, 0.75), Vector3(-0.75, 0.75, 0.75), Vector3(0.75, 0.75, 0.75)]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath(".:position")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.8),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(-0.03627627, 0.810235, -0.2480855), Vector3(-0.03627627, 0.810235, -0.2480855)]
-}
-
-[sub_resource type="Animation" id="Animation_0gg30"]
-resource_name = "Looking_Thunder"
-length = 0.6
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:mesh:material:albedo_texture")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.033333335, 0.26666668),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 1,
-"values": [ExtResource("23_6p6rh"), ExtResource("25_5tr5u"), ExtResource("23_6p6rh")]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".:rotation")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.06666667, 0.10000001, 0.13333334, 0.16666667),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 1,
-"values": [Vector3(1.5707964, -4.3711385e-08, 0), Vector3(1.424124, -1.5707967, -1.5707966), Vector3(1.5707964, -4.3711385e-08, 0), Vector3(1.424124, -1.5707967, -1.5707966), Vector3(1.5707964, -4.3711385e-08, 0)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath(".:mesh:material:albedo_color")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.16666667, 0.26666668, 0.36666667, 0.6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(0, 0, 0, 0.5058824), Color(0, 0, 0, 0.5058824), Color(1, 1, 1, 1)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath(".:position")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.6),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(-0.03627627, 0.810235, -0.2480855), Vector3(-0.03627627, 0.810235, -0.2480855)]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath(".:scale")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0.75, 0.75, 0.75)]
-}
-
 [sub_resource type="Animation" id="Animation_2ffsu"]
 length = 0.001
 tracks/0/type = "value"
@@ -1174,13 +1047,206 @@ tracks/4/keys = {
 "values": [Vector3(-0.75, 0.75, 0.75)]
 }
 
+[sub_resource type="Animation" id="Animation_rm43v"]
+resource_name = "looking_radio"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:mesh:material:albedo_texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.46666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [ExtResource("23_6p6rh"), ExtResource("25_5tr5u"), ExtResource("23_6p6rh")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.10000001, 0.13333334, 0.16666667, 0.2, 0.23333335, 0.26666668, 0.3, 0.33333334, 0.36666667, 0.40000004, 0.43333334),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector3(1.5707964, -4.3711385e-08, 0), Vector3(1.424124, -1.5707967, -1.5707966), Vector3(1.5707964, -4.3711385e-08, 0), Vector3(1.424124, -1.5707967, -1.5707966), Vector3(1.5707964, -4.3711385e-08, 0), Vector3(1.424124, -1.5707967, -1.5707966), Vector3(1.5707964, -4.3711385e-08, 0), Vector3(1.424124, -1.5707967, -1.5707966), Vector3(1.5707964, -4.3711385e-08, 0), Vector3(1.424124, -1.5707967, -1.5707966), Vector3(1.5707964, -4.3711385e-08, 0), Vector3(1.424124, -1.5707967, -1.5707966), Vector3(1.5707964, -4.3711385e-08, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:mesh:material:albedo_color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.43333334, 0.46666667, 0.56666666, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(0, 0, 0, 0.5058824), Color(0, 0, 0, 0.5058824), Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.46666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [Vector3(0.75, 0.75, 0.75), Vector3(-0.75, 0.75, 0.75), Vector3(0.75, 0.75, 0.75)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.03627627, 0.810235, -0.2480855), Vector3(-0.03627627, 0.810235, -0.2480855)]
+}
+
+[sub_resource type="Animation" id="Animation_0gg30"]
+resource_name = "looking_thunder"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:mesh:material:albedo_texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.26666668),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [ExtResource("23_6p6rh"), ExtResource("25_5tr5u"), ExtResource("23_6p6rh")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.10000001, 0.13333334, 0.16666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector3(1.5707964, -4.3711385e-08, 0), Vector3(1.424124, -1.5707967, -1.5707966), Vector3(1.5707964, -4.3711385e-08, 0), Vector3(1.424124, -1.5707967, -1.5707966), Vector3(1.5707964, -4.3711385e-08, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:mesh:material:albedo_color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.26666668, 0.36666667, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(0, 0, 0, 0.5058824), Color(0, 0, 0, 0.5058824), Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.03627627, 0.810235, -0.2480855), Vector3(-0.03627627, 0.810235, -0.2480855)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.75, 0.75, 0.75)]
+}
+
+[sub_resource type="Animation" id="Animation_evcsu"]
+resource_name = "player_caught"
+length = 0.13333334
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:mesh:material:albedo_texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("24_267ac")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.016821137, 0.13333334),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.03627627, 0.810235, -0.2480855), Vector3(-0.036, 0.81, 1.355), Vector3(-0.036, 0.81, -0.839)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1.5707964, -4.3711385e-08, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.75, 0.75, 0.75)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".:mesh:material:albedo_color")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.0625585, 0.13333334),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.47843137, 0.47843137, 0.47843137, 0.5019608), Color(0.47843137, 0.47843137, 0.47843137, 0.5019608)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_h5s07"]
 _data = {
 &"All_Frames": SubResource("Animation_aeyxh"),
 &"Idle": SubResource("Animation_h5s07"),
-&"Looking_Radio": SubResource("Animation_rm43v"),
-&"Looking_Thunder": SubResource("Animation_0gg30"),
-&"RESET": SubResource("Animation_2ffsu")
+&"RESET": SubResource("Animation_2ffsu"),
+&"looking_radio": SubResource("Animation_rm43v"),
+&"looking_thunder": SubResource("Animation_0gg30"),
+&"player_caught": SubResource("Animation_evcsu")
 }
 
 [sub_resource type="BoxMesh" id="BoxMesh_8w0r3"]
@@ -1191,6 +1257,13 @@ script = ExtResource("1_8owtr")
 animationPlayerRightHand = NodePath("MeshInstance3D/MeshRightHand/AnimationPlayerRightHand")
 animationPlayerLeftHand = NodePath("MeshInstance3D/MeshLeftHand/AnimationPlayerLeftHand")
 animationPlayerPepo = NodePath("MeshInstance3D/MeshPepo/AnimationPlayerPepo")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1066806597 node_paths=PackedStringArray("mammon")]
+transform = Transform3D(-6.687842e-08, 0, 1.53, 0, 1.53, 0, -1.53, 0, -6.687842e-08, 0.45512605, 0.91483057, 0)
+alpha_cut = 1
+text = "Te Veo"
+script = ExtResource("2_evcsu")
+mammon = NodePath("..")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=592366203]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
@@ -1224,13 +1297,14 @@ mesh = SubResource("PlaneMesh_w7mgy")
 [node name="AnimationPlayerPepo" type="AnimationPlayer" parent="MeshInstance3D/MeshPepo" unique_id=882996309]
 libraries/ = SubResource("AnimationLibrary_h5s07")
 speed_scale = 0.125
-next/Looking_Radio = &"Idle"
-next/Looking_Thunder = &"Idle"
+next/looking_radio = &"Idle"
+next/looking_thunder = &"Idle"
+next/player_caught = &"Idle"
 
 [node name="BeehaveTree" type="Node" parent="." unique_id=1533989651 node_paths=PackedStringArray("blackboard", "actor")]
 script = ExtResource("25_o6vnm")
 actor_node_path = NodePath("..")
-blackboard = NodePath("@Node@87961")
+blackboard = NodePath("@Node@28498")
 actor = NodePath("..")
 metadata/_custom_type_script = "uid://bb0t2ovl7wifo"
 
@@ -1394,3 +1468,4 @@ visible = false
 mesh = SubResource("BoxMesh_8w0r3")
 
 [connection signal="animation_finished" from="MeshInstance3D/MeshRightHand/AnimationPlayerRightHand" to="BeehaveTree/SequenceComposite/DelayDecorator/SequenceComposite/Action_put_card" method="_on_animation_player_right_hand_animation_finished"]
+[connection signal="animation_started" from="MeshInstance3D/MeshPepo/AnimationPlayerPepo" to="." method="_on_animation_player_pepo_animation_started"]

@@ -148,3 +148,9 @@ func _on_player_fade_black_reached() -> void:
 	# TODO Meter animaciones y/o transiuciones y seguir con la siguiente ronda
 	_setup()
 	#pass
+
+
+func _on_mammon_player_caught(caught: bool) -> void:
+	# Screamer: animación + sonido
+	# Manzana, Bajar Vida al player y comprobar si ha perdido
+	pass

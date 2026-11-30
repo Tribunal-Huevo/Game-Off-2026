@@ -25,3 +25,14 @@ func _on_table_turn_resolved(player_score: int, mammon_score: int, player_won: b
 
 func _on_table_manzanas_setup() -> void:
 	manzanas_animator.play("RESET")
+
+
+func _on_table_player_caught(caught: bool, player_lives: int) -> void:
+	if caught:
+		match player_lives :
+			2:
+				manzanas_animator.play("BocadoPlayer_1")
+			1:
+				manzanas_animator.play("BocadoPlayer_2")
+			0:
+				manzanas_animator.play("BocadoPlayer_3")

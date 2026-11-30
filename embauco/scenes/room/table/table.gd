@@ -22,6 +22,8 @@ signal turn_resolved(player_score: int, mammon_score: int, player_won: bool, pla
 signal round_finished(player_won: bool)
 signal match_finished(player_won: bool)
 signal manzanas_setup
+signal player_caught(caught: bool, player_lives: int)
+signal player_can_cheat
 
 var player_lives := VIDAS_INICIALES
 var mammon_lives := VIDAS_INICIALES
@@ -29,7 +31,12 @@ var player_rounds := 0
 var mammon_rounds := 0
 var _state := State.PLAYING
 var player_won : bool
+var _waiting_for_resolve_turn : bool = false
+var _waiting_for_resolve_caught : bool = false
 
+func _ready() -> void:
+	_waiting_for_resolve_turn = false
+	_waiting_for_resolve_caught = false
 
 func _place_card(card: Card, row: Marker3D, card_state: Card.States) -> bool:
 	if _state != State.PLAYING or row.get_child_count() >= MAX_CARTAS_POR_JUGADA:
@@ -93,7 +100,9 @@ func _on_game_manager_table_step(_die_result: Card.Palos, _mammon_revealed_palo:
 	#_resolve_turn()
 
 
+# Resta la vida al perderor
 func _resolve_turn() -> void:
+	_waiting_for_resolve_turn = true
 	var player_score := _sum_row(fila_jugador)
 	var mammon_score := _sum_row(fila_mammon)
 	# Si hay empate, Mammon se lleva el turno.
@@ -104,7 +113,6 @@ func _resolve_turn() -> void:
 		player_lives -= 1
 	# Aquí meter la animación de la manzana / perder vida y esperar hasta que termine
 	turn_resolved.emit(player_score, mammon_score, player_won, player_lives, mammon_lives)
-
 
 
 func next_turn() -> void:
@@ -149,10 +157,12 @@ func _on_mammon_hand_play_card(card: Card, rev: bool) -> void:
 					play_card_mammon_sound_event.play()
 
 
-# Al terminar la animación que siga la ejecución normal. Conectar con señal y animación
+# Al terminar la animación que siga la ejecución normal de resolve_turn(). Conectar con señal y animación
+# Comprueba quien ha ganado, le resta vida al otro y comprueba si se termina la partida
 func _on_animator_manzanas_animation_finished(anim_name: StringName) -> void:
 	if anim_name != "RESET":
-		var round_ended := player_lives == 0 or mammon_lives == 0
+		# el jugador puede volver a hacer trampas
+		var round_ended := player_lives <= 0 or mammon_lives <= 0
 		if round_ended:
 			if player_won:
 				player_rounds += 1
@@ -160,14 +170,21 @@ func _on_animator_manzanas_animation_finished(anim_name: StringName) -> void:
 				mammon_rounds += 1
 
 		var match_ended := player_rounds == RONDAS_PARA_GANAR or mammon_rounds == RONDAS_PARA_GANAR
-		_state = State.MATCH_FINISHED if match_ended else State.TURN_FINISHED
+		# Solo cambiamos el State si estaba esperando, no si le ha pillado haciendo trampa
+		if _waiting_for_resolve_turn:
+			_state = State.MATCH_FINISHED if match_ended else State.TURN_FINISHED
 		# Cuando se termine la ronda, el gamemanager debería hacer un fade o algo, transicionar a la siguiente partida y prepararlo de nuevo
 		if match_ended: # Si termina la partida, en principio el fin de ronda ya no nos importa
 			match_finished.emit(player_won)
 		elif round_ended:
 			round_finished.emit(player_won)
-		else:
+		# si estaba esperando a pasar de turno lo pasa
+		elif _waiting_for_resolve_turn:
+			_waiting_for_resolve_turn = false
 			next_turn()
+		# SI le ha pillado haciendo trampa
+		else:
+			player_can_cheat.emit()
 
 func _on_game_manager_table_setup() -> void:
 	# Limpiamos la mesa
@@ -178,9 +195,19 @@ func _on_game_manager_table_setup() -> void:
 	_state = State.PLAYING
 	# Reseteamos manzanas
 	manzanas_setup.emit()
+	# Permitimos hacer trampas
+	player_can_cheat.emit()
 	print("\n************\nSETUP MESA:\nRondas Player: ", player_rounds, "\nRondas Mammon: ", mammon_rounds, "\n************\n")
 
 
 func _on_bell_animation_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "touch":
 		_resolve_turn()
+
+
+func _on_mammon_player_caught(caught: bool) -> void:
+	# Si lo pilla, activamos la resta de vida del player con la animación de la manzana y miramos si ha perdido
+	if caught:
+		player_lives -= 1
+	player_caught.emit(caught, player_lives)
+	#Podríamos dar feedback positivo si hace trampa y no le pilla

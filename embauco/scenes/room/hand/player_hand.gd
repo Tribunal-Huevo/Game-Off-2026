@@ -6,7 +6,7 @@ var selected_cards: Array[Card]
 # TODO Cambiar a play_cards(cards: Array[Card])
 signal play_cards(card: Array[Card])
 signal swap_top_card_requested(card: Card)
-
+var _can_play : bool = true
 
 func begin_player_step() -> void:
 	for card: Card in get_children():
@@ -16,6 +16,8 @@ func begin_player_step() -> void:
 
 
 func confirm_card_selection() -> bool:
+	if !_can_play:
+		return false
 	if selected_cards.size() > 0:
 		play_cards.emit(selected_cards)
 		_end_player_step()
@@ -31,6 +33,8 @@ func _end_player_step() -> void:
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
+	if not _can_play:
+		return
 	if not event.is_action_pressed("swap_top_card") or selected_cards.size() != 1:
 		return
 
@@ -38,9 +42,10 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	if not is_instance_valid(card) or card.get_parent() != self:
 		return
 	var c_area := card.get_node("Area3D") as Area3D
-	if not c_area.input_ray_pickable:
+	if not c_area.input_ray_pickable: 
 		return
-
+	
+	# aquí se hace la trampa y se comprueba si mammon está distraido solo si no resolviendo está la animación porue ya le ha pillado
 	swap_top_card_requested.emit(card)
 	get_viewport().set_input_as_handled()
 
@@ -110,3 +115,15 @@ func _on_deck_card_drawn(card: Card, requester: Node) -> void:
 
 func _on_game_manager_table_setup() -> void:
 	_discard_hand()
+
+
+func set_can_play(can_cheat : bool) -> void:
+	_can_play = can_cheat
+
+
+func _on_mammon_player_caught(caught: bool) -> void:
+	set_can_play(!caught)
+
+
+func _on_table_player_can_cheat() -> void:
+	set_can_play(true)

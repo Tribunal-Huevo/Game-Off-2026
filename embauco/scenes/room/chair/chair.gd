@@ -39,36 +39,36 @@ func _ready() -> void:
 
 func _sit_down(player_to_sit: Player) -> void:
 	occupant = player_to_sit
-	
-	#Guardar la posición y la cámara para restaurarlas cuando nos levantemos
-	standing_neck_y = player_to_sit.neck.position.y
-	standing_neck_pitch = player_to_sit.neck.rotation.x
-	standing_position = player_to_sit.global_position
-	# Aumentar fov
-	var camera: Camera3D = player_to_sit.neck.get_node("Camera3D")
-	standing_fov = camera.fov
-	camera.fov = 45.0
-	
-	player_to_sit.current_chair = self # Bool para sentarse o no
-	player_to_sit.is_sitting = true
-	player_to_sit.get_node("CollisionShape3D").set_deferred("disabled", true)
-	
-	# Colocamos al jugador en la silla y cámara hacia la mesa
-	player_to_sit.global_position = _sit_position.global_position + Vector3.UP * 0.7
-	player_to_sit.velocity = Vector3.ZERO
-	
-	seated_neck_y = standing_neck_y - 0.6
-	seated_neck_pitch = deg_to_rad(-12.0)
-	seated_global_y = global_rotation.y
-	player_to_sit.global_rotation.y = seated_global_y
-	player_to_sit.neck.rotation.x = seated_neck_pitch
-	player_to_sit.neck.position.y = seated_neck_y
-	
-	# Cursor para interactuar con las cartas
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	
-	# Emite que se sienta y lo recoge el player
-	chair_interact.emit(true)
+	if occupant != null:
+		#Guardar la posición y la cámara para restaurarlas cuando nos levantemos
+		standing_neck_y = player_to_sit.neck.position.y
+		standing_neck_pitch = player_to_sit.neck.rotation.x
+		standing_position = player_to_sit.global_position
+		# Aumentar fov
+		var camera: Camera3D = player_to_sit.neck.get_node("Camera3D")
+		standing_fov = camera.fov
+		camera.fov = 45.0
+		
+		player_to_sit.current_chair = self # Bool para sentarse o no
+		player_to_sit.is_sitting = true
+		player_to_sit.get_node("CollisionShape3D").set_deferred("disabled", true)
+		
+		# Colocamos al jugador en la silla y cámara hacia la mesa
+		player_to_sit.global_position = _sit_position.global_position + Vector3.UP * 0.7
+		player_to_sit.velocity = Vector3.ZERO
+		
+		seated_neck_y = standing_neck_y - 0.6
+		seated_neck_pitch = deg_to_rad(-12.0)
+		seated_global_y = global_rotation.y
+		player_to_sit.global_rotation.y = seated_global_y
+		player_to_sit.neck.rotation.x = seated_neck_pitch
+		player_to_sit.neck.position.y = seated_neck_y
+		
+		# Cursor para interactuar con las cartas
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		
+		# Emite que se sienta y lo recoge el player
+		chair_interact.emit(true)
 
 
 

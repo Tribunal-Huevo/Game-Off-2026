@@ -1334,6 +1334,7 @@ libraries/ = SubResource("AnimationLibrary_q5fop")
 [node name="Node3D" type="Node3D" parent="." unique_id=1597245884]
 
 [connection signal="manzanas_setup" from="." to="Manzanas" method="_on_table_manzanas_setup"]
+[connection signal="player_caught" from="." to="Manzanas" method="_on_table_player_caught"]
 [connection signal="turn_resolved" from="." to="Manzanas" method="_on_table_turn_resolved"]
 [connection signal="radio_start" from="Radio" to="." method="_on_radio_radio_start"]
 [connection signal="roll_finished" from="Dados/Dice/D8" to="." method="_on_d_8_roll_finished"]
