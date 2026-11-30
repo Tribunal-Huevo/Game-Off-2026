@@ -3,15 +3,13 @@ extends Hand
 
 var selected_cards: Array[Card]
 
-# TODO Cambiar a play_cards(cards: Array[Card])
 signal play_cards(card: Array[Card])
 signal swap_top_card_requested(card: Card)
 
 
 func begin_player_step() -> void:
 	for card: Card in get_children():
-		var c_area := card.get_node("Area3D") as Area3D
-		c_area.input_ray_pickable = true # Detecta el ratón
+		card.selectable = true
 	selected_cards = []
 
 
@@ -26,8 +24,7 @@ func confirm_card_selection() -> bool:
 
 func _end_player_step() -> void:
 	for card: Card in get_children():
-		var c_area := card.get_node("Area3D") as Area3D
-		c_area.input_ray_pickable = false # No detecta el ratón
+		card.selectable = false
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -45,15 +42,13 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 
 
-# FIXME Cambiar el borde y hacerlo bien
-func _on_card_mouse_left_click(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int, card: Card) -> void:
-	if event.is_action_released("interact"):
-		if card not in selected_cards and selected_cards.size() < 4:
-			card.set_selected(true)
-			selected_cards.append(card)
-		else:
-			card.set_selected(false)
-			selected_cards.erase(card)
+func _on_card_mouse_left_click(card: Card) -> void:
+	if card not in selected_cards and selected_cards.size() < 4:
+		card.set_selected(true)
+		selected_cards.append(card)
+	else:
+		card.set_selected(false)
+		selected_cards.erase(card)
 
 
 # Cuando el raton esta encima de una carta la marca como selected
@@ -72,12 +67,10 @@ func _on_card_mouse_exited(card: Card) -> void:
 func _new_card_on_hand(card: Card) -> void:
 	var c_area := card.get_node("Area3D") as Area3D
 	
-	c_area.mouse_entered.connect(_on_card_mouse_entered.bind(card))
-	c_area.mouse_exited.connect(_on_card_mouse_exited.bind(card))
+	card.cursor_hovering.connect(_on_card_mouse_entered)
+	card.cursor_unhovering.connect(_on_card_mouse_exited)
 	
-	c_area.input_event.connect(_on_card_mouse_left_click.bind(card))
-	
-	c_area.input_ray_pickable = false # No detecta el ratón
+	card.cursor_interaction.connect(_on_card_mouse_left_click)
 
 
 func _set_hover(card: Card) -> void:

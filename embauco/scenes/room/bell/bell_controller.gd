@@ -45,11 +45,15 @@ func _trigger_raycast() -> void:
 	var collider: Object = result["collider"]
 	# Comprueba si el impacto pertenece a este objeto Bell (o a un hijo suyo)
 	if collider == self or is_ancestor_of(collider):
-		_on_bell_clicked(result)
+		_on_bell_clicked()
 
-func _on_bell_clicked(hit_data: Dictionary) -> void:
+func _on_bell_clicked() -> void:
 	if player.play_current_cards():
 		bell_touched.emit()
 		#animacion y sonido
 		bell_emitter.play()
 		bell_animator_controller.play("touch")
+
+
+func interact():
+	_on_bell_clicked()

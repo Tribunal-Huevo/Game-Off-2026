@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://cwk07ykpb64w8" path="res://scenes/player/player_camera_controller.gd" id="2_p47bc"]
 [ext_resource type="PackedScene" uid="uid://6kx80ksk3eud" path="res://scenes/user_interface/pause_menu.tscn" id="3_gmlin"]
 [ext_resource type="PackedScene" uid="uid://cxe77inhrkw7t" path="res://scenes/user_interface/game_finished_menu.tscn" id="4_lvxji"]
+[ext_resource type="Texture2D" uid="uid://63jm1c54ehx6" path="res://assets/sprites/crosshair.png" id="6_75vfm"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lfwqu"]
 
@@ -365,11 +366,12 @@ mesh = SubResource("CapsuleMesh_i4s4l")
 [node name="Neck" type="Node3D" parent="." unique_id=271700240]
 
 [node name="Camera3D" type="Camera3D" parent="Neck" unique_id=1455909664 node_paths=PackedStringArray("camera_animator")]
-transform = Transform3D(1, 0, 0, 0, 0.9848075, 0.17364815, 0, -0.17364815, 0.9848075, 0, 0.20870268, -0.09790015)
+transform = Transform3D(1, 0, 0, 0, 0.9848074, 0.17364813, 0, -0.17364813, 0.9848074, 0, 0.20870268, -0.09790015)
 script = ExtResource("2_p47bc")
 camera_animator = NodePath("../AnimationCamera")
 
 [node name="MeshShader" type="MeshInstance3D" parent="Neck/Camera3D" unique_id=959073932]
+visible = false
 extra_cull_margin = 16384.0
 mesh = SubResource("QuadMesh_1mbid")
 
@@ -377,10 +379,38 @@ mesh = SubResource("QuadMesh_1mbid")
 root_node = NodePath("../../../..")
 libraries/ = SubResource("AnimationLibrary_p47bc")
 
+[node name="RayCast3D" type="RayCast3D" parent="Neck/Camera3D" unique_id=1976252828]
+target_position = Vector3(0, 0, -5)
+collide_with_areas = true
+
 [node name="AnimationCamera" type="AnimationPlayer" parent="Neck" unique_id=1513925301]
 libraries/ = SubResource("AnimationLibrary_5gtgg")
 
 [node name="UILayer" type="CanvasLayer" parent="." unique_id=598725348]
+
+[node name="Crosshair" type="Control" parent="UILayer" unique_id=1941429037]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="UILayer/Crosshair" unique_id=1470649452]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -37.0
+offset_top = -37.0
+offset_right = 37.0
+offset_bottom = 37.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_75vfm")
 
 [node name="PauseMenu" parent="UILayer" unique_id=1937535549 instance=ExtResource("3_gmlin")]
 visible = false

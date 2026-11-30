@@ -27,6 +27,13 @@ var state: States:
 	set(s): 
 		state = s
 		_card_played(s)
+		
+var hovering := false
+var selectable := false
+
+signal cursor_interaction(card: Card)
+signal cursor_hovering(card: Card)
+signal cursor_unhovering(card: Card)
 
 
 func flip_card() -> void:
@@ -61,4 +68,20 @@ func set_selected(selected: bool) -> void:
 	if overlay.next_pass is ShaderMaterial:
 		var overlay_next_pass := overlay.next_pass as ShaderMaterial
 		overlay_next_pass.set_shader_parameter("enabled", selected)
-		
+
+
+func interact():
+	if selectable:
+		cursor_interaction.emit(self)
+
+
+func cursor_hover():
+	if not hovering and selectable:
+		cursor_hovering.emit(self)
+		hovering = true
+
+
+func cursor_unhover():
+	if hovering and selectable:
+		cursor_unhovering.emit(self)
+		hovering = false

@@ -26,6 +26,7 @@ func _resume():
 	get_tree().paused = false
 	SoundManager.play_back()
 	SoundManager.stop_pause_snapshot()
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
 func _unhandled_key_input(event: InputEvent) -> void:

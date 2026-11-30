@@ -64,9 +64,6 @@ func _sit_down(player_to_sit: Player) -> void:
 	player_to_sit.neck.rotation.x = seated_neck_pitch
 	player_to_sit.neck.position.y = seated_neck_y
 	
-	# Cursor para interactuar con las cartas
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	
 	# Emite que se sienta y lo recoge el player
 	chair_interact.emit(true)
 
