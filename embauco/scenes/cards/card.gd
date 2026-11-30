@@ -1,6 +1,14 @@
 class_name Card
 extends Node3D
 
+@export var shift_label: Label3D
+@export var color_can_shift: Color
+@export var border_base_can_shift: float = 0.055
+@export var noise_strength_can_shift: float = 0.08
+var initial_border_color: Color
+var initial_base_can_shift: float = 0.036
+var initial_strength_can_shift: float = 0.033
+
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @export var revealed_sound_event: Node3D
 @onready var standing_model: Node3D = $StandingModel
@@ -28,6 +36,10 @@ var state: States:
 		state = s
 		_card_played(s)
 
+func _ready() -> void:
+	var overlay := front_quad.material_overlay as ShaderMaterial
+	_reset_shader_parameters(overlay, false)
+	shift_label.visible = false
 
 func flip_card() -> void:
 	revealed_sound_event.play()
@@ -55,10 +67,40 @@ func _card_played(s: States):
 			
 func set_selected(selected: bool) -> void:
 	var overlay := front_quad.material_overlay as ShaderMaterial
-	if overlay != null:
+	if _reset_shader_parameters(overlay, selected):
 		overlay.set_shader_parameter("enabled", selected)
-		
+
+func set_can_shift(can_shift: bool) -> void:
+	var overlay := front_quad.material_overlay as ShaderMaterial
+	_set_can_shift_shader_parameters(overlay, can_shift)
+	# TODO Habilitar interfaz visual sobre la carta "SHIFT" y sobre el mazo "SHIFT"
+	if can_shift:
+		shift_label.visible = true
+	else:
+		shift_label.visible = false
+
+func _set_can_shift_shader_parameters(overlay: ShaderMaterial, can_shift: bool) -> void:
 	if overlay.next_pass is ShaderMaterial:
 		var overlay_next_pass := overlay.next_pass as ShaderMaterial
+		if can_shift:
+			initial_border_color = overlay_next_pass.get_shader_parameter("border_color")
+			initial_base_can_shift = overlay_next_pass.get_shader_parameter("border_base")
+			initial_strength_can_shift = overlay_next_pass.get_shader_parameter("noise_strength")
+			overlay_next_pass.set_shader_parameter("border_color", color_can_shift)
+			overlay_next_pass.set_shader_parameter("border_base", border_base_can_shift)
+			overlay_next_pass.set_shader_parameter("noise_strength", noise_strength_can_shift)
+		else:
+			overlay_next_pass.set_shader_parameter("border_color", initial_border_color)
+			overlay_next_pass.set_shader_parameter("border_base", initial_base_can_shift)
+			overlay_next_pass.set_shader_parameter("noise_strength", initial_strength_can_shift)
+
+	
+func _reset_shader_parameters(overlay: ShaderMaterial, selected: bool) -> bool:
+	if overlay != null && overlay.next_pass is ShaderMaterial:
+		var overlay_next_pass := overlay.next_pass as ShaderMaterial
+		overlay_next_pass.set_shader_parameter("border_color", initial_border_color)
+		overlay_next_pass.set_shader_parameter("border_base", initial_base_can_shift)
+		overlay_next_pass.set_shader_parameter("noise_strength", initial_strength_can_shift)
 		overlay_next_pass.set_shader_parameter("enabled", selected)
-		
+		return true
+	return false

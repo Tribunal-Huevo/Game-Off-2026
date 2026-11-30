@@ -30,6 +30,420 @@
 [ext_resource type="AudioStream" uid="uid://l7crwydw428" path="res://assets/audio/SFX/bell/bell_mammon-03.wav" id="28_0nm3c"]
 [ext_resource type="AudioStream" uid="uid://dpyi0fhri4dk6" path="res://assets/audio/SFX/bell/bell_mammon-04.wav" id="29_t0y35"]
 
+[sub_resource type="Animation" id="Animation_t0y35"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.30545062, 0.7986497, -0.44154617)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 1.5081877, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1.6550001, 1.6550002, 1.6550001)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../MesaBuena/Velas/VelaMesa1:light_energy")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.706]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../MesaBuena/Velas2/VelaMesa2:light_energy")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.554]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../MesaBuena/Velas/VelaMesa1:omni_range")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.026]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../MesaBuena/Velas2/VelaMesa2:omni_range")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.876]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("../MesaBuena/Velas/VelaMesa1:omni_attenuation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [2.0]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("../MesaBuena/Velas2/VelaMesa2:omni_attenuation")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [2.0]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("../MesaBuena/Velas/VelaMesa1:light_color")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.99999684, 0.7369529, 0.34770235, 1)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("../MesaBuena/Velas2/VelaMesa2:light_color")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.99999684, 0.7369529, 0.34770235, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_0nm3c"]
+resource_name = "radio_distraction_five_seconds"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334, 0.5, 0.6666667, 0.8333334, 1, 1.1666666, 1.3333334, 1.5, 1.6666667, 1.8333334, 2, 2.1666667, 2.3333333, 2.5, 2.6666667, 2.8333335, 3, 3.1666665, 3.3333335, 3.5, 3.6666667, 3.8333335, 4, 4.1666665, 4.3333335, 4.5, 4.6666665, 4.8333335, 5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector3(-0.30545062, 0.7986497, -0.44154617), Vector3(-0.22828129, 0.7986497, -0.42858234), Vector3(-0.2117104, 0.7986497, -0.4849731), Vector3(-0.29208866, 0.7986497, -0.54404545), Vector3(-0.3170285, 0.7986497, -0.52203345), Vector3(-0.30545062, 0.7986497, -0.44154617), Vector3(-0.30545062, 0.7986497, -0.44154617), Vector3(-0.22828129, 0.7986497, -0.42858234), Vector3(-0.2117104, 0.7986497, -0.4849731), Vector3(-0.29208866, 0.7986497, -0.54404545), Vector3(-0.3170285, 0.7986497, -0.52203345), Vector3(-0.30545062, 0.7986497, -0.44154617), Vector3(-0.30545062, 0.7986497, -0.44154617), Vector3(-0.22828129, 0.7986497, -0.42858234), Vector3(-0.2117104, 0.7986497, -0.4849731), Vector3(-0.29208866, 0.7986497, -0.54404545), Vector3(-0.3170285, 0.7986497, -0.52203345), Vector3(-0.30545062, 0.7986497, -0.44154617), Vector3(-0.30545062, 0.7986497, -0.44154617), Vector3(-0.22828129, 0.7986497, -0.42858234), Vector3(-0.2117104, 0.7986497, -0.4849731), Vector3(-0.29208866, 0.7986497, -0.54404545), Vector3(-0.3170285, 0.7986497, -0.52203345), Vector3(-0.30545062, 0.7986497, -0.44154617), Vector3(-0.30545062, 0.7986497, -0.44154617), Vector3(-0.22828129, 0.7986497, -0.42858234), Vector3(-0.2117104, 0.7986497, -0.4849731), Vector3(-0.29208866, 0.7986497, -0.54404545), Vector3(-0.3170285, 0.7986497, -0.52203345), Vector3(-0.30545062, 0.7986497, -0.44154617), Vector3(-0.30545062, 0.7986497, -0.44154617)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334, 0.5, 0.6666667, 0.8333334, 1, 1.1666666, 1.3333334, 1.5, 1.6666667, 1.8333334, 2, 2.1666667, 2.3333333, 2.5, 2.6666667, 2.8333335, 3, 3.1666665, 3.3333335, 3.5, 3.6666667, 3.8333335, 4, 4.1666665, 4.3333335, 4.5, 4.6666665, 4.8333335, 5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector3(0, 1.5081877, 0), Vector3(0, 1.1484346, 0), Vector3(0, 1.7355591, 0), Vector3(0, 1.3231515, 0), Vector3(0, 1.8964655, 0), Vector3(0, 1.5081877, 0), Vector3(0, 1.5081877, 0), Vector3(0, 1.1484346, 0), Vector3(0, 1.7355591, 0), Vector3(0, 1.3231515, 0), Vector3(0, 1.8964655, 0), Vector3(0, 1.5081877, 0), Vector3(0, 1.5081877, 0), Vector3(0, 1.1484346, 0), Vector3(0, 1.7355591, 0), Vector3(0, 1.3231515, 0), Vector3(0, 1.8964655, 0), Vector3(0, 1.5081877, 0), Vector3(0, 1.5081877, 0), Vector3(0, 1.1484346, 0), Vector3(0, 1.7355591, 0), Vector3(0, 1.3231515, 0), Vector3(0, 1.8964655, 0), Vector3(0, 1.5081877, 0), Vector3(0, 1.5081877, 0), Vector3(0, 1.1484346, 0), Vector3(0, 1.7355591, 0), Vector3(0, 1.3231515, 0), Vector3(0, 1.8964655, 0), Vector3(0, 1.5081877, 0), Vector3(0, 1.5081877, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334, 0.5, 0.6666667, 0.8333334, 1, 1.1666666, 1.3333334, 1.5, 1.6666667, 1.8333334, 2, 2.1666667, 2.3333333, 2.5, 2.6666667, 2.8333335, 3, 3.1666665, 3.3333335, 3.5, 3.6666667, 3.8333335, 4, 4.1666665, 4.3333335, 4.5, 4.6666665, 4.8333335, 5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector3(1.6550001, 1.6550002, 1.6550001), Vector3(1.6550001, 1.6550002, 1.6550001), Vector3(1.6550002, 1.6550002, 1.6550002), Vector3(1.6550002, 1.6550002, 1.6550002), Vector3(1.6550001, 1.6550002, 1.6550001), Vector3(1.6550001, 1.6550002, 1.6550001), Vector3(1.6550001, 1.6550002, 1.6550001), Vector3(1.6550001, 1.6550002, 1.6550001), Vector3(1.6550002, 1.6550002, 1.6550002), Vector3(1.6550002, 1.6550002, 1.6550002), Vector3(1.6550001, 1.6550002, 1.6550001), Vector3(1.6550001, 1.6550002, 1.6550001), Vector3(1.6550001, 1.6550002, 1.6550001), Vector3(1.6550001, 1.6550002, 1.6550001), Vector3(1.6550002, 1.6550002, 1.6550002), Vector3(1.6550002, 1.6550002, 1.6550002), Vector3(1.6550001, 1.6550002, 1.6550001), Vector3(1.6550001, 1.6550002, 1.6550001), Vector3(1.6550001, 1.6550002, 1.6550001), Vector3(1.6550001, 1.6550002, 1.6550001), Vector3(1.6550002, 1.6550002, 1.6550002), Vector3(1.6550002, 1.6550002, 1.6550002), Vector3(1.6550001, 1.6550002, 1.6550001), Vector3(1.6550001, 1.6550002, 1.6550001), Vector3(1.6550001, 1.6550002, 1.6550001), Vector3(1.6550001, 1.6550002, 1.6550001), Vector3(1.6550002, 1.6550002, 1.6550002), Vector3(1.6550002, 1.6550002, 1.6550002), Vector3(1.6550001, 1.6550002, 1.6550001), Vector3(1.6550001, 1.6550002, 1.6550001), Vector3(1.6550001, 1.6550002, 1.6550001)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../MesaBuena/Velas/VelaMesa1:light_energy")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 3.4666667, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.706, 5.496, 1.706]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../MesaBuena/Velas2/VelaMesa2:light_energy")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 2, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.554, 3.73, 0.554]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../MesaBuena/Velas/VelaMesa1:omni_range")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.026, 1.026]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../MesaBuena/Velas2/VelaMesa2:omni_range")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.876, 0.876]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("../MesaBuena/Velas/VelaMesa1:omni_attenuation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.40000004, 0.6666667, 0.90000004, 1.1, 1.3000001, 1.5333334, 1.7666668, 2, 2.3000002, 2.5666668, 2.8333335, 3.0666668, 3.3000002, 3.5333335, 3.8000002, 4.1000004, 4.366667, 4.6333337, 4.8333335, 5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [2.0, -0.443, 5.019, 2.859, 5.866, -1.193, 3.926, 1.82, 4.122, 0.485, 6.439, 3.253, -1.159, 4.219, 2.882, 4.44, 1.095, 2.695, -0.106, 4.598, 4.25, 2.0]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("../MesaBuena/Velas2/VelaMesa2:omni_attenuation")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.26666668, 0.53333336, 0.90000004, 1.3666668, 1.7, 2, 2.3666668, 2.7, 3.0000002, 3.3333335, 3.6000001, 4, 4.366667, 4.7000003, 5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [2.0, 0.626, 3.501, -0.286, 2.111, 3.892, 0.565, -0.023, 1.912, 0.396, 2.648, 1.628, 3.261, 2.188, 0.562, 2.0]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("../MesaBuena/Velas/VelaMesa1:light_color")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 1.1, 2.8333335, 5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(0.99999684, 0.7369529, 0.34770235, 1), Color(0.998558, 0.43161744, 0.3177463, 1), Color(0.9185104, 0.40678558, 0.34838215, 1), Color(0.99999684, 0.7369529, 0.34770235, 1)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("../MesaBuena/Velas2/VelaMesa2:light_color")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 2, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0.99999684, 0.7369529, 0.34770235, 1), Color(0.99998945, 0.44864112, 0.32914072, 1), Color(0.99999684, 0.7369529, 0.34770235, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_pmdvx"]
+resource_name = "radio_distraction_loop"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334, 0.5, 0.6666667, 0.8333334, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector3(-0.30545062, 0.7986497, -0.44154617), Vector3(-0.22828129, 0.7986497, -0.42858234), Vector3(-0.22859187, 0.7986497, -0.48991057), Vector3(-0.2718861, 0.7986497, -0.41156152), Vector3(-0.29165706, 0.7986497, -0.45209518), Vector3(-0.2945805, 0.7986497, -0.45639366), Vector3(-0.30545062, 0.7986497, -0.44154617)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334, 0.5, 0.6666667, 0.8333334, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector3(0, 1.5081877, 0), Vector3(0, 1.1484346, 0), Vector3(0, 1.7355591, 0), Vector3(0, 1.1276778, 0), Vector3(0, 1.8964655, 0), Vector3(0, 1.206044, 0), Vector3(0, 1.5081877, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334, 0.5, 0.6666667, 0.8333334, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector3(1.6550001, 1.6550002, 1.6550001), Vector3(1.6550001, 1.6550002, 1.6550001), Vector3(1.6550002, 1.6550002, 1.6550002), Vector3(1.6550002, 1.6550002, 1.6550002), Vector3(1.6550001, 1.6550002, 1.6550001), Vector3(1.6550001, 1.6550002, 1.6550001), Vector3(1.6550001, 1.6550002, 1.6550001)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../MesaBuena/Velas/VelaMesa1:light_energy")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.23333335, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.706, 5.496, 1.706]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../MesaBuena/Velas2/VelaMesa2:light_energy")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.554, 3.73, 0.554]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../MesaBuena/Velas/VelaMesa1:omni_range")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.026, 1.026]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../MesaBuena/Velas2/VelaMesa2:omni_range")
+tracks/6/interp = 2
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.876, 0.876]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("../MesaBuena/Velas/VelaMesa1:omni_attenuation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.40000004, 0.6666667, 0.90000004, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [2.0, -0.443, 5.019, 2.859, 5.866, 2.0]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("../MesaBuena/Velas2/VelaMesa2:omni_attenuation")
+tracks/8/interp = 2
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.26666668, 0.53333336, 0.73333335, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [2.0, 0.626, 3.501, -0.286, 2.0]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("../MesaBuena/Velas/VelaMesa1:light_color")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.56666666, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0.99999684, 0.7369529, 0.34770235, 1), Color(0.998558, 0.43161744, 0.3177463, 1), Color(0.99999684, 0.7369529, 0.34770235, 1)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("../MesaBuena/Velas2/VelaMesa2:light_color")
+tracks/10/interp = 2
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 0.33333337, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0.99999684, 0.7369529, 0.34770235, 1), Color(0.99998945, 0.44864112, 0.32914072, 1), Color(0.99999684, 0.7369529, 0.34770235, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_t0y35"]
+_data = {
+&"RESET": SubResource("Animation_t0y35"),
+&"radio_distraction_five_seconds": SubResource("Animation_0nm3c"),
+&"radio_distraction_loop": SubResource("Animation_pmdvx")
+}
+
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_s6pat"]
 bounce = 1.0
 
@@ -718,9 +1132,13 @@ script = ExtResource("1_gexnd")
 play_card_mammon_sound_event = NodePath("Emitter3d_Mammon")
 play_card_player_sound_event = NodePath("Emitter3d_Player")
 
-[node name="Radio" parent="." unique_id=2012020491 instance=ExtResource("2_hqe7x")]
-transform = Transform3D(0.1035496, 0, 1.6517575, 0, 1.6550002, 0, -1.6517575, 0, 0.1035496, -0.30545062, 0.7986497, -0.44154617)
+[node name="Radio" parent="." unique_id=2012020491 node_paths=PackedStringArray("radio_animator") instance=ExtResource("2_hqe7x")]
+transform = Transform3D(0.10354968, 0, 1.6517575, 0, 1.6550002, 0, -1.6517575, 0, 0.10354968, -0.30545062, 0.7986497, -0.44154617)
+radio_animator = NodePath("RadioAnimator")
 min_wait_seconds = 15.0
+
+[node name="RadioAnimator" type="AnimationPlayer" parent="Radio" unique_id=1430879455]
+libraries/ = SubResource("AnimationLibrary_t0y35")
 
 [node name="MesaBuena" parent="." unique_id=247863000 instance=ExtResource("2_0wxp8")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
@@ -912,6 +1330,8 @@ bus = &"SFX_Gameplay"
 
 [node name="BellAnimationPlayer" type="AnimationPlayer" parent="Bell" unique_id=1304732371]
 libraries/ = SubResource("AnimationLibrary_q5fop")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=1597245884]
 
 [connection signal="manzanas_setup" from="." to="Manzanas" method="_on_table_manzanas_setup"]
 [connection signal="turn_resolved" from="." to="Manzanas" method="_on_table_turn_resolved"]

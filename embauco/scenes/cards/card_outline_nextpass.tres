@@ -52,12 +52,12 @@ default_input_values = [0, 0.0, 1, 2.0]
 operator = 2
 
 [sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_xl3ny"]
-parameter_name = "noiseStrength"
+parameter_name = "noise_strength"
 default_value_enabled = true
 default_value = 0.015
 
 [sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_rna7m"]
-parameter_name = "borderBase"
+parameter_name = "border_base"
 default_value_enabled = true
 default_value = 0.035
 
@@ -87,7 +87,7 @@ default_value_enabled = true
 operator = 2
 
 [sub_resource type="VisualShaderNodeColorParameter" id="VisualShaderNodeColorParameter_2nbh8"]
-parameter_name = "ColorParameter"
+parameter_name = "border_color"
 default_value_enabled = true
 default_value = Color(0, 0, 0, 1)
 

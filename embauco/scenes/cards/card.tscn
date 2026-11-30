@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ctm838b0xlda8" path="res://scenes/cards/card.gd" id="1_73nwn"]
 [ext_resource type="Shader" uid="uid://ovhqo0tkmqig" path="res://assets/shaders/cards_outline_shader.gdshader" id="2_8cu2g"]
+[ext_resource type="FontFile" uid="uid://dsl1po38akuxi" path="res://assets/fonts/Kings-Regular.ttf" id="2_ecjy3"]
 [ext_resource type="Shader" uid="uid://cltaoqw610su0" path="res://assets/shaders/cards_shader.gdshader" id="2_jl6rh"]
 [ext_resource type="Shader" uid="uid://b314komkfpsqo" path="res://scenes/cards/card_outline_nextpass.tres" id="2_mj4jy"]
 [ext_resource type="Texture2D" uid="uid://do285fkr7j1xa" path="res://icon.svg" id="4_4tkg3"]
@@ -15,16 +16,16 @@
 resource_local_to_scene = true
 render_priority = 1
 shader = ExtResource("2_mj4jy")
-shader_parameter/ColorParameter = Color(0, 0, 0, 0.87058824)
+shader_parameter/border_color = Color(0, 0, 0, 1)
 shader_parameter/spiral_turns = 0.44
 shader_parameter/Velocity = 0.135
-shader_parameter/noiseStrength = 0.02
-shader_parameter/borderBase = 0.015
+shader_parameter/noise_strength = 0.015
+shader_parameter/border_base = 0.035
 shader_parameter/enabled = false
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ecjy3"]
 resource_local_to_scene = true
-render_priority = 1
+render_priority = 2
 next_pass = SubResource("ShaderMaterial_8cu2g")
 shader = ExtResource("2_8cu2g")
 shader_parameter/outline_color = Color(0, 0, 0, 0.8352941)
@@ -121,9 +122,20 @@ stream_1/stream = ExtResource("6_8cu2g")
 stream_2/stream = ExtResource("7_mj4jy")
 stream_3/stream = ExtResource("8_ecjy3")
 
-[node name="Card" type="Node3D" unique_id=1719931975 node_paths=PackedStringArray("revealed_sound_event")]
+[node name="Card" type="Node3D" unique_id=1719931975 node_paths=PackedStringArray("shift_label", "revealed_sound_event")]
 script = ExtResource("1_73nwn")
+shift_label = NodePath("ShiftLabel")
+color_can_shift = Color(1, 0.8392157, 0.4117647, 1)
 revealed_sound_event = NodePath("Emitter3d")
+
+[node name="ShiftLabel" type="Label3D" parent="." unique_id=2137393313]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06297819, 0)
+pixel_size = 0.0005
+alpha_cut = 1
+alpha_scissor_threshold = 0.276
+alpha_hash_scale = 0.45
+text = "SHIFT"
+font = ExtResource("2_ecjy3")
 
 [node name="StandingModel" type="Node3D" parent="." unique_id=1823791369]
 

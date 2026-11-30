@@ -1,5 +1,6 @@
 extends Node3D
 
+@export var radio_animator: AnimationPlayer
 @export var radio_loop_emitter: SoundEmitter
 @export var radio_off_emitter: SoundEmitter
 #@export var radio_event: Node 
@@ -26,6 +27,7 @@ func _ready() -> void:
 	_radio_timer.one_shot = true
 	_radio_timer.wait_time = radio_loop_duration
 	_radio_timer.timeout.connect(_on_radio_timer_timeout)
+	radio_animator.play("RESET")
 	add_child(_radio_timer)
 
 func _process(delta: float) -> void:
@@ -43,6 +45,7 @@ func encender_radio(duracion : float = radio_loop_duration) -> void:
 	SoundManager.play_emitter3D(radio_loop_emitter)
 	_is_radio_active = true
 	_radio_timer.start(duracion)
+	radio_animator.play("radio_distraction_five_seconds")
 	emit_signal("radio_start")
 
 
