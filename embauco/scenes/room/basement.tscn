@@ -406,8 +406,9 @@ spot_range = 1.5380739
 spot_attenuation = -7.12
 spot_angle = 17.8
 
-[node name="CardGenerator" parent="." unique_id=1743155431 instance=ExtResource("5_tycko")]
+[node name="CardGenerator" parent="." unique_id=1743155431 node_paths=PackedStringArray("deck") instance=ExtResource("5_tycko")]
 texture_array = ExtResource("8_ks4rp")
+deck = NodePath("../Deck")
 
 [node name="Player" parent="." unique_id=1631573747 node_paths=PackedStringArray("hand") groups=["player"] instance=ExtResource("3_xj15e")]
 transform = Transform3D(-0.9998273, 0, -0.01858238, 0, 1, 0, 0.01858238, 0, -0.9998273, 0.9748256, 0.7747648, -0.37233895)

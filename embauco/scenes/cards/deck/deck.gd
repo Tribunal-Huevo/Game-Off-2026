@@ -2,6 +2,7 @@ extends Node3D
 
 const _VALUES: Array[int] = [1, 2, 3, 4, 5, 6, 7, 10, 11, 12]
 
+@export var shift_label: Label3D
 @onready var deck_cards: Node3D = $DeckCards
 @export var _card_generator: CardGenerator
 @export var initial_hand: int = 7
@@ -15,6 +16,7 @@ signal draw_step_ended
 signal draw_setup_ended
 
 func _ready() -> void:
+	shift_label.visible = false
 	_generate_deck()
 
 func _handle_draw(hand: Hand) -> void:
@@ -79,3 +81,9 @@ func _on_game_manager_draw_setup(mammon_hand: Hand, player_hand: Hand) -> void:
 		_handle_draw(player_hand)
 	# Puede que aquí fuera alguna animación y al terminar se emitiera su señal
 	draw_setup_ended.emit()
+
+
+
+func _on_card_can_shift(can_shift: bool, card: Card) -> void:
+	# TODO. Si quisieramos hacer algo con la carta, ahí la tenemos
+	shift_label.visible = can_shift

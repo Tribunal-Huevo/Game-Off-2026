@@ -8,12 +8,15 @@ extends Node3D
 var initial_border_color: Color
 var initial_base_can_shift: float = 0.036
 var initial_strength_can_shift: float = 0.033
+var _can_shift: bool = false
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @export var revealed_sound_event: Node3D
 @onready var standing_model: Node3D = $StandingModel
 @onready var laying_model: Node3D = $LayingModel
 @onready var front_quad: MeshInstance3D = $StandingModel/Front
+
+signal can_shift_signal(can_shift: bool)
 
 enum Palos {
 	OROS,
@@ -60,6 +63,8 @@ func _card_played(s: States):
 			standing_model.visible = false
 			laying_model.visible = true
 			laying_model.rotation = Vector3(0, 0, 0)
+			if _can_shift:
+				set_can_shift(false)
 		States.UNREVEALED:
 			standing_model.visible = false
 			laying_model.visible = true
@@ -71,13 +76,12 @@ func set_selected(selected: bool) -> void:
 		overlay.set_shader_parameter("enabled", selected)
 
 func set_can_shift(can_shift: bool) -> void:
+	_can_shift = can_shift
 	var overlay := front_quad.material_overlay as ShaderMaterial
 	_set_can_shift_shader_parameters(overlay, can_shift)
 	# TODO Habilitar interfaz visual sobre la carta "SHIFT" y sobre el mazo "SHIFT"
-	if can_shift:
-		shift_label.visible = true
-	else:
-		shift_label.visible = false
+	shift_label.visible = can_shift
+	can_shift_signal.emit(can_shift)
 
 func _set_can_shift_shader_parameters(overlay: ShaderMaterial, can_shift: bool) -> void:
 	if overlay.next_pass is ShaderMaterial:
