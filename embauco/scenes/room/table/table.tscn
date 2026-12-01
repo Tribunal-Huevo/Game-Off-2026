@@ -1236,10 +1236,6 @@ collision_mask = 12
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0128479, -0.40854174, 0.0029296875)
 shape = SubResource("BoxShape3D_h4t55")
 
-[node name="TimerDEPRUEBAS" type="Timer" parent="." unique_id=2073298219]
-wait_time = 3.0
-one_shot = true
-
 [node name="Emitter3d_Mammon" parent="." unique_id=204082 node_paths=PackedStringArray("godot_player_3d") instance=ExtResource("8_uvntk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.883, 0)
 godot_player_3d = NodePath("AudioStreamPlayer3D")

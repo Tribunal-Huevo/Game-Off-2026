@@ -6,7 +6,8 @@ const MOUSE_SENS: float = 0.01
 
 @onready var neck: Node3D = $Neck
 @onready var camera_player: Camera3D = $Neck/Camera3D
-#@onready var play_cards_button: Button = $UILayer/PlayCardsButton
+@onready var raycast: RayCast3D = $Neck/Camera3D/RayCast3D
+
 
 @export var game_finished_menu: Control
 @export var pause_menu : Control 
@@ -18,6 +19,7 @@ const MOUSE_SENS: float = 0.01
 # The chair manages the seated state and horizontal look while seated.
 var current_chair: StaticBody3D = null
 var is_sitting: bool = false
+var hovered_card: Card = null
 var _initial_transform: Transform3D
 var _initial_neck_position: Vector3
 var _initial_neck_rotation: Vector3
@@ -26,7 +28,7 @@ signal step_ended
 signal fade_black_reached
 signal chair_interact(sit_down : bool) # propagar la señal para quien lo necesite: la cámara
 
-func _ready() -> void:
+func _ready() -> void:	
 	_initial_transform = global_transform
 	_initial_neck_position = neck.position
 	_initial_neck_rotation = neck.rotation
@@ -50,6 +52,26 @@ func _input(event: InputEvent) -> void:
 			_sitting_camera(event)
 		else:
 			_walking_camera(event)
+		
+		if raycast.is_colliding():
+			var area = raycast.get_collider()
+			var card = area.get_parent()
+			
+			if card is Card:
+				if hovered_card != null and hovered_card != card:
+					hovered_card.cursor_unhover()
+				hovered_card = card
+				card.cursor_hover()
+
+		elif not raycast.is_colliding() and hovered_card != null:
+			hovered_card.cursor_unhover()
+			hovered_card = null
+		
+	elif event.is_action_pressed("interact") and raycast.is_colliding():
+		var area = raycast.get_collider()
+		
+		if area is Area3D:
+			area.get_parent().interact()
 
 
 func _physics_process(delta: float) -> void:
@@ -77,16 +99,16 @@ func _sitting_camera(event: InputEventMouseMotion) -> void:
 
 	global_rotation.y = current_chair.global_rotation.y + clampf(
 		giro_relativo,
-		deg_to_rad(-15.0),
-		deg_to_rad(15.0)
+		deg_to_rad(-45.0),
+		deg_to_rad(45.0)
 	)
 
 	# Inclinación vertical.
 	neck.rotate_x(-event.relative.y * sensibilidad_sentado)
 	neck.rotation.x = clampf(
 		neck.rotation.x,
-		deg_to_rad(-30.0),
-		deg_to_rad(5.0)
+		deg_to_rad(-60.0),
+		deg_to_rad(35.0)
 	)
 
 

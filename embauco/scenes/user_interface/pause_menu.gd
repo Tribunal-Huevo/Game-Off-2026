@@ -34,6 +34,7 @@ func _resume() -> void:
 	get_tree().paused = false
 	SoundManager.play_back()
 	SoundManager.stop_pause_snapshot()
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _on_settings_button_pressed() -> void:
 	SoundManager.play_click()
