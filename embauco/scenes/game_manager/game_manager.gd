@@ -40,11 +40,6 @@ func _setup() -> void:
 	table_setup.emit()
 	draw_setup.emit(mammon_hand, player_hand)
 
-## HACK temporal para probar
-#func _input(event: InputEvent) -> void:
-	#if event.is_action_pressed("mammon_draws") && (_current_state != GameStates.GAME_FINISHED):
-		#if not initialized:
-			#initialized = true
 
 func _start_game() -> void:
 	_setup()
@@ -83,10 +78,7 @@ func _table_step() -> void:
 
 func _game_finished() -> void:
 	game_finished.emit()
-	
-# TODO Posible función necesaria
-#func _mammon_te_pilla():
-	#pass
+
 
 func _on_deck_draw_step_ended() -> void:
 	_current_state = GameStates.ROLL_DIE

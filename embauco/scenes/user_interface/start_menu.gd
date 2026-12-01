@@ -1,10 +1,10 @@
 extends Control
 
 @onready var play_button: Button = $Buttons/PlayButton
-@onready var loading_screen: Control = $LoadingScreen
 
 @export var settings_menu: Node
 
+const LOADING_SCREEN := preload("uid://dmj3w26hg57qc")
 
 func _ready() -> void:
 	SoundManager.play_music_menu()
@@ -22,7 +22,7 @@ func _on_button_hover() -> void:
 func _on_play_button_pressed() -> void:
 	SoundManager.play_click()
 	SoundManager.stop_music_menu()
-	loading_screen.visible = true
+	get_tree().change_scene_to_packed(LOADING_SCREEN)
 
 
 func _on_settings_button_pressed() -> void:

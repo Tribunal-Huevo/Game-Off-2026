@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://dmj3w26hg57qc"]
 
 [ext_resource type="Script" uid="uid://c3b3v46gjrci4" path="res://scenes/user_interface/loading_screen.gd" id="1_m66k7"]
+[ext_resource type="FontFile" uid="uid://dsl1po38akuxi" path="res://assets/fonts/Kings-Regular.ttf" id="2_mbtox"]
 
 [node name="LoadingScreen" type="Control" unique_id=520453766]
 layout_mode = 3
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_right = -1152.0
@@ -12,17 +14,28 @@ script = ExtResource("1_m66k7")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1535011657]
 layout_mode = 0
-offset_left = -68.0
-offset_top = -40.0
-offset_right = 1204.0
-offset_bottom = 704.0
+offset_left = -233.0
+offset_top = -198.0
+offset_right = 1470.0
+offset_bottom = 872.0
 color = Color(0, 0, 0, 1)
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=875281588]
+visible = false
 layout_mode = 0
 offset_left = 464.0
 offset_top = 290.0
 offset_right = 666.0
 offset_bottom = 317.0
+
+[node name="Label" type="Label" parent="." unique_id=1976135906]
+layout_mode = 1
+offset_left = 38.0
+offset_top = 526.0
+offset_right = 340.0
+offset_bottom = 650.0
+theme_override_fonts/font = ExtResource("2_mbtox")
+theme_override_font_sizes/font_size = 88
+text = "Loading..."
 
 [connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
