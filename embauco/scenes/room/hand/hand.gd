@@ -1,7 +1,7 @@
 class_name Hand
 extends Node3D
 
-const HAND_WIDTH: float = 0.25	#Ancho maximo de mano
+var HAND_WIDTH: float = 0.25	#Ancho maximo de mano
 const HOVERY = 0.02 			#Movimiento del hover en y
 const HOVERZ = 0.02				#Movimiento del hover en z
 const REFERENCE_HAND = 10		#Tamaño de mano donde se alcanza el ancho maximo

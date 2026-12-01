@@ -551,5 +551,6 @@ bus = &"SFX_Ambient"
 [connection signal="dialogue_finished" from="Control/CanvasLayer/Label" to="GameManager" method="_on_label_dialogue_finished"]
 
 [editable path="Environment/Table"]
+[editable path="Environment/Table/Bell"]
 [editable path="Player"]
 [editable path="Control"]
