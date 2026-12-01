@@ -7,8 +7,9 @@ var _current_state: GameStates
 
 var _die_result: Card.Palos
 var _mammon_revealed_palo: Card.Palos
-var initialized := false
+#var initialized := false
 
+signal game_started
 signal draw_step(mammon_hand: Hand, player_hand: Hand)
 signal draw_setup(mammon_hand: Hand, player_hand: Hand)
 signal die_step
@@ -33,18 +34,20 @@ func reset_game_manager() -> void:
 	_current_state = GameStates.DRAW_CARD
 	_die_result = Card.Palos.OROS
 	_mammon_revealed_palo = Card.Palos.OROS
-	initialized = false
+	#initialized = false
 
 func _setup() -> void:
 	table_setup.emit()
 	draw_setup.emit(mammon_hand, player_hand)
 
-# HACK temporal para probar
-func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("mammon_draws") && (_current_state != GameStates.GAME_FINISHED):
-		if !initialized:
-			initialized = true
-			_setup()
+## HACK temporal para probar
+#func _input(event: InputEvent) -> void:
+	#if event.is_action_pressed("mammon_draws") && (_current_state != GameStates.GAME_FINISHED):
+		#if not initialized:
+			#initialized = true
+
+func _start_game() -> void:
+	_setup()
 
 func _next_step() -> void:
 	print(GameStates.find_key(_current_state))
@@ -139,5 +142,10 @@ func _on_game_finished_retry_requested() -> void:
 	SoundManager.reset_sound_manager()
 	reset_game_manager()
 	game_reset.emit()
-	initialized = true
-	call_deferred("_setup")
+	#initialized = true
+	call_deferred("_start_game")
+
+
+func _on_label_dialogue_finished() -> void:
+	_start_game()
+	game_started.emit()

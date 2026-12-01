@@ -10,6 +10,8 @@ var is_writing := false
 var skip_text := false
 var _run_id: int = 0
 
+signal dialogue_finished
+
 func _ready() -> void:
 	var imagen = $"../../BotonBasico"
 	
@@ -88,8 +90,10 @@ func start_dialogue() -> void:
 		is_writing = false
 		if dialogue_root != null:
 			dialogue_root.visible = false
+			dialogue_finished.emit()
 		else:
 				visible = false
+
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_accept"):

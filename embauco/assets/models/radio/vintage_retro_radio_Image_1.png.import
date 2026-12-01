@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://di2yloitd33st"
-path.s3tc="res://.godot/imported/vintage_retro_radio_1.png-5fffb238b47d259c81e5335bdcf13b55.s3tc.ctex"
+uid="uid://cn1ar2b1bj8ll"
+path.s3tc="res://.godot/imported/vintage_retro_radio_Image_1.png-1e72c7872cef70a93f8ec1410ad0f9ab.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -14,8 +14,8 @@ generator_parameters={
 
 [deps]
 
-source_file="res://assets/models/radio/vintage_retro_radio_1.png"
-dest_files=["res://.godot/imported/vintage_retro_radio_1.png-5fffb238b47d259c81e5335bdcf13b55.s3tc.ctex"]
+source_file="res://assets/models/radio/vintage_retro_radio_Image_1.png"
+dest_files=["res://.godot/imported/vintage_retro_radio_Image_1.png-1e72c7872cef70a93f8ec1410ad0f9ab.s3tc.ctex"]
 
 [params]
 
@@ -30,7 +30,7 @@ compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=8
-roughness/src_normal="res://assets/models/radio/vintage_retro_radio_2.png"
+roughness/src_normal="res://assets/models/radio/vintage_retro_radio_Image_2.png"
 process/channel_remap/red=0
 process/channel_remap/green=1
 process/channel_remap/blue=2

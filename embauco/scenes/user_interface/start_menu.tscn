@@ -78,7 +78,7 @@ offset_bottom = -0.16801453
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("2_r4ucv")
-text = "Un Juego"
+text = "Malebólye"
 label_settings = SubResource("LabelSettings_fkk0x")
 horizontal_alignment = 1
 uppercase = true
@@ -142,6 +142,7 @@ text = "SETTINGS"
 metadata/sound_type = "accept"
 
 [node name="ExitButton" type="Button" parent="Buttons" unique_id=174650268]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_top = 11.137

@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://cwk07ykpb64w8" path="res://scenes/player/player_camera_controller.gd" id="2_p47bc"]
 [ext_resource type="PackedScene" uid="uid://6kx80ksk3eud" path="res://scenes/user_interface/pause_menu.tscn" id="3_gmlin"]
 [ext_resource type="PackedScene" uid="uid://cxe77inhrkw7t" path="res://scenes/user_interface/game_finished_menu.tscn" id="4_lvxji"]
+[ext_resource type="Texture2D" uid="uid://63jm1c54ehx6" path="res://assets/sprites/crosshair.png" id="6_75vfm"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lfwqu"]
 
@@ -80,7 +81,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [1.0, 20.0]
+"values": [0.0, 20.0]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -120,7 +121,7 @@ tracks/3/keys = {
 
 [sub_resource type="Animation" id="Animation_75vfm"]
 resource_name = "in_transition"
-length = 0.53333336
+length = 0.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -131,7 +132,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [20.0, 1.0]
+"values": [20.0, 0.0]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -181,7 +182,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.5, 1),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [1.0, 20.0, 1.0]
+"values": [0.0, 20.0, 0.0]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -377,10 +378,38 @@ mesh = SubResource("QuadMesh_1mbid")
 root_node = NodePath("../../../..")
 libraries/ = SubResource("AnimationLibrary_p47bc")
 
+[node name="RayCast3D" type="RayCast3D" parent="Neck/Camera3D" unique_id=1976252828]
+target_position = Vector3(0, 0, -5)
+collide_with_areas = true
+
 [node name="AnimationCamera" type="AnimationPlayer" parent="Neck" unique_id=1513925301]
 libraries/ = SubResource("AnimationLibrary_5gtgg")
 
 [node name="UILayer" type="CanvasLayer" parent="." unique_id=598725348]
+
+[node name="Crosshair" type="Control" parent="UILayer" unique_id=1941429037]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="UILayer/Crosshair" unique_id=1470649452]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -37.0
+offset_top = -37.0
+offset_right = 37.0
+offset_bottom = 37.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_75vfm")
 
 [node name="PauseMenu" parent="UILayer" unique_id=1937535549 instance=ExtResource("3_gmlin")]
 visible = false
@@ -396,6 +425,5 @@ text = "Play Cards"
 [node name="GameFinished" parent="UILayer" unique_id=1445883583 instance=ExtResource("4_lvxji")]
 visible = false
 
-[connection signal="chair_interact" from="." to="Neck/Camera3D" method="_on_player_chair_interact"]
 [connection signal="animation_finished" from="Neck/Camera3D/MeshShader/AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
 [connection signal="pressed" from="UILayer/PlayCardsButton" to="." method="_on_play_cards_button_pressed"]

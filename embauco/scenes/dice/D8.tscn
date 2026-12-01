@@ -34,7 +34,7 @@ raycasts_parent = NodePath("RaycastsD8")
 roll_sound_emitter = NodePath("EmitterRollEvent")
 
 [node name="DadoSimbolosD8" parent="." unique_id=1927084931 instance=ExtResource("2_xax1j")]
-transform = Transform3D(0.025, 0, 0, 0, 0.025, 0, 0, 0, 0.025, 0, 0, 0)
+transform = Transform3D(0.035, 0, 0, 0, 0.035, 0, 0, 0, 0.035, 0, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=36348429]
 transform = Transform3D(0.025, 0, 0, 0, 0.025, 0, 0, 0, 0.025, 0, 0, 0)

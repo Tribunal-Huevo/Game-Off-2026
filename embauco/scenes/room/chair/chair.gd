@@ -63,8 +63,8 @@ func _sit_down(player_to_sit: Player) -> void:
 	occupant.global_rotation.y = seated_global_y
 	occupant.neck.rotation.x = seated_neck_pitch
 	occupant.neck.position.y = seated_neck_y
-
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	
+	# Emite que se sienta y lo recoge el player
 	chair_interact.emit(true)
 
 func _stand_up() -> void:
@@ -134,7 +134,6 @@ func reset_chair() -> void:
 		if camera != null:
 			camera.fov = 45.0
 
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		chair_interact.emit(true)
 
 
