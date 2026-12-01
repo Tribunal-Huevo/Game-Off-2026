@@ -63,7 +63,9 @@ func _input(event: InputEvent) -> void:
 						hovered_card.cursor_unhover()
 					hovered_card = card
 					card.cursor_hover()
-
+				elif hovered_card != null:
+					hovered_card.cursor_unhover()
+					hovered_card = null
 		elif not raycast.is_colliding() and hovered_card != null:
 			hovered_card.cursor_unhover()
 			hovered_card = null
@@ -75,7 +77,7 @@ func _input(event: InputEvent) -> void:
 			area.get_parent().interact()
 
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if current_chair != null:
 		_playing_cards()
 	#else:

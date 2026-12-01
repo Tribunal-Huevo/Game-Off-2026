@@ -186,12 +186,12 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 0, 0)]
+"values": [Vector3(0, 1.5707964, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_gu5c1"]
 resource_name = "shift_animation"
-length = 0.4666700243387371
+length = 0.46667004
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -202,7 +202,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.10000001, 0.23333335, 0.33333334, 0.40000004, 0.4666667),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(0, 0, 0), Vector3(0, -0.31316826, 0), Vector3(0, 0.26248348, 0), Vector3(0, -0.007202166, 0), Vector3(0, 0.15015227, 0), Vector3(0, 0, 0)]
+"values": [Vector3(0, 1.5707964, 0), Vector3(0, 1.2583824, 0), Vector3(0, 1.8325957, 0), Vector3(0, 1.563815, 0), Vector3(0, 1.7208947, 0), Vector3(0, 1.5707964, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_3ptxy"]
@@ -467,7 +467,7 @@ copy_scale = false
 curve = SubResource("Curve_3bvxj")
 
 [node name="Deck" parent="." unique_id=2121647248 node_paths=PackedStringArray("_card_generator", "deck_animator") instance=ExtResource("6_roefk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.057884336, 0.8619931, -0.36892533)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.057884336, 0.8619931, -0.36892533)
 _card_generator = NodePath("../CardGenerator")
 deck_animator = NodePath("DeckAnimator")
 
