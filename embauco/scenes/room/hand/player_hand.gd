@@ -47,28 +47,27 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 
 
-func _on_card_mouse_left_click(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int, card: Card) -> void:
+func _on_card_mouse_left_click(card: Card) -> void:
 	if not is_instance_valid(card):
 		_clean_invalid_selected_cards()
 		return
 		
-	if event.is_action_released("interact"):
-		if card not in selected_cards and selected_cards.size() < 4:
-			card.set_selected(true)
-			selected_cards.append(card)
-			# Después de añadir la carta, si resulta que ya había otra le quitamos que se pueda shiftear a la primera del array
-			if selected_cards.size() > 1:
-				selected_cards[0].set_can_shift(false)
-		else:
-			# Antes de quitar la carta, si resulta que es la última le quitamos que se pueda shiftear
-			if selected_cards.size()  == 1:
-				selected_cards[0].set_can_shift(false)
-			card.set_selected(false)
-			selected_cards.erase(card)
-			
-		# Si después de modificar el array solo queda 1 carta: se puede shiftear
-		if selected_cards.size() == 1:
-			selected_cards[0].set_can_shift(true)
+	if card not in selected_cards and selected_cards.size() < 4:
+		card.set_selected(true)
+		selected_cards.append(card)
+		# Después de añadir la carta, si resulta que ya había otra le quitamos que se pueda shiftear a la primera del array
+		if selected_cards.size() > 1:
+			selected_cards[0].set_can_shift(false)
+	else:
+		# Antes de quitar la carta, si resulta que es la última le quitamos que se pueda shiftear
+		if selected_cards.size()  == 1:
+			selected_cards[0].set_can_shift(false)
+		card.set_selected(false)
+		selected_cards.erase(card)
+		
+	# Si después de modificar el array solo queda 1 carta: se puede shiftear
+	if selected_cards.size() == 1:
+		selected_cards[0].set_can_shift(true)
 
 func _clean_invalid_selected_cards() -> void:
 	selected_cards = selected_cards.filter(func(c: Card) -> bool:

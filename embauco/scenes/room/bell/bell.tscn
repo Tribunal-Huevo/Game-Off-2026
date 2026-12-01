@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://xx5n053lmwn4"]
+
+[ext_resource type="Script" uid="uid://byv3j4tsa6o7u" path="res://scenes/room/bell/bell_controller.gd" id="1_45gch"]
+[ext_resource type="PackedScene" uid="uid://duk4ajpafgli6" path="res://assets/models/bell/CuerpoCampana.glb" id="2_behvm"]
+[ext_resource type="PackedScene" uid="uid://cwmt78nmihogy" path="res://assets/models/bell/CampanaCabeza.glb" id="3_nsbf8"]
+[ext_resource type="PackedScene" uid="uid://byjk80iwsd8o6" path="res://assets/models/bell/Potorro.glb" id="4_tvgok"]
+[ext_resource type="PackedScene" uid="uid://oelbq2owrwjj" path="res://scenes/sound_manager/Emitters/Emitter3D.tscn" id="5_x1kf7"]
+[ext_resource type="AudioStream" uid="uid://dginp6v4nij4a" path="res://assets/audio/SFX/bell/bell_mammon-01.wav" id="6_xxl3g"]
+[ext_resource type="AudioStream" uid="uid://brxtvyabbxu7s" path="res://assets/audio/SFX/bell/bell_mammon-02.wav" id="7_kdmrg"]
+[ext_resource type="AudioStream" uid="uid://l7crwydw428" path="res://assets/audio/SFX/bell/bell_mammon-03.wav" id="8_77nbs"]
+[ext_resource type="AudioStream" uid="uid://dpyi0fhri4dk6" path="res://assets/audio/SFX/bell/bell_mammon-04.wav" id="9_fhm2y"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8w0r3"]
+size = Vector3(4.8445587, 6.8273926, 2.3515625)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_8w0r3"]
+streams_count = 4
+stream_0/stream = ExtResource("6_xxl3g")
+stream_1/stream = ExtResource("7_kdmrg")
+stream_2/stream = ExtResource("8_77nbs")
+stream_3/stream = ExtResource("9_fhm2y")
+
+[sub_resource type="Animation" id="Animation_q5fop"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CampanaCabeza:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CampanaCabeza/Potorro:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-1.8626454e-09, -2.9802326e-08, 3.3306696e-16)]
+}
+
+[sub_resource type="Animation" id="Animation_43wak"]
+resource_name = "touch"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CampanaCabeza:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.33333334, 0.46666667, 0.6, 0.6666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.42231855, 0, 0), Vector3(0.21497782, 0, 0), Vector3(-0.27201617, 0, 0), Vector3(0.08164243, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CampanaCabeza/Potorro:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.20000002, 0.33333334, 0.4666667, 0.6, 0.6666667, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-1.8626454e-09, -2.9802326e-08, 3.3306696e-16), Vector3(0.73331463, -2.9802326e-08, 0), Vector3(-0.80266726, -2.9802326e-08, 0), Vector3(0.6456014, -2.9802326e-08, 0), Vector3(-0.62478334, -2.9802326e-08, 0), Vector3(0.19349645, -2.9802326e-08, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_q5fop"]
+_data = {
+&"RESET": SubResource("Animation_q5fop"),
+&"touch": SubResource("Animation_43wak")
+}
+
+[node name="Bell" type="Node3D" unique_id=697269495 node_paths=PackedStringArray("bell_emitter", "bell_animator_controller")]
+transform = Transform3D(0.018718936, 0, -0.07262644, 0, 0.074999996, 0, 0.07262644, 0, 0.018718936, 0, 0, 0)
+script = ExtResource("1_45gch")
+bell_emitter = NodePath("Bell Emitter")
+bell_animator_controller = NodePath("BellAnimationPlayer")
+
+[node name="CuerpoCampana" parent="." unique_id=64464530 instance=ExtResource("2_behvm")]
+
+[node name="CampanaCabeza" parent="." unique_id=1596800688 instance=ExtResource("3_nsbf8")]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 2.4987822, 4.999892, 0)
+
+[node name="Potorro" parent="CampanaCabeza" unique_id=1859965098 instance=ExtResource("4_tvgok")]
+transform = Transform3D(1, -2.775558e-16, -2.9802326e-08, 3.3306696e-16, 1, 1.8626454e-09, 2.9802326e-08, -1.8626454e-09, 1, 0, -1.6763802, -0.05151236)
+
+[node name="Area3D" type="Area3D" parent="." unique_id=2123438758]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1739933932]
+transform = Transform3D(1, 0, 5.9604645e-08, 0, 1, 0, -5.9604645e-08, 0, 1, 1.2420874, 3.4324846, -1.4305115e-06)
+shape = SubResource("BoxShape3D_8w0r3")
+
+[node name="Bell Emitter" parent="." unique_id=204082 node_paths=PackedStringArray("godot_player_3d") instance=ExtResource("5_x1kf7")]
+godot_player_3d = NodePath("Bell Sound")
+
+[node name="Bell Sound" type="AudioStreamPlayer3D" parent="Bell Emitter" unique_id=1010166787]
+stream = SubResource("AudioStreamRandomizer_8w0r3")
+max_distance = 2.0
+bus = &"SFX_Gameplay"
+
+[node name="BellAnimationPlayer" type="AnimationPlayer" parent="." unique_id=1370046745]
+libraries/ = SubResource("AnimationLibrary_q5fop")

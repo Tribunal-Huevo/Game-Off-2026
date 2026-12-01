@@ -81,7 +81,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [1.0, 20.0]
+"values": [0.0, 20.0]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -121,7 +121,7 @@ tracks/3/keys = {
 
 [sub_resource type="Animation" id="Animation_75vfm"]
 resource_name = "in_transition"
-length = 0.53333336
+length = 0.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -132,7 +132,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [20.0, 1.0]
+"values": [20.0, 0.0]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -182,7 +182,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.5, 1),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [1.0, 20.0, 1.0]
+"values": [0.0, 20.0, 0.0]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -366,12 +366,11 @@ mesh = SubResource("CapsuleMesh_i4s4l")
 [node name="Neck" type="Node3D" parent="." unique_id=271700240]
 
 [node name="Camera3D" type="Camera3D" parent="Neck" unique_id=1455909664 node_paths=PackedStringArray("camera_animator")]
-transform = Transform3D(1, 0, 0, 0, 0.9848074, 0.17364813, 0, -0.17364813, 0.9848074, 0, 0.20870268, -0.09790015)
+transform = Transform3D(1, 0, 0, 0, 0.98480725, 0.1736481, 0, -0.1736481, 0.98480725, 0, 0.20870268, -0.09790015)
 script = ExtResource("2_p47bc")
 camera_animator = NodePath("../AnimationCamera")
 
 [node name="MeshShader" type="MeshInstance3D" parent="Neck/Camera3D" unique_id=959073932]
-visible = false
 extra_cull_margin = 16384.0
 mesh = SubResource("QuadMesh_1mbid")
 
@@ -426,6 +425,5 @@ text = "Play Cards"
 [node name="GameFinished" parent="UILayer" unique_id=1445883583 instance=ExtResource("4_lvxji")]
 visible = false
 
-[connection signal="chair_interact" from="." to="Neck/Camera3D" method="_on_player_chair_interact"]
 [connection signal="animation_finished" from="Neck/Camera3D/MeshShader/AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
 [connection signal="pressed" from="UILayer/PlayCardsButton" to="." method="_on_play_cards_button_pressed"]

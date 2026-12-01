@@ -113,7 +113,7 @@ func _reset_shader_parameters(overlay: ShaderMaterial, selected: bool) -> bool:
 		overlay_next_pass.set_shader_parameter("border_base", initial_base_can_shift)
 		overlay_next_pass.set_shader_parameter("noise_strength", initial_strength_can_shift)
 		overlay_next_pass.set_shader_parameter("enabled", selected)
-return true
+		return true
 	return false
 
 func interact():

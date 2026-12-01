@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://k31cvq43tcs6"]
+
+[ext_resource type="Texture2D" uid="uid://c3smhuevfedf" path="res://assets/models/deck/carta_para_mazo_Reverso.png" id="1_tdx7j"]
+
+[resource]
+resource_name = "Material.004"
+cull_mode = 2
+albedo_color = Color(0.77254903, 0.5176471, 0.9607843, 1)
+albedo_texture = ExtResource("1_tdx7j")
+roughness = 0.5
+metadata/_gltf_primary_texture_coord = 0

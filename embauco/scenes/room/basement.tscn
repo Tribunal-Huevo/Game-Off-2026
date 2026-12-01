@@ -548,6 +548,7 @@ bus = &"SFX_Ambient"
 [connection signal="draw_setup_ended" from="Deck" to="GameManager" method="_on_deck_draw_setup_ended"]
 [connection signal="draw_step_ended" from="Deck" to="GameManager" method="_on_deck_draw_step_ended"]
 [connection signal="thunder_start" from="Thunder" to="Mammon" method="_on_thunder_thunder_start"]
+[connection signal="dialogue_finished" from="Control/CanvasLayer/Label" to="GameManager" method="_on_label_dialogue_finished"]
 
 [editable path="Environment/Table"]
 [editable path="Player"]

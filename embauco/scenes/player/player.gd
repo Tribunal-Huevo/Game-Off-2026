@@ -55,13 +55,14 @@ func _input(event: InputEvent) -> void:
 		
 		if raycast.is_colliding():
 			var area = raycast.get_collider()
-			var card = area.get_parent()
-			
-			if card is Card:
-				if hovered_card != null and hovered_card != card:
-					hovered_card.cursor_unhover()
-				hovered_card = card
-				card.cursor_hover()
+			if area != null:
+				var card = area.get_parent()
+				
+				if card is Card:
+					if hovered_card != null and hovered_card != card:
+						hovered_card.cursor_unhover()
+					hovered_card = card
+					card.cursor_hover()
 
 		elif not raycast.is_colliding() and hovered_card != null:
 			hovered_card.cursor_unhover()
@@ -158,6 +159,7 @@ func _on_game_manager_game_finished(player_won : bool) -> void:
 		game_finished_menu.set_tittle("Victory")
 	else:
 		game_finished_menu.set_tittle("Game Over")
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:

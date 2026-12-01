@@ -21,14 +21,7 @@
 [ext_resource type="AudioStream" uid="uid://c0xcop3v2ray8" path="res://assets/audio/SFX/Phases/PerderVidaPlayer/PerderVidaPlayer-01.wav" id="19_4j5sk"]
 [ext_resource type="AudioStream" uid="uid://buylaynrfiptp" path="res://assets/audio/SFX/Phases/PerderVidaPlayer/PerderVidaPlayer-02.wav" id="20_q32e6"]
 [ext_resource type="AudioStream" uid="uid://uhx68c07573g" path="res://assets/audio/SFX/Phases/PerderVidaPlayer/PerderVidaPlayer-03.wav" id="21_nx4uf"]
-[ext_resource type="PackedScene" uid="uid://duk4ajpafgli6" path="res://assets/models/bell/CuerpoCampana.glb" id="22_evl25"]
-[ext_resource type="Script" uid="uid://byv3j4tsa6o7u" path="res://scenes/room/bell/bell_controller.gd" id="22_o20dd"]
-[ext_resource type="PackedScene" uid="uid://cwmt78nmihogy" path="res://assets/models/bell/CampanaCabeza.glb" id="23_o20dd"]
-[ext_resource type="PackedScene" uid="uid://byjk80iwsd8o6" path="res://assets/models/bell/Potorro.glb" id="24_tbgta"]
-[ext_resource type="AudioStream" uid="uid://dginp6v4nij4a" path="res://assets/audio/SFX/bell/bell_mammon-01.wav" id="26_43wak"]
-[ext_resource type="AudioStream" uid="uid://brxtvyabbxu7s" path="res://assets/audio/SFX/bell/bell_mammon-02.wav" id="27_q5fop"]
-[ext_resource type="AudioStream" uid="uid://l7crwydw428" path="res://assets/audio/SFX/bell/bell_mammon-03.wav" id="28_0nm3c"]
-[ext_resource type="AudioStream" uid="uid://dpyi0fhri4dk6" path="res://assets/audio/SFX/bell/bell_mammon-04.wav" id="29_t0y35"]
+[ext_resource type="PackedScene" uid="uid://xx5n053lmwn4" path="res://scenes/room/bell/bell.tscn" id="22_7t05m"]
 
 [sub_resource type="Animation" id="Animation_t0y35"]
 length = 0.001
@@ -1056,77 +1049,6 @@ _data = {
 &"RESET": SubResource("Animation_28cg8")
 }
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_8w0r3"]
-size = Vector3(4.8445587, 6.8273926, 2.3515625)
-
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_8w0r3"]
-streams_count = 4
-stream_0/stream = ExtResource("26_43wak")
-stream_1/stream = ExtResource("27_q5fop")
-stream_2/stream = ExtResource("28_0nm3c")
-stream_3/stream = ExtResource("29_t0y35")
-
-[sub_resource type="Animation" id="Animation_q5fop"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("CampanaCabeza:rotation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0, 0, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("CampanaCabeza/Potorro:rotation")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(-1.8626454e-09, -2.9802326e-08, 3.3306696e-16)]
-}
-
-[sub_resource type="Animation" id="Animation_43wak"]
-resource_name = "touch"
-length = 0.8
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("CampanaCabeza:rotation")
-tracks/0/interp = 2
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.33333334, 0.46666667, 0.6, 0.6666667),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [Vector3(0, 0, 0), Vector3(-0.42231855, 0, 0), Vector3(0.21497782, 0, 0), Vector3(-0.27201617, 0, 0), Vector3(0.08164243, 0, 0), Vector3(0, 0, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("CampanaCabeza/Potorro:rotation")
-tracks/1/interp = 2
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.20000002, 0.33333334, 0.4666667, 0.6, 0.6666667, 0.8),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [Vector3(-1.8626454e-09, -2.9802326e-08, 3.3306696e-16), Vector3(0.73331463, -2.9802326e-08, 0), Vector3(-0.80266726, -2.9802326e-08, 0), Vector3(0.6456014, -2.9802326e-08, 0), Vector3(-0.62478334, -2.9802326e-08, 0), Vector3(0.19349645, -2.9802326e-08, 0), Vector3(0, 0, 0)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_q5fop"]
-_data = {
-&"RESET": SubResource("Animation_q5fop"),
-&"touch": SubResource("Animation_43wak")
-}
-
 [node name="Table" type="Node3D" unique_id=1266836209 node_paths=PackedStringArray("play_card_mammon_sound_event", "play_card_player_sound_event")]
 script = ExtResource("1_gexnd")
 play_card_mammon_sound_event = NodePath("Emitter3d_Mammon")
@@ -1136,6 +1058,7 @@ play_card_player_sound_event = NodePath("Emitter3d_Player")
 transform = Transform3D(0.10354968, 0, 1.6517575, 0, 1.6550002, 0, -1.6517575, 0, 0.10354968, -0.30545062, 0.7986497, -0.44154617)
 radio_animator = NodePath("RadioAnimator")
 min_wait_seconds = 15.0
+max_wait_seconds = 45.0
 
 [node name="RadioAnimator" type="AnimationPlayer" parent="Radio" unique_id=1430879455]
 libraries/ = SubResource("AnimationLibrary_t0y35")
@@ -1182,7 +1105,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.883, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07040724, 0, 0.17320243)
 
 [node name="D8" parent="Dados/Dice" unique_id=301408323 instance=ExtResource("5_en8a7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15265806, 0.9129009, 0.5055944)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15265806, 0.92536056, 0.5055944)
 
 [node name="dice_tray" parent="Dados" unique_id=687388341 instance=ExtResource("8_qgddj")]
 transform = Transform3D(0.23, 0, 0, 0, 0.23, 0, 0, 0, 0.23, 0.23325084, 0.85971, 0.6651957)
@@ -1296,36 +1219,8 @@ visible = false
 [node name="AnimatorManzanas" type="AnimationPlayer" parent="Manzanas" unique_id=578572970]
 libraries/ = SubResource("AnimationLibrary_0b60g")
 
-[node name="Bell" type="Node3D" parent="." unique_id=1411541130 node_paths=PackedStringArray("bell_emitter", "bell_animator_controller")]
+[node name="Bell" parent="." unique_id=697269495 instance=ExtResource("22_7t05m")]
 transform = Transform3D(0.018718936, 0, -0.07262644, 0, 0.074999996, 0, 0.07262644, 0, 0.018718936, 0.105995625, 0.85372776, -0.76359135)
-script = ExtResource("22_o20dd")
-bell_emitter = NodePath("Bell Emitter")
-bell_animator_controller = NodePath("BellAnimationPlayer")
-
-[node name="CuerpoCampana" parent="Bell" unique_id=2065004785 instance=ExtResource("22_evl25")]
-
-[node name="CampanaCabeza" parent="Bell" unique_id=1182817261 instance=ExtResource("23_o20dd")]
-transform = Transform3D(0.99999976, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 2.4987822, 4.999892, 0)
-
-[node name="Potorro" parent="Bell/CampanaCabeza" unique_id=1796655171 instance=ExtResource("24_tbgta")]
-transform = Transform3D(1, -2.775558e-16, -2.9802326e-08, 3.3306696e-16, 1, 1.8626454e-09, 2.9802326e-08, -1.8626454e-09, 1, 0, -1.6763802, -0.05151236)
-
-[node name="Area3D" type="Area3D" parent="Bell" unique_id=1959944066]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Bell/Area3D" unique_id=1796904301]
-transform = Transform3D(1, 0, 5.9604645e-08, 0, 1, 0, -5.9604645e-08, 0, 1, 1.2420874, 3.4324846, -1.4305115e-06)
-shape = SubResource("BoxShape3D_8w0r3")
-
-[node name="Bell Emitter" parent="Bell" unique_id=664960518 node_paths=PackedStringArray("godot_player_3d") instance=ExtResource("8_uvntk")]
-godot_player_3d = NodePath("Bell Sound")
-
-[node name="Bell Sound" type="AudioStreamPlayer3D" parent="Bell/Bell Emitter" unique_id=17438979]
-stream = SubResource("AudioStreamRandomizer_8w0r3")
-max_distance = 2.0
-bus = &"SFX_Gameplay"
-
-[node name="BellAnimationPlayer" type="AnimationPlayer" parent="Bell" unique_id=1304732371]
-libraries/ = SubResource("AnimationLibrary_q5fop")
 
 [node name="Node3D" type="Node3D" parent="." unique_id=1597245884]
 
@@ -1336,3 +1231,5 @@ libraries/ = SubResource("AnimationLibrary_q5fop")
 [connection signal="roll_finished" from="Dados/Dice/D8" to="." method="_on_d_8_roll_finished"]
 [connection signal="animation_finished" from="Manzanas/AnimatorManzanas" to="." method="_on_animator_manzanas_animation_finished"]
 [connection signal="animation_finished" from="Bell/BellAnimationPlayer" to="." method="_on_bell_animation_player_animation_finished"]
+
+[editable path="Bell"]

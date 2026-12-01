@@ -5,10 +5,10 @@
 [ext_resource type="FontFile" uid="uid://dsl1po38akuxi" path="res://assets/fonts/Kings-Regular.ttf" id="2_ecjy3"]
 [ext_resource type="Shader" uid="uid://cltaoqw610su0" path="res://assets/shaders/cards_shader.gdshader" id="2_jl6rh"]
 [ext_resource type="Shader" uid="uid://b314komkfpsqo" path="res://scenes/cards/card_outline_nextpass.tres" id="2_mj4jy"]
-[ext_resource type="Texture2D" uid="uid://do285fkr7j1xa" path="res://icon.svg" id="4_4tkg3"]
 [ext_resource type="PackedScene" uid="uid://oelbq2owrwjj" path="res://scenes/sound_manager/Emitters/Emitter3D.tscn" id="4_wfyvd"]
 [ext_resource type="AudioStream" uid="uid://di6kmhvq3j8th" path="res://assets/audio/SFX/Cards/ReverseCard/ReverseCard-01.wav" id="5_61bms"]
 [ext_resource type="AudioStream" uid="uid://385m2m7414sf" path="res://assets/audio/SFX/Cards/ReverseCard/ReverseCard-02.wav" id="6_8cu2g"]
+[ext_resource type="Texture2D" uid="uid://c3smhuevfedf" path="res://assets/models/deck/carta_para_mazo_Reverso.png" id="6_ecjy3"]
 [ext_resource type="AudioStream" uid="uid://bia4eyx5l1325" path="res://assets/audio/SFX/Cards/ReverseCard/ReverseCard-03.wav" id="7_mj4jy"]
 [ext_resource type="AudioStream" uid="uid://cr05ypq7siibg" path="res://assets/audio/SFX/Cards/ReverseCard/ReverseCard-04.wav" id="8_ecjy3"]
 
@@ -51,7 +51,8 @@ size = Vector2(0.062, 0.095)
 transparency = 2
 alpha_scissor_threshold = 0.5
 alpha_antialiasing_mode = 0
-albedo_texture = ExtResource("4_4tkg3")
+albedo_color = Color(0.77254903, 0.5176471, 0.9607843, 1)
+albedo_texture = ExtResource("6_ecjy3")
 
 [sub_resource type="QuadMesh" id="QuadMesh_i4s4l"]
 material = SubResource("StandardMaterial3D_fo0v4")
@@ -69,7 +70,8 @@ material = SubResource("ShaderMaterial_jl6rh")
 size = Vector2(0.062, 0.095)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jl6rh"]
-albedo_texture = ExtResource("4_4tkg3")
+albedo_color = Color(0.77254903, 0.5176471, 0.9607843, 1)
+albedo_texture = ExtResource("6_ecjy3")
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_73nwn"]
 material = SubResource("StandardMaterial3D_jl6rh")

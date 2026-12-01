@@ -58,7 +58,7 @@ var _lluvia_env_linear: float = 1.0
 
 # Parámetros globales replicados
 @export_range(0.0, 3.0, 1.0) var tormenta: float = 2.0
-@export_range(0.0, 1.0, 1.0) var cobertura: float = 0.0
+@export_range(0.0, 1.0, 1.0) var cobertura: float = 1
 
 # Snapshot
 @export var pause_ambiente_db: float = -4.0
