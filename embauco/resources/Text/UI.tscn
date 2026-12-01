@@ -19,13 +19,13 @@ grow_vertical = 2
 [node name="Label" type="Label" parent="CanvasLayer" unique_id=884006066]
 offset_left = 31.0
 offset_top = 427.0
-offset_right = 1121.0
-offset_bottom = 627.0
+offset_right = 1174.0
+offset_bottom = 647.0
 label_settings = SubResource("LabelSettings_irkum")
 text_overrun_behavior = 2
 script = ExtResource("1_o4r8q")
 
-[node name="BotonBasico" type="Sprite2D" parent="." unique_id=436209110]
-position = Vector2(576.5, 525.5)
-scale = Vector2(1.43875, 1.2150003)
+[node name="BotonBasico" type="Sprite2D" parent="." unique_id=498192194]
+position = Vector2(549, 523)
+scale = Vector2(2.30625, 1)
 texture = ExtResource("2_ivhf6")

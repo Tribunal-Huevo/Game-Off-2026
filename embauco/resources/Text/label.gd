@@ -11,6 +11,11 @@ var skip_text := false
 var _run_id: int = 0
 
 func _ready() -> void:
+	var imagen = $"../../BotonBasico"
+	
+	var alto_deseado = get_viewport_rect().size.y *0.4
+	imagen.scale.y = alto_deseado / imagen.texture.get_height()
+	
 	if dialogue_root == null and get_parent() != null and get_parent().get_parent() is CanvasItem:
 		dialogue_root = get_parent().get_parent() as CanvasItem
 	start_dialogue()
@@ -84,7 +89,7 @@ func start_dialogue() -> void:
 		if dialogue_root != null:
 			dialogue_root.visible = false
 		else:
-			visible = false
+				visible = false
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_accept"):

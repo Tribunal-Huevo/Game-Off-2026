@@ -11,7 +11,7 @@ signal player_caught(caught: bool)
 
 const MAX_LIFE = 3
 const MAX_CARDS = 8
-const DAMPLIG = 0.9 #lo uso para reducir ciertas probabilidades
+const DAMPLIG = 0.6 #lo uso para reducir ciertas probabilidades
 
 @onready var behaviour_tree: BeehaveTree = $BeehaveTree
 @onready var mammon_life = MAX_LIFE
@@ -144,10 +144,11 @@ func play_bluf_reveal() -> void:
 			if children[index[i]].palo == maxPalo && children[index[i]].value < minCardValue:
 				minCard = i
 				minCardValue = children[index[i]].value
-				
-		_referecePalo = children[index[minCard]].palo
-		hand.play_card_mammon(children[index[minCard]], true)
-		index.remove_at(minCard)
+			
+		if _referecePalo != children[index[minCard]].palo:
+			_referecePalo = children[index[minCard]].palo
+			hand.play_card_mammon(children[index[minCard]], true)
+			index.remove_at(minCard)
 		
 		for i in range(index.size()):
 			hand.play_card_mammon(children[index[i]],false)
@@ -221,9 +222,10 @@ func play_reveal_all_in() -> void:
 				minCard = i
 				minCardValue = children[index[i]].value
 		#juega la carta revelada y la quita de la lista de indices a jugar
-		_referecePalo = children[index[minCard]].palo
-		hand.play_card_mammon(children[index[minCard]], true)
-		index.remove_at(minCard)
+		if _referecePalo != children[index[minCard]].palo:
+			_referecePalo = children[index[minCard]].palo
+			hand.play_card_mammon(children[index[minCard]], true)
+			index.remove_at(minCard)
 		
 		for i in range(index.size()):
 			hand.play_card_mammon(children[index[i]],false)
@@ -242,6 +244,8 @@ func play_reveal_conservative() -> void:
 		average += children[i].value
 	average = average / children.size()
 	var amount = randi_range(2, 4)
+	if amount == 4:
+		amount = randi_range(2, 4)
 	
 	
 	for i in range(children.size()):
@@ -292,9 +296,10 @@ func play_reveal_conservative() -> void:
 				minCard = i
 				minCardValue = children[index[i]].value
 		#juega la carta revelada y la quita de la lista de indices a jugar
-		_referecePalo = children[index[minCard]].palo
-		hand.play_card_mammon(children[index[minCard]], true)
-		index.remove_at(minCard)
+		if _referecePalo != children[index[minCard]].palo:
+			_referecePalo = children[index[minCard]].palo
+			hand.play_card_mammon(children[index[minCard]], true)
+			index.remove_at(minCard)
 		
 		for i in range(index.size()):
 			hand.play_card_mammon(children[index[i]],false)
@@ -334,6 +339,8 @@ func play_not_Reveal_conservative() -> void:
 		average += children[i].value
 	average = average / children.size()
 	var amount = randi_range(2, 4)
+	if amount == 4:
+		amount = randi_range(2, 4)
 	
 	
 	for i in range(children.size()):

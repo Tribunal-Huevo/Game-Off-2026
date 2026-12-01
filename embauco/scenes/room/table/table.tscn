@@ -1182,10 +1182,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.883, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07040724, 0, 0.17320243)
 
 [node name="D8" parent="Dados/Dice" unique_id=301408323 instance=ExtResource("5_en8a7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15265806, 0.9129009, 0.5055944)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04442747, 0.9129009, 0.45618638)
 
 [node name="dice_tray" parent="Dados" unique_id=687388341 instance=ExtResource("8_qgddj")]
-transform = Transform3D(0.23, 0, 0, 0, 0.23, 0, 0, 0, 0.23, 0.23325084, 0.85971, 0.6651957)
+transform = Transform3D(0.23, 0, 0, 0, 0.23, 0, 0, 0, 0.23, 0.12502025, 0.85971, 0.61578774)
 
 [node name="ColisionRegion" type="StaticBody3D" parent="Dados/dice_tray" unique_id=957387577]
 transform = Transform3D(4.347826, 0, 0, 0, 4.347826, 0, 0, 0, 4.347826, -0.7080156, -0.058330536, -0.3035022)
